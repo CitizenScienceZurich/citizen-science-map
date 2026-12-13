@@ -378,14 +378,18 @@ def preflight(s: dict) -> None:
         if not yes("Go on anyway", False):
             raise Stop("use an Ubuntu 24.04 server")
     server_ip = ip_of(login.split("@", 1)[1])
+    wrong = []
     for name in [s["SCP_DOMAIN"]] + s.get("SCP_DOMAIN_ALIASES", "").split():
         ip = ip_of(name)
-        if not ip:
-            say(f"   warning: {name} has no DNS record yet: the HTTPS certificate will wait (run ./deploy.sh {s['SCP_INSTANCE'] if 'SCP_INSTANCE' in s else ''} server later)")
-        elif server_ip and ip != server_ip:
-            say(f"   warning: {name} points to {ip}, the server login to {server_ip}: the certificate needs the name to point to the server")
-        else:
+        if ip and (not server_ip or ip == server_ip):
             say(f"   {name} → {ip}: points to the server")
+        else:
+            wrong.append(name)
+            say(f"   warning: {name} " + (f"points to {ip}, not to the server ({server_ip})" if ip else "has no DNS record yet"))
+    if wrong:
+        say("   The HTTPS certificate needs every name to point to the server; without it the map is served over HTTP only.")
+        if not yes("Go on anyway (fix the DNS later, then ./deploy.sh <id> server)", False):
+            raise Stop("fix the DNS record(s) at your DNS provider (A record → the server's IP), wait a few minutes, then run ./deploy.sh again")
 
 
 def setup_script(env: dict) -> str:
