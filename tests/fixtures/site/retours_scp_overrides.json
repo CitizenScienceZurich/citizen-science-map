@@ -1,0 +1,10 @@
+{
+ "_lisez_moi": "Corrections of the test data (format: defaults/corrections.json).",
+ "exclusions": {
+  "csp-011": {
+   "categorie": "doublons",
+   "motif": "Doublon de csp-001 (même projet, autre page)",
+   "garder": "csp-001"
+  }
+ }
+}

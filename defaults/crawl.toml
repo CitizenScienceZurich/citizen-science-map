@@ -1,0 +1,114 @@
+# How the crawler (scp-harvest/harvest/crawl.py) reads web pages. Shared by all institutions: words of the three
+# languages, not names of an institution. An institution's sites come from its lists, its limits from instance.toml.
+#
+# A page describes a project or a training when its structured data says so (schema.org type), when its address
+# sits under a section of that name (« /projekte/name/ », not the overview « /projekte/ » itself), or when at least
+# two of the wording phrases appear in its text. Other pages are only evidence: they lead to candidates, they are
+# never shown as cards. Words are compared without accents and case, hyphens counting as spaces.
+
+[project]
+schema_types = ["ResearchProject", "Project"]
+sections = ["projects", "project", "research projects", "projekte", "projekt", "forschungsprojekte",
+            "projets", "projet", "projets de recherche"]
+wording = ["project lead", "project leader", "project leaders", "principal investigator", "project duration",
+           "project partners", "project team", "funded by", "project period", "project start",
+           "projektleitung", "projektleiter", "projektleiterin", "projektdauer", "projektlaufzeit", "laufzeit",
+           "projektpartner", "projektteam", "gefordert von", "finanziert durch", "forderung durch",
+           "responsable du projet", "responsables du projet", "direction du projet", "duree du projet",
+           "partenaires du projet", "equipe du projet", "finance par", "soutenu par"]
+
+[training]
+schema_types = ["Course", "CourseInstance", "EducationEvent", "EducationalOccupationalProgram"]
+sections = ["courses", "course", "training", "trainings", "workshops", "summer school", "summer schools",
+            "kurse", "kurs", "weiterbildung", "weiterbildungen", "kursangebot",
+            "formations", "formation", "formation continue", "cours", "ateliers"]
+wording = ["registration", "course fee", "learning objectives", "learning outcomes", "target audience", "ects",
+           "course dates", "course content", "number of participants",
+           "anmeldung", "kursgebuhr", "lernziele", "zielgruppe", "kursdaten", "kursinhalt", "teilnahmegebuhr",
+           "inscription", "inscriptions", "objectifs d apprentissage", "public cible", "frais d inscription",
+           "contenu du cours", "dates du cours"]
+
+[structure]
+# A centre, lab, research group, network or platform: same reading as projects; project and training pages win.
+# (« Organization » is not used: almost every site declares its publisher with it.)
+schema_types = ["ResearchOrganization"]
+sections = ["zentrum", "zentren", "center", "centers", "centre", "centres", "labor", "labore", "lab", "labs",
+            "laboratoire", "laboratoires", "netzwerk", "netzwerke", "network", "networks", "reseau", "reseaux",
+            "plattform", "platform", "plateforme", "forschungsgruppe", "forschungsgruppen", "research group",
+            "research groups", "groupe de recherche", "groupes de recherche", "arbeitsgruppe", "arbeitsgruppen"]
+wording = ["our team", "our mission", "about us", "our members", "members of the network", "we offer",
+           "unser team", "unsere mission", "uber uns", "unsere mitglieder", "mitglieder des netzwerks", "wir bieten",
+           "notre equipe", "notre mission", "qui sommes nous", "nos membres", "membres du reseau", "nous proposons"]
+
+[people]
+# People a project or course page names (scp-harvest/people.py): the name right after one of these labels, or a
+# schema.org Person of the page's structured data. Labels of « contact » and « team » count only when a colon follows
+# (« Kontakt: Anna Muster »), so that a menu entry is not read as a label. Compared without accents and case.
+# Words before or inside a name that are not part of it (titles), and capitalised words that are never a name: a
+# candidate name holding one of them is dropped.
+titles = ["prof", "professor", "professorin", "dr", "dre", "pd", "phd", "med", "phil", "rer", "nat", "sc", "msc",
+          "ma", "ba", "mag", "lic", "dipl", "ing", "mme", "mr", "mrs", "ms", "herr", "frau", "monsieur", "madame",
+          "em", "emer", "habil", "dvm", "md", "mph", "mas", "cand"]
+not_names = ["university", "universitat", "universite", "universitaet", "institute", "institut", "department",
+             "departement", "abteilung", "zentrum", "center", "centre", "klinik", "clinic", "hospital", "spital",
+             "faculty", "fakultat", "faculte", "school", "schule", "lab", "labor", "laboratory", "laboratoire",
+             "team", "group", "gruppe", "groupe", "project", "projekt", "projet", "contact", "kontakt", "email",
+             "mail", "telefon", "telephone", "phone", "tel", "fax", "impressum", "datenschutz", "privacy",
+             "imprint", "home", "news", "aktuell", "about", "uber", "uns", "sie", "wir", "ihr", "ihre", "unser",
+             "unsere", "der", "die", "das", "den", "dem", "des", "ein", "eine", "the", "and", "und", "et", "les",
+             "le", "la", "nous", "vous", "our", "your", "we", "you", "mehr", "more", "plus", "weitere", "further",
+             "website", "webseite", "site", "online", "programm", "program", "programme", "foundation", "stiftung",
+             "fondation", "association", "verein", "network", "netzwerk", "reseau", "office", "buro", "bureau",
+             "service", "services", "dienst", "science", "sciences", "wissenschaft", "research", "forschung",
+             "recherche", "citizen", "citizens", "burger", "public", "offentlichkeit", "partner", "partners",
+             "partnerin", "partenaires", "funding", "forderung", "financement", "duration", "dauer", "duree",
+             "start", "ende", "end", "fin", "debut", "status", "laufzeit", "januar", "februar", "marz", "april", "mai",
+             "juni", "juli", "august", "september", "oktober", "november", "dezember", "january", "february",
+             "march", "june", "july", "october", "december", "janvier", "fevrier", "mars", "avril", "juin",
+             "juillet", "aout", "septembre", "octobre", "novembre", "decembre", "schweiz", "suisse",
+             "switzerland", "swiss", "snf", "snsf", "fns", "eu", "horizon", "student",
+             "students", "studierende", "etudiants", "doktorand", "doktorandin", "postdoc", "assistant",
+             "assistentin", "assistenz", "sekretariat", "secretariat", "administration", "management", "leitung",
+             "direktor", "direktorin", "director", "directrice", "directeur", "chair", "lehrstuhl", "chaire",
+             "professur", "health", "gesundheit", "sante", "public health", "medizin", "medicine", "medecine"]
+
+[people.roles]
+lead = ["project lead", "project leader", "project leaders", "project leadership", "project management",
+        "principal investigator", "principal investigators", "project director", "project coordinator",
+        "scientific lead", "led by", "coordination", "coordinator",
+        "projektleitung", "projektleiter", "projektleiterin", "projektleitende", "co-leitung", "leitung",
+        "projektverantwortliche", "projektverantwortlicher", "verantwortlich", "koordination", "geleitet von",
+        "responsable du projet", "responsables du projet", "responsable scientifique", "direction du projet",
+        "coordination du projet", "dirige par", "porte par", "requerant", "requerante"]
+team = ["project team", "team", "research team", "team members", "members", "collaborators", "researchers",
+        "projektteam", "projektmitarbeitende", "mitarbeitende", "beteiligte", "forschende", "mitglieder",
+        "equipe du projet", "equipe", "membres", "collaborateurs", "collaboratrices", "chercheurs", "chercheuses"]
+contact = ["contact", "contact person", "contacts", "kontakt", "kontaktperson", "ansprechperson", "ansprechpartner",
+           "ansprechpartnerin", "personne de contact"]
+
+[skip]
+# Files that are not web pages: never requested.
+extensions = ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "zip", "rar", "7z",
+              "tar", "tgz", "jpg", "jpeg", "png", "gif", "svg", "webp", "tif", "tiff", "bmp", "ico", "mp3", "mp4",
+              "m4a", "wav", "ogg", "mov", "avi", "mkv", "webm", "ics", "vcf", "css", "js", "json", "woff", "woff2",
+              "ttf", "eot", "exe", "dmg", "iso", "bib", "ris", "csv", "txt"]
+# Subdomains (found in certificate logs) that serve machines or staff, not readers: the first label starts with one.
+subdomain_labels = ["mail", "smtp", "imap", "pop", "mx", "webmail", "autodiscover", "exchange", "owa", "vpn",
+                    "remote", "rdp", "citrix", "ldap", "ad", "dc", "dns", "ns", "ntp", "radius", "proxy", "gateway",
+                    "fw", "firewall", "sso", "idp", "login", "auth", "shibboleth", "cas", "adfs", "intranet",
+                    "test", "dev", "stage", "staging", "preprod", "qa", "uat", "int", "beta", "demo", "sandbox",
+                    "backup", "monitor", "grafana", "kibana", "nagios", "zabbix", "jenkins", "gitlab", "git", "svn",
+                    "jira", "confluence", "wiki-intern", "nextcloud", "owncloud", "sharepoint", "teams", "zoom",
+                    "printer", "print", "scan", "cdn", "static", "assets", "img", "media-cdn", "api", "ws", "sftp",
+                    "ftp", "ssh", "db", "sql", "mysql", "postgres", "redis", "elastic", "s3", "storage", "files"]
+
+[outgoing]
+# Links leaving the listed sites are followed one step from strong pages, except to these platforms: their pages are
+# reached by other sources or say nothing a crawler can read.
+skip_hosts = ["facebook.com", "twitter.com", "x.com", "linkedin.com", "instagram.com", "youtube.com", "youtu.be",
+              "vimeo.com", "tiktok.com", "bsky.app", "mastodon.social", "threads.net", "flickr.com", "pinterest.com",
+              "whatsapp.com", "t.me", "google.com", "goo.gl", "maps.google.com", "apple.com", "microsoft.com",
+              "doi.org", "dx.doi.org", "orcid.org", "wikipedia.org", "wikimedia.org", "github.com",
+              "creativecommons.org", "eventbrite.com", "eventbrite.ch", "zoom.us", "issuu.com", "spotify.com"]
+per_page = 15
+per_host = 3

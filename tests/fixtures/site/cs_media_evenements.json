@@ -1,0 +1,38 @@
+{
+ "n": 3,
+ "items": [
+  {
+   "source": "Tages-Anzeiger",
+   "title": "Freiwillige zählen Wildbienen in Zürich",
+   "url": "https://www.tagesanzeiger.ch/wildbienen",
+   "year": 2020,
+   "authors": [],
+   "snippet": "Ein Citizen-Science-Projekt der Universität Zürich.",
+   "etype": "news",
+   "scp_tier": "GARDER",
+   "scope_ok": true
+  },
+  {
+   "source": "SRF",
+   "title": "Stadtnatur: Bürgerinnen melden Beobachtungen",
+   "url": "https://www.srf.ch/audio/stadtnatur",
+   "year": 2024,
+   "authors": [],
+   "snippet": "Radiobeitrag über Stadtnatur melden.",
+   "etype": "news",
+   "scp_tier": "GARDER",
+   "scope_ok": true
+  },
+  {
+   "source": "Bluesky",
+   "title": "Join our citizen science day!",
+   "url": "https://bsky.app/profile/x/post/1",
+   "year": 2025,
+   "authors": [],
+   "snippet": "Social post.",
+   "etype": "social",
+   "scp_tier": "GARDER",
+   "scope_ok": true
+  }
+ ]
+}

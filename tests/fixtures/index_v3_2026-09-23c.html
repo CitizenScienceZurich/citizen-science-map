@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sciences citoyennes & participatives · UNIL</title>
+<meta name="description" content="Cartographie des projets, structures, personnes, publications, médias et formations des sciences citoyennes et participatives à l'Université de Lausanne et ses partenaires (CHUV, Unisanté, FORS).">
+<link rel="stylesheet" href="style.css?v=2026-09-23c">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand">
+    <a class="brand-home" id="brandHome" href="./" title="Recharger / réinitialiser" aria-label="Recharger la page (réinitialiser)"><img src="unil-logo.svg" alt="UNIL · Université de Lausanne" class="brand-logo" width="95" height="44" decoding="async"></a>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <div class="brand-txt">
+      <h1>Sciences citoyennes &amp; participatives</h1>
+      <p class="sub">Projets, structures, personnes, publications, médias &amp; formations de la recherche participative à l'<strong>UNIL</strong> et ses partenaires</p>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="meta" id="meta">Chargement…</div>
+    <a class="helplink" id="helpLink" href="#aide" data-aide="" title="Types, pôles, thèmes et mots-clés, fiabilité, statut des projets, limites"><span class="qm" aria-hidden="true">?</span>Méthode &amp; aide</a>
+  </div>
+</div></header>
+
+<div class="kpibar" id="kpibar"><div class="wrap kpis" id="kpis"></div></div>
+
+<div class="toolbar"><div class="wrap tools">
+  <div class="tgroup tg-search">
+    <input type="search" id="q" placeholder="Rechercher un titre, un auteur, un mot-clé, etc." aria-label="Rechercher une ressource, une personne ou un domaine" autocomplete="off">
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <div class="tgroup tg-filters">
+    <select id="fTheme" class="efilter" aria-label="Filtrer par thème"><option value="">Thème : tous</option></select>
+    <select id="fPole" class="efilter" aria-label="Filtrer par pôle (porteur ou partenaire)"><option value="">Pôle : tous</option></select>
+    <select id="fInst" class="efilter" aria-label="Filtrer par périmètre"><option value="">Périmètre : tous</option></select>
+    <select id="fStatut" class="efilter" aria-label="Filtrer les projets par statut"><option value="">Statut : tous</option></select>
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <span class="viewgrp"><span class="viewlabel">Vue&nbsp;:</span>
+  <div class="views" id="views" role="group" aria-label="Choix de la vue">
+    <button class="vbtn on" data-view="cartes" type="button">Cartes</button>
+    <button class="vbtn" data-view="liste" type="button">Liste</button>
+    <button class="vbtn vbtn-an" data-view="analyse" type="button" title="Croisement pôles × thèmes, chronologie, personnes-clés et répartition par pôle">Analyse</button>
+  </div></span>
+  <div class="tgroup tg-actions">
+    <button id="export" type="button" title="Exporter la sélection visible en Excel (.xlsx)"><span aria-hidden="true">⤓</span>&nbsp;Excel</button>
+    <button id="reset" type="button"><span aria-hidden="true">✕</span>&nbsp;Réinitialiser</button>
+  </div>
+</div></div>
+
+<main class="wrap" id="main">
+  <!-- notices non bloquantes (lien vers une fiche retirée, ancien pôle…) : zone annoncée aux lecteurs d'écran -->
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div class="paramrow">
+    <label class="sortsel" id="sortwrap" title="Date = date de publication, de début du projet ou de l'événement ; les ressources non datées sont placées en fin de liste. Les personnes ne sont pas datées : elles se trient par nom de famille.">
+      <span class="plbl">Trier&nbsp;:</span>
+      <select id="fSort" aria-label="Trier les ressources">
+        <option value="recent">Date : plus récent d'abord</option>
+        <option value="ancien">Date : plus ancien d'abord</option>
+        <option value="nom">Nom (A→Z)</option>
+        <option value="fiab">Fiabilité (haute d'abord)</option>
+      </select>
+    </label>
+    <div class="fiabwrap" id="relfilter">
+      <span class="plbl" id="fiabLbl">Fiabilité</span>
+      <button type="button" class="info" id="fiabInfo" aria-expanded="false" aria-controls="fiabPop" title="À quoi sert la fiabilité ?"><span aria-hidden="true">i</span><span class="sr">À quoi sert la fiabilité ?</span></button>
+      <div class="seg fiabseg" id="fFiab" role="radiogroup" aria-labelledby="fiabLbl">
+        <label><input type="radio" name="fiab" value="" checked><span>Toutes</span></label>
+        <label><input type="radio" name="fiab" value="haute"><span><i class="lv lv-haute" aria-hidden="true"></i>Haute</span></label>
+        <label><input type="radio" name="fiab" value="moyenne"><span><i class="lv lv-moyenne" aria-hidden="true"></i>Moyenne</span></label>
+        <label><input type="radio" name="fiab" value="faible"><span><i class="lv lv-faible" aria-hidden="true"></i>Faible</span></label>
+      </div>
+    </div>
+    <div class="fiabpop" id="fiabPop" role="region" aria-label="À quoi sert la fiabilité ?" hidden></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="pills" id="pills" aria-label="Filtres actifs"></div>
+  </div>
+
+  <section id="view-cartes"><div class="cards" id="grid"></div></section>
+  <section id="view-liste" hidden><div class="list" id="list"></div></section>
+  <section id="view-analyse" hidden>
+    <div class="anote">
+      <div class="anscope">
+        <span class="plbl" id="anaLbl">Ressources analysées&nbsp;:</span>
+        <div class="seg" id="anaScope" role="group" aria-labelledby="anaLbl">
+          <button type="button" data-ana="acteurs" aria-pressed="true" class="on">Acteurs, projets &amp; structures</button>
+          <button type="button" data-ana="publications" aria-pressed="false">Publications</button>
+          <button type="button" data-ana="medias" aria-pressed="false">Médias</button>
+          <button type="button" data-ana="toutes" aria-pressed="false">Toutes</button>
+        </div>
+      </div>
+      <p class="antxt">Vue de <strong>pilotage</strong> : croise pôles et thèmes pour les ressources choisies ci-dessus. Respecte tous les filtres actifs (recherche, thème, pôle, périmètre, statut, fiabilité). « Acteurs, projets &amp; structures » regroupe projets, structures, personnes et formations.</p>
+      <p class="antxt anty" id="anaTypeNote" hidden></p>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Couverture pôles × thèmes <span class="hint">· l'intensité de couleur indique le nombre de ressources ; cliquez un en-tête pour trier, une case pour filtrer</span></h2>
+      <p class="anh-note"><strong>Implication :</strong> une ressource est comptée pour son pôle porteur <em>et</em> pour chacun de ses pôles partenaires. Une ressource à plusieurs pôles apparaît donc sur plusieurs lignes : la dernière ligne (« Ressources distinctes ») compte chaque ressource une seule fois.</p>
+      <div class="mtx" id="matrix"></div>
+      <p class="mtxnote" id="mtxNote" hidden></p>
+    </div>
+    <div class="ansec">
+      <h2 class="anh"><span id="tlTitle">Productions par année</span> <span class="hint">· date de publication, de début ou d'événement ; respecte les filtres</span></h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Personnes-clés <span class="hint">· relient plusieurs ressources (à mobiliser)</span></h2>
+      <div class="bridges" id="bridges"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Répartition par pôle <span class="hint">· implication (porteur ou partenaire) ; porteur listé en premier</span></h2>
+      <div class="poles" id="poles"></div>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>Aucun résultat pour ces filtres.</p>
+  <div class="loading" id="loading">Chargement…</div>
+</main>
+
+<footer class="wrap">
+  <p class="note"><strong>À propos</strong> · relevé des activités de sciences citoyennes &amp; participatives à l'UNIL et ses partenaires (CHUV, Unisanté, FORS). Projets, structures et personnes vérifiés individuellement ; publications et médias filtrés par pertinence. La couverture est limitée aux sources consultées : une activité non recensée n'est pas nécessairement inexistante. <a href="#aide" data-aide="">Méthode &amp; aide</a></p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" inert></aside>
+<aside class="drawer aide" id="aide" aria-hidden="true" aria-labelledby="aideTitle" inert></aside>
+
+<script src="app.js?v=2026-09-23c"></script>
+</body>
+</html>

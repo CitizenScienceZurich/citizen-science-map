@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "titre": "Fixture UZH",
+  "date": "2026-11-01"
+ },
+ "entities": [
+  {
+   "institution": "UZH",
+   "people": [],
+   "source_run": "fixture",
+   "confidence": 0.9,
+   "id": "csp-001",
+   "type": "projet",
+   "name": "Wildbienen im Garten (fixture)",
+   "faculty": "Mathematisch-naturwissenschaftliche Fakultät",
+   "affiliation": "Institut für Evolutionsbiologie, UZH",
+   "domain": "biodiversité",
+   "description": "Citizen science project: volunteers record wild bees in private gardens in Zurich.",
+   "url": "https://exemple.org/uzh/wildbienen",
+   "evidence": "Project page: « volunteers record wild bees »",
+   "theme": "enviro",
+   "date": "2025-04-01"
+  },
+  {
+   "institution": "UZH",
+   "people": [],
+   "source_run": "fixture",
+   "confidence": 0.9,
+   "id": "csp-002",
+   "type": "dispositif",
+   "name": "Citizen Science Zürich (fixture)",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Citizen Science Zürich, UZH and ETH Zurich",
+   "domain": "sciences citoyennes",
+   "description": "Competence centre supporting citizen science projects at UZH and ETH Zurich.",
+   "url": "https://exemple.org/uzh/csz",
+   "evidence": "Centre page: « supports citizen science projects »",
+   "theme": "formes"
+  },
+  {
+   "institution": "UZH",
+   "people": [],
+   "source_run": "fixture",
+   "confidence": 0.9,
+   "id": "csp-003",
+   "type": "personne",
+   "name": "Anna Muster (fixture)",
+   "faculty": "Medizinische Fakultät",
+   "affiliation": "Institut für Epidemiologie, Biostatistik und Prävention, UZH",
+   "domain": "santé publique",
+   "description": "Researcher in participatory health research.",
+   "url": "https://exemple.org/uzh/anna-muster",
+   "evidence": "Profile page: « participatory health research »",
+   "theme": "sante",
+   "orcid": "0000-0000-0000-0000"
+  },
+  {
+   "institution": "UZH",
+   "people": [],
+   "source_run": "fixture",
+   "confidence": 0.9,
+   "id": "csp-004",
+   "type": "formation",
+   "name": "Introduction to citizen science (fixture)",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Citizen Science Zürich",
+   "domain": "formation",
+   "description": "Course on designing citizen science projects.",
+   "url": "https://exemple.org/uzh/kurs",
+   "evidence": "Course page: « designing citizen science projects »",
+   "theme": "formes",
+   "year": 2026
+  }
+ ]
+}

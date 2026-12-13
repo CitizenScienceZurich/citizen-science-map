@@ -1,0 +1,122 @@
+{
+ "n": 7,
+ "publications": [
+  {
+   "id": "pub-001",
+   "title": "Citizen science monitoring of wild bees in Zurich gardens",
+   "year": 2020,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.1",
+   "url": "https://doi.org/10.99999/site.1",
+   "authors": [
+    "Anna Muster",
+    "Beat Beispiel",
+    "Paul Ailleurs"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-002",
+   "title": "Partizipative Gesundheitsforschung im Quartier",
+   "year": 2023,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.2",
+   "url": "https://doi.org/10.99999/site.2",
+   "authors": [
+    "Beat Beispiel",
+    "Clara Citoyenne"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-003",
+   "title": "Bürgerpanels und lokale Demokratie",
+   "year": 2022,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.3",
+   "url": "https://doi.org/10.99999/site.3",
+   "authors": [
+    "Clara Citoyenne"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-004",
+   "title": "Oral history with former factory workers",
+   "year": 2024,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.4",
+   "url": "https://doi.org/10.99999/site.4",
+   "authors": [
+    "David Daten",
+    "Maria Extern"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-005",
+   "title": "L’air de la ville : mesures citoyennes",
+   "year": 2024,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.5",
+   "url": "https://doi.org/10.99999/site.5",
+   "authors": [
+    "Anna Muster",
+    "David Daten"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-006",
+   "title": "Ethics of citizen science: a guide",
+   "year": 2021,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.6",
+   "url": "https://doi.org/10.99999/site.6",
+   "authors": [
+    "Clara Citoyenne"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-007",
+   "title": "A dataset of stream observations by school classes",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99999/site.7",
+   "url": "https://doi.org/10.99999/site.7",
+   "authors": [
+    "David Daten"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "dataset"
+  }
+ ]
+}

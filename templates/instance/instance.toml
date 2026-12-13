@@ -1,0 +1,132 @@
+# Main configuration of one institution. Copy this folder to context/<id>/, add the partner's Excel list(s),
+# adapt, then run from scp-harvest/:   SCP_INSTANCE=<id> python3 -m instance check
+# An unknown key is an error. Everything specific to the institution is here or in the files named here.
+
+[instance]
+id = "example"                          # same as the folder name
+short_name = "EXU"
+site_url = "https://map.example.org/"   # address of the map
+home_url = "https://www.example.org/"   # optional: who runs it
+contact_email = "info@example.org"      # corrections, and contact announced to the sites that are read
+# operator = "Example Citizen Science Centre"   # who runs the map: named on the site (corrections, footer)
+# logo = "logo.svg"                     # in this folder; shown in the site's header
+timezone = "Europe/Zurich"
+country = "CH"                          # edition of the news searches
+languages = ["en", "de", "fr"]          # languages offered by the interface
+default_language = "en"
+content_languages = ["en", "de"]        # languages of the searches sent to the sources
+[instance.name]
+en = "Participatory science at Example University"
+de = "Partizipative Wissenschaft an der Beispiel-Universität"
+fr = "Sciences participatives à l'Université Exemple"
+# [instance.tagline]                    # optional: subtitle of the site's header, one per language offered
+# en = "Projects, people, publications and courses of participatory research at Example University"
+
+# Partner's list(s), read as delivered. « columns » gives the possible header labels; a header row that comes back
+# further down starts a new block. The order of the rows is the order of importance.
+[[lists]]
+file = "organisations.xlsx"
+[lists.columns]
+name = ["Institution"]
+url = ["URL"]
+# comment = ["Comment"]
+# status = ["Permission"]               # shown by « check », never acted upon
+
+# What a row does not say. « match » is the name as written in the list. The list decides: no row, no organisation.
+[[organisations]]
+match = "Example website"
+id = "exu"
+names = ["Example University", "Universität Beispiel"]   # full official names, every language used in affiliations
+# ambiguous = ["EXU"]                   # acronyms: count only next to a name or a context term
+# ror = "0example1"
+# unit = "central"
+# scope = "domain"                      # domain (with subdomains) | host | path; default: from the address
+# priority_hosts = ["citizen.example.org"]
+# crawl = false
+
+[recognition]
+context_terms = ["Exampletown"]         # make an acronym credible
+excluded_names = ["Example Technical University"]   # neighbours whose names resemble yours (also external partners)
+# partner_names = ["City of Exampletown"]                  # organisations around you that are partners, never units
+# ambiguous_in_free_text = ["ABC"]      # read in unit/affiliation fields only, not in free text (default: acronyms)
+# institutional_hosts = ["example-network.org"]            # sites that publish for institutions: not media outlets
+
+# Units (« poles »), in display order: every card is attributed to one (lead) and possibly others (partners). Terms are
+# compared without accents or case from the start of a word (« psycholog » covers Psychologie, psychology); an acronym
+# (no space, two capitals or more) only as a whole word. External partners and « not identified » are added by the tool.
+[[units]]
+id = "central"
+label = { en = "Central services", de = "Zentrale Dienste", fr = "Services centraux" }
+# short = { en = "Central", de = "Zentral", fr = "Central" }            # optional: label on cards and in the matrix
+# description = { en = "…", de = "…", fr = "…" }                       # optional: shown in the help and tooltips
+terms = ["Rectorate", "Rektorat"]       # names of the unit and its institutes: a mention says « this unit »
+# weak_terms = ["administr"]            # words of its field: count only when nothing precise is named
+# kind = "centre"                       # faculty (default), centre (named explicitly) or hospital
+[[units]]
+id = "medicine"
+label = { en = "Faculty of Medicine", de = "Medizinische Fakultät", fr = "Faculté de médecine" }
+terms = ["Faculty of Medicine", "Medizinische Fakultät", "Institute of Public Health"]
+weak_terms = ["medicine", "medizin"]
+faculty_names = ["Faculty of Medicine", "Medizinische Fakultät"]   # the faculty as a whole (hospital rule)
+# [[units]]
+# id = "hospital"
+# label = { en = "University hospital", de = "Universitätsspital", fr = "Hôpital universitaire" }
+# terms = ["Example University Hospital"]
+# academic_home = "medicine"            # the hospital leads when named with the faculty as a whole; the faculty is partner
+#                                       # (its listed organisations take « unit = "hospital" » in [[organisations]])
+
+[keywords]
+use_defaults = true
+# file = "keywords.xlsx"                # term | language | level (strong, medium, context)
+
+# [tags]
+# file = "tags.xlsx"
+
+# [[channels.bluesky]]
+# handle = "example.bsky.social"
+# [[channels.youtube]]
+# name = "Example University"
+# channel_id = "UCxxxxxxxxxxxxxxxxxxxxxx"
+# [[channels.rss]]
+# name = "Example news"
+# url = "https://www.example.org/news.rss"
+
+# Press whose articles are searched by name (the language of the edition defaults to content_languages)
+# [[press]]
+# host = "news.example.org"
+# languages = ["en"]
+
+# Institutional repository (optional, DSpace): a record there attests that a publication belongs to the institution.
+# [repository]
+# api = "https://repository.example.org/server/api/discover/search/objects"
+# configuration = "publication"
+# record_url = "https://repository.example.org/handle/"   # records are linked as <record_url><handle>
+# lanes = ["repository"]               # harvest lanes that read the repository
+# source = "Repository"                # source label of its records
+# institution_field = "dc.organization.institution"   # « internal » / « external » mark of a record
+
+# Own vocabulary (optional): terms added to or removed from the shared lists of defaults/*.toml (setup guide, § 3b).
+# [vocabulary]
+# file = "vocabulary.toml"
+
+# Researcher list (optional): people the institution names itself; they are published as person cards and their works
+# are searched by ORCID and OpenAlex id. First row: name (required), orcid, openalex, organisation (a name or id of
+# the lists), url. Without a list, people come from SNSF records, publication affiliations and pages of listed sites.
+# [people]
+# file = "researchers.xlsx"
+# sheet = "People"                      # optional: only this sheet
+
+# [sources]
+# disabled = ["nau"]                    # ids of defaults/sources.toml
+
+[crawl]
+pages_per_site = 500
+minutes_per_run = 180
+delay_seconds = 1.0                     # a longer delay asked by a site's robots.txt always wins
+follow_outgoing = true                  # from strong pages, one step, to sites outside the lists (to review)
+outgoing_pages = 150
+max_depth = 6                           # links followed from a listed address
+
+[publication]
+auto = ["strong"]
+types = ["project", "structure", "person", "publication", "media", "training"]

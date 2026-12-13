@@ -1,0 +1,399 @@
+{
+ "meta": {
+  "titre": "Site test data",
+  "date": "2026-11-30"
+ },
+ "entities": [
+  {
+   "id": "csp-001",
+   "type": "projet",
+   "name": "Wildbienen im Garten",
+   "institution": "UZH",
+   "faculty": "Institut für Evolutionsbiologie",
+   "affiliation": "Universität Zürich",
+   "domain": "biodiversité",
+   "description": "Freiwillige zählen Wildbienen in privaten Gärten. Das Projekt ist abgeschlossen.",
+   "people": [
+    "Anna Muster",
+    "Beat Beispiel"
+   ],
+   "url": "https://www.uzh.ch/projekte/wildbienen-im-garten",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2019-04-01"
+  },
+  {
+   "id": "csp-002",
+   "type": "projet",
+   "name": "Stadtnatur melden",
+   "institution": "UZH",
+   "faculty": "Geographisches Institut",
+   "affiliation": "Universität Zürich",
+   "domain": "Umwelt",
+   "description": "Bürgerinnen und Bürger melden Beobachtungen der Stadtnatur. Das Projekt läuft noch bis 2027, in Kooperation mit Pro Natura.",
+   "people": [
+    "Anna Muster"
+   ],
+   "url": "https://www.uzh.ch/projekte/stadtnatur-melden",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2024-03-01"
+  },
+  {
+   "id": "csp-003",
+   "type": "projet",
+   "name": "Gesundheit im Quartier",
+   "institution": "UZH",
+   "faculty": "Institut für Epidemiologie, Biostatistik und Prävention",
+   "affiliation": "Universität Zürich",
+   "domain": "santé",
+   "description": "Partizipative Forschung mit Anwohnenden zur Gesundheitsförderung. Laufzeit 2021 bis 2023.",
+   "people": [
+    "Beat Beispiel",
+    "Clara Citoyenne"
+   ],
+   "url": "https://www.uzh.ch/projekte/gesundheit-im-quartier",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2021-01-01"
+  },
+  {
+   "id": "csp-004",
+   "type": "projet",
+   "name": "Mitreden im Gemeinderat",
+   "institution": "UZH",
+   "faculty": "Institut für Politikwissenschaft",
+   "affiliation": "Universität Zürich",
+   "domain": "démocratie",
+   "description": "Ein Bürgerpanel berät die Gemeinde zur Demokratie im Quartier. Seit 2015 jedes Jahr.",
+   "people": [
+    "Clara Citoyenne"
+   ],
+   "url": "https://www.uzh.ch/projekte/mitreden-im-gemeinderat",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2015-06-01"
+  },
+  {
+   "id": "csp-005",
+   "type": "projet",
+   "name": "Erinnerungen an die Fabrik",
+   "institution": "UZH",
+   "faculty": "Historisches Seminar",
+   "affiliation": "Universität Zürich",
+   "domain": "humanités",
+   "description": "Oral History: Ehemalige Arbeiterinnen transkribieren gemeinsam mit Forschenden ihre Erinnerungen.",
+   "people": [
+    "David Daten"
+   ],
+   "url": "https://www.uzh.ch/projekte/erinnerungen-an-die-fabrik",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2022-09-01"
+  },
+  {
+   "id": "csp-006",
+   "type": "projet",
+   "name": "L’Atelier d’Air",
+   "institution": "UZH",
+   "faculty": "Geographisches Institut",
+   "affiliation": "Universität Zürich",
+   "domain": "environnement",
+   "description": "Des habitant·es mesurent la qualité de l'air avec des capteurs fabriqués ensemble.",
+   "people": [
+    "Anna Muster",
+    "David Daten"
+   ],
+   "url": "https://www.uzh.ch/projekte/latelier-dair",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2023-05-01"
+  },
+  {
+   "id": "csp-007",
+   "type": "projet",
+   "name": "Ethik der Bürgerwissenschaft",
+   "institution": "UZH",
+   "faculty": "Institut für Biomedizinische Ethik",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Ethik, Wissenschaft und Gesellschaft: Leitfaden für partizipative Forschung.",
+   "people": [
+    "Clara Citoyenne"
+   ],
+   "url": "https://www.uzh.ch/projekte/ethik-der-bürgerwissenschaft",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2020-02-01"
+  },
+  {
+   "id": "csp-008",
+   "type": "projet",
+   "name": "Hören in der Stadt",
+   "institution": "UZH",
+   "faculty": "Medizinische Fakultät ; Universitätsspital Zürich",
+   "affiliation": "Medizinische Fakultät ; Universitätsspital Zürich",
+   "domain": "",
+   "description": "Partizipative Lärmkartierung mit Patientinnen und Patienten.",
+   "people": [
+    "Beat Beispiel"
+   ],
+   "url": "https://www.uzh.ch/projekte/hören-in-der-stadt",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2024-10-01"
+  },
+  {
+   "id": "csp-009",
+   "type": "projet",
+   "name": "Wasser im Fokus",
+   "institution": "UZH",
+   "faculty": "Geographisches Institut",
+   "affiliation": "Universität Zürich",
+   "domain": "eau",
+   "description": "Citizen science monitoring of streams with schools.",
+   "people": [
+    "David Daten"
+   ],
+   "url": "https://data.snf.ch/grants/grant/990001",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2025-01-01"
+  },
+  {
+   "id": "csp-010",
+   "type": "projet",
+   "name": "Open Seas Observatory",
+   "institution": "UZH",
+   "faculty": "Institut für Evolutionsbiologie",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "European project on marine citizen science.",
+   "people": [
+    "Anna Muster"
+   ],
+   "url": "https://cordis.europa.eu/project/id/990002",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2022-01-01"
+  },
+  {
+   "id": "csp-011",
+   "type": "projet",
+   "name": "Doppelt erfasst",
+   "institution": "UZH",
+   "faculty": "Geographisches Institut",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Ein zweiter Eintrag desselben Projekts.",
+   "people": [],
+   "url": "https://www.uzh.ch/projekte/doppelt-erfasst",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2019-04-01"
+  },
+  {
+   "id": "csp-012",
+   "type": "formation",
+   "name": "Workshop Citizen Science für Museen",
+   "institution": "UZH",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Ein Workshop für Museen, die Citizen-Science-Projekte planen.",
+   "people": [
+    "Clara Citoyenne"
+   ],
+   "url": "https://www.uzh.ch/projekte/workshop-citizen-science-für-museen",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2025-03-10"
+  },
+  {
+   "id": "csp-013",
+   "type": "formation",
+   "name": "CAS Partizipative Forschung",
+   "institution": "UZH",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Weiterbildung (CAS) in partizipativer Forschung, 15 ECTS.",
+   "people": [
+    "Anna Muster"
+   ],
+   "url": "https://www.uzh.ch/projekte/cas-partizipative-forschung",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2024-09-01"
+  },
+  {
+   "id": "csp-014",
+   "type": "formation",
+   "name": "Summer School on Participatory Research",
+   "institution": "UZH",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "One week of methods of citizen science and participatory research.",
+   "people": [],
+   "url": "https://www.uzh.ch/projekte/summer-school-on-participatory-research",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2023-07-01"
+  },
+  {
+   "id": "csp-015",
+   "type": "réseau",
+   "name": "Netzwerk Bürgerwissenschaft Zürich",
+   "institution": "UZH",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Netzwerk von Forschenden und Bürgerinnen für Citizen Science.",
+   "people": [
+    "Anna Muster",
+    "Beat Beispiel"
+   ],
+   "url": "https://www.uzh.ch/projekte/netzwerk-bürgerwissenschaft-zürich",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture"
+  },
+  {
+   "id": "csp-016",
+   "type": "unité",
+   "name": "Labor für partizipative Stadtforschung",
+   "institution": "UZH",
+   "faculty": "Geographisches Institut",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Ein Labor, das Citizen-Science-Projekte in der Stadt begleitet.",
+   "people": [
+    "David Daten"
+   ],
+   "url": "https://www.uzh.ch/projekte/labor-für-partizipative-stadtforschung",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture"
+  },
+  {
+   "id": "csp-017",
+   "type": "dispositif",
+   "name": "Tagung Citizen Science Schweiz",
+   "institution": "UZH",
+   "faculty": "Citizen Science Zürich",
+   "affiliation": "Universität Zürich",
+   "domain": "",
+   "description": "Eine Tagung für Forschende und Bürgerinnen, jedes Jahr im Herbst.",
+   "people": [],
+   "url": "https://www.uzh.ch/projekte/tagung-citizen-science-schweiz",
+   "evidence": "page on uzh.ch, a site of the list",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "date": "2025-11-15"
+  },
+  {
+   "id": "csp-018",
+   "type": "unité",
+   "name": "Pro Natura",
+   "institution": "Partenaire externe",
+   "domain": "Partenaire externe",
+   "faculty": "",
+   "affiliation": "",
+   "description": "",
+   "people": [],
+   "url": "",
+   "evidence": "Partner of 2 resources of the map in their funders' records (SNSF)",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "partner_of": [
+    "csp-002",
+    "csp-009"
+   ]
+  },
+  {
+   "id": "csp-020",
+   "type": "personne",
+   "name": "Anna Muster",
+   "institution": "UZH",
+   "faculty": "",
+   "affiliation": "Department of Geography, University of Zurich",
+   "domain": "",
+   "description": "",
+   "people": [
+    "Anna Muster"
+   ],
+   "url": "",
+   "evidence": "Tied to Universität Zürich on 3 resources of the map",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "orcid": "0000-0001-0000-0011"
+  },
+  {
+   "id": "csp-021",
+   "type": "personne",
+   "name": "Beat Beispiel",
+   "institution": "UZH",
+   "faculty": "",
+   "affiliation": "Institut für Epidemiologie, Universität Zürich",
+   "domain": "",
+   "description": "",
+   "people": [
+    "Beat Beispiel"
+   ],
+   "url": "",
+   "evidence": "Tied to Universität Zürich on 3 resources of the map",
+   "confidence": 0.85,
+   "source_run": "fixture",
+   "orcid": "0000-0001-0000-0012"
+  },
+  {
+   "id": "csp-022",
+   "type": "personne",
+   "name": "Clara Citoyenne",
+   "institution": "UZH",
+   "faculty": "",
+   "affiliation": "Institut für Politikwissenschaft, Universität Zürich",
+   "domain": "",
+   "description": "",
+   "people": [
+    "Clara Citoyenne"
+   ],
+   "url": "",
+   "evidence": "Tied to Universität Zürich on 3 resources of the map",
+   "confidence": 0.85,
+   "source_run": "fixture"
+  },
+  {
+   "id": "csp-023",
+   "type": "personne",
+   "name": "David Daten",
+   "institution": "UZH",
+   "faculty": "",
+   "affiliation": "Historisches Seminar, Universität Zürich",
+   "domain": "",
+   "description": "",
+   "people": [
+    "David Daten"
+   ],
+   "url": "",
+   "evidence": "Tied to Universität Zürich on 3 resources of the map",
+   "confidence": 0.85,
+   "source_run": "fixture"
+  }
+ ]
+}

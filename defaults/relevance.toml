@@ -1,0 +1,238 @@
+# Is it participatory research? Patterns of the relevance criterion (scp-harvest/scp_pertinence.py, vocab.py), on
+# normalised text (lower case, no accents, punctuation as spaces). Shared by every institution.
+# Building blocks are lists of alternatives; a pattern names them as {act}, {involve}, {stage}, {invite}, {collect}.
+# A record's `label` is the reason written for the reviewer (French, the language of the tool's working texts).
+
+# non-scientific actors (citizens, patients, residents, volunteers…)
+[blocks.act]
+all = ["citizens?|citoyen\\w*|patients?|patient e s?|publics?|the public|communit(?:y|ies)|communaut\\w+|habitant\\w*|resident\\w*|r[ée]sident\\w*|volunteers?|b[ée]n[ée]vol\\w*|users?|usager\\w*|service users|farmers?|agriculteur\\w*|paysan\\w*|lay (?:people|persons)|people with lived experience|personnes concern[ée]es|young people|jeunes|[ée]l[èe]ves|pupils|school students|proches aidants|burgerinnen|bevolkerung|offentlichkeit|laien|freiwillige\\w*|ehrenamtliche\\w*|patient(?:inn)?en|anwohn\\w+|schuler(?:innen)?|betroffene"]
+
+# involved, consulted, partnered…
+[blocks.involve]
+all = ["involved|involvement|engaged|engagement|impliqu\\w+|associ[ée]\\w*|particip\\w+|consulted|consult[ée]\\w*|partnered|partenaires?|beteiligt\\w*|einbezogen|eingebunden|mitgewirkt|mitgearbeitet|mitgestaltet"]
+
+# a stage of research (design, analysis, data collection…)
+[blocks.stage]
+all = ["design|conception|development|d[ée]veloppement|planning|planification|analysis|analyse|interpretation|interpr[ée]tation|research|recherche|study|[ée]tude|project|projet|protocol|protocole|trial|essai|data collection|collecte de donn[ée]es|priorit\\w+|agenda|forschung\\w*|studie\\w*|projekt\\w*|datenerhebung|planung|entwicklung|auswertung"]
+
+# inviting the public to act (« come and measure », « mach mit »)
+[blocks.invite]
+all = ["venez|viens|participez|participe|contribuez|contribue|rejoignez|rejoins|aidez[- ]nous|aide[- ]nous|devenez|deviens|mesurez|mesure[zs]?|fabriquez|fabrique|rapportez|transmettez|envoyez[- ]nous|partagez|observez|recensez|comptez|photographiez|signalez|join us|help us|take part|get involved|contribute|submit your|share your|record your|count the|report your|mach mit|machen sie mit|mitmachen|hilf mit|helfen sie mit|melden sie|beobachten sie|zahlen sie|fotografieren sie|sammeln sie"]
+
+# collecting data (measures, observations, samples…)
+[blocks.collect]
+all = ["mesur\\w+|donn[ée]es|observations?|observer|[ée]chantillons?|relev[ée]s|comptages?|compter|photos?|photographier|t[ée]moignages?|capteurs?|sensors?|data|samples|recordings|inventaire|inventorier|recens\\w+|[ée]valuation|[ée]valuer|qualit[ée] de l air|biodiversit[ée]|esp[èe]ces|nichoirs?|messung\\w*|daten|beobachtung\\w*|proben|zahlung\\w*|sichtung\\w*|luftqualitat|arten"]
+
+# the « participator* » construction, with a process of research: a soft core term
+[participatory_forms]
+all = ["participator(?:y|ily)", "participatif", "participative", "participatifs", "participatives"]
+de = ["partizipativ\\w*"]
+
+# Co-production DESCRIBED rather than NAMED: a pattern makes a core term
+
+[[core_patterns]]
+pattern = "\\b{invite}\\b[^.!?]{0,60}\\b{collect}\\b"
+label = "le public est invité à mesurer, collecter ou observer lui-même"
+
+[[core_patterns]]
+pattern = "\\b(propose|proposent|invite|invitent|permet|permettent)\\b[^.!?]{0,40}\\b(aux?|à des|to)\\b[^.!?]{0,30}{act}\\b[^.!?]{0,40}\\b(de |d[ '’]|to )\\w+[^.!?]{0,30}\\b{collect}\\b"
+label = "le dispositif invite des non-scientifiques à produire des données"
+
+[[core_patterns]]
+pattern = "\\b{act}\\b[^.]{0,80}\\b(?:were|are|was|is|have been|ont [ée]t[ée]|sont|furent)?\\s*{involve}\\b[^.]{0,40}\\b(?:in|dans|to|au|à la|aux)\\b[^.]{0,40}\\b{stage}\\b"
+label = "acteurs non-scientifiques impliqués dans une étape de la recherche"
+
+[[core_patterns]]
+pattern = "\\bco[- ]?(?:design|designed|creat\\w+|produc\\w+|constru\\w+|[ée]labor\\w+|develop\\w+)\\b[^.]{0,40}\\b(?:with|avec|by|par)\\b[^.]{0,40}{act}\\b"
+label = "coproduction explicite avec des non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\bwe\\b[^.]{0,30}\\b(?:consulted|involved|engaged|co[- ]?designed|worked (?:together )?with|partnered with|recruited as (?:co[- ]?researchers|partners))\\b[^.]{0,40}{act}\\b"
+label = "l'équipe déclare avoir associé des non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\b(?:nous avons|l[ '’]?[ée]quipe a|le projet a)\\b[^.]{0,40}\\b(?:consult[ée]\\w*|impliqu[ée]\\w*|associ[ée]\\w*|co[- ]?constru\\w+|co[- ]?[ée]labor\\w+)\\b[^.]{0,40}{act}\\b"
+label = "l'équipe déclare avoir associé des non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\b(?:advisory|consultative) (?:group|board|panel|committee)\\b[^.]{0,60}\\b(?:of|with|composed of|made up of)\\b[^.]{0,30}{act}\\b"
+label = "groupe consultatif de non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\b(?:comit[ée]|groupe) (?:consultatif|d[ '’]?accompagnement|de pilotage)\\b[^.]{0,60}\\b(?:de|d[ '’]?|avec|compos[ée]\\w*)\\b[^.]{0,30}{act}\\b"
+label = "groupe consultatif de non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\bdata (?:were|was|are|is) (?:collected|recorded|gathered|contributed) by\\b[^.]{0,40}(?:{act}|amateur\\w*|naturalist\\w*|birdwatch\\w*|hobbyist\\w*)\\b"
+label = "données collectées par des non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\b(?:donn[ée]es|observations?|relev[ée]s)\\b[^.]{0,40}\\b(?:collect[ée]\\w*|r[ée]colt[ée]\\w*|transmises?|fournies?)\\b[^.]{0,30}\\bpar\\b[^.]{0,30}(?:{act}|amateur\\w*|naturalist\\w*)\\b"
+label = "données collectées par des non-scientifiques"
+
+# What EXPLAINS the participatory term otherwise (statistics, study subjects, elections, money, products…): never
+# cancels a core term, neutralises decisions on context alone
+
+[[exclude_patterns]]
+pattern = "\\b(participation|response|attendance) (rate|rates)\\b"
+label = "taux de participation (statistique)"
+
+[[exclude_patterns]]
+pattern = "\\btaux de (participation|reponse)\\b"
+label = "taux de participation (statistique)"
+
+[[exclude_patterns]]
+pattern = "\\b(participation|self selection|selection|non response) bias\\b"
+label = "biais de participation (méthodo)"
+
+[[exclude_patterns]]
+pattern = "\\bbiais de (participation|selection)\\b"
+label = "biais de participation (méthodo)"
+
+[[exclude_patterns]]
+pattern = "\\bparticipants were (recruited|enrolled|included|randomi)"
+label = "recrutement de participant·es"
+
+[[exclude_patterns]]
+pattern = "\\bwe recruited\\b|\\brecrutement des participants\\b"
+label = "recrutement de participant·es"
+
+[[exclude_patterns]]
+pattern = "\\b(randomi[sz]ed|double blind|placebo controlled) (controlled )?trial\\b"
+label = "essai randomisé classique"
+
+[[exclude_patterns]]
+pattern = "\\bessai (clinique )?randomise\\b"
+label = "essai randomisé classique"
+
+[[exclude_patterns]]
+pattern = "\\binclusion criteria\\b|\\bcriteres d inclusion\\b"
+label = "critères d'inclusion (sujets d'étude)"
+
+[[exclude_patterns]]
+pattern = "\\binformed consent\\b(?!.{0,120}(co design|co construction|participatory))"
+label = "consentement éclairé seul"
+
+[[exclude_patterns]]
+pattern = "\\b(voter turnout|electoral participation|voting behaviou?r|election survey)\\b"
+label = "participation électorale"
+
+[[exclude_patterns]]
+pattern = "\\b(taux de vote|comportement electoral|participation electorale)\\b"
+label = "participation électorale"
+
+[[exclude_patterns]]
+pattern = "\\b(opinion poll|public opinion survey|sondage d opinion)\\b"
+label = "sondage d'opinion"
+
+[[exclude_patterns]]
+pattern = "\\b(crowdfunding|financement participatif|equity crowdfunding)\\b"
+label = "financement participatif"
+
+[[exclude_patterns]]
+pattern = "\\b(profit sharing|participation financiere|participation aux benefices)\\b"
+label = "participation financière"
+
+[[exclude_patterns]]
+pattern = "\\b(user testing|usability testing|customer co creation|market research)\\b"
+label = "co-design produit / UX commercial"
+
+[[exclude_patterns]]
+pattern = "\\b(business|corporate|enterprise|firm|company) (stakeholders?|partners?)\\b"
+label = "parties prenantes d'entreprise"
+
+[[exclude_patterns]]
+pattern = "\\b(multicent(er|re)|international|interlaborator(y|ies)) (research )?(collaboration|consortium|network)\\b"
+label = "collaboration inter-laboratoires"
+
+[[exclude_patterns]]
+pattern = "\\bconsortium\\b(?!.{0,120}(citizen|citoyen|patient|public|communaut))"
+label = "consortium académique"
+
+[[exclude_patterns]]
+pattern = "\\b(interprofessional|interdisciplinary team|research team) collaboration\\b"
+label = "collaboration interprofessionnelle"
+
+[[exclude_patterns]]
+pattern = "\\b(open access|open data|data sharing|fair data)\\b(?!.{0,150}(citizen|citoyen|participatory|participativ|co produc|co construc))"
+label = "science ouverte sans coproduction"
+
+[[exclude_patterns]]
+pattern = "\\b(dissemination|outreach|science festival|fete de la science|cafe scientifique)\\b(?!.{0,150}(co design|co construc|participatory|participativ|citizen|citoyen))"
+label = "diffusion / vulgarisation seule"
+
+[[exclude_patterns]]
+pattern = "\\bpublic understanding of science\\b"
+label = "modèle déficitaire"
+
+[[exclude_patterns]]
+pattern = "\\bshared decision m?aking\\b(?!.{0,150}(research|recherche|co design|co construc|patient partner|public involvement|participatory))"
+label = "décision médicale partagée (soin)"
+
+[[exclude_patterns]]
+pattern = "\\b(collective memory|memoire collective)\\b(?!.{0,150}(participatory|participativ|citizen|citoyen|crowdsourc|co construc))"
+label = "mémoire collective (histoire)"
+
+[[exclude_patterns]]
+pattern = "\\b(clinical|expert|international|european|italian|s3) consensus\\b|\\b(guideline|guidelines|recommendations) (from|of|by) the\\b|\\bdelphi (study|survey|process|round)\\b(?!.{0,150}(citizen|citoyen|patient partner|lay|public involvement))"
+label = "consensus d'experts cliniques"
+
+[[exclude_patterns]]
+pattern = "\\blocal communities\\b(?!.{0,150}(participatory|participativ|citizen science|co produc|co design|co manage))"
+label = "communautés locales (gouvernance)"
+
+# German (December 2026, to be checked by a native speaker): co-production described…
+[[core_patterns]]
+pattern = "\\b{act}\\b[^.]{0,80}\\b(?:wurden|werden|waren|sind)\\s+(?:\\w+\\s+){0,3}(?:beteiligt|einbezogen|eingebunden|konsultiert)\\b[^.]{0,40}\\b(?:an|in|bei)\\b[^.]{0,40}\\b{stage}\\b"
+label = "acteurs non-scientifiques impliqués dans une étape de la recherche"
+[[core_patterns]]
+pattern = "\\b(?:gemeinsam mit|zusammen mit)\\b[^.]{0,40}{act}\\b[^.]{0,60}\\b(?:entwickelt|erarbeitet|gestaltet|konzipiert|erforscht|erhoben)\\b"
+label = "coproduction explicite avec des non-scientifiques"
+[[core_patterns]]
+pattern = "\\b(?:daten|beobachtungen|messungen|proben)\\b[^.]{0,40}\\b(?:gesammelt|erhoben|erfasst|gemeldet|geliefert)\\b[^.]{0,30}\\b(?:von|durch)\\b[^.]{0,30}(?:{act}|laien\\w*|hobby\\w*)\\b"
+label = "données collectées par des non-scientifiques"
+[[core_patterns]]
+pattern = "\\b(?:beirat|begleitgruppe|resonanzgruppe|steuergruppe)\\b[^.]{0,60}\\b(?:aus|mit|von)\\b[^.]{0,30}{act}\\b"
+label = "groupe consultatif de non-scientifiques"
+
+[[core_patterns]]
+pattern = "\\b{act}\\b[^.]{0,80}\\b(?:wurden|werden|waren|sind)\\b[^.]{0,20}\\b(?:an|in|bei)\\b[^.]{0,40}\\b{stage}\\b[^.]{0,40}\\b(?:beteiligt|einbezogen|eingebunden|mitgewirkt)\\b"
+label = "acteurs non-scientifiques impliqués dans une étape de la recherche"
+[[core_patterns]]
+pattern = "\\b(?:daten|beobachtungen|messungen|proben)\\b[^.]{0,40}\\b(?:von|durch)\\b[^.]{0,30}(?:{act}|laien\\w*|hobby\\w*)\\b[^.]{0,30}\\b(?:gesammelt|erhoben|erfasst|gemeldet|geliefert)\\b"
+label = "données collectées par des non-scientifiques"
+
+# … and what explains participation otherwise
+[[exclude_patterns]]
+pattern = "\\b(wahlbeteiligung|beteiligungsquote|rucklaufquote|teilnahmequote)\\b"
+label = "taux de participation (statistique)"
+[[exclude_patterns]]
+pattern = "\\b(teilnehmende|probanden|probandinnen|studienteilnehmende)\\b[^.]{0,30}\\b(rekrutiert|eingeschlossen|randomisiert)\\b"
+label = "recrutement de participant·es"
+[[exclude_patterns]]
+pattern = "\\brandomisierte\\w* (kontrollierte\\w* )?(studie|stud\\w*)\\b"
+label = "essai randomisé classique"
+[[exclude_patterns]]
+pattern = "\\beinschlusskriterien\\b"
+label = "critères d'inclusion (sujets d'étude)"
+[[exclude_patterns]]
+pattern = "\\b(wahlverhalten|meinungsumfrage\\w*)\\b"
+label = "participation électorale"
+[[exclude_patterns]]
+pattern = "\\b(gewinnbeteiligung|mitarbeiterbeteiligung|finanzielle beteiligung)\\b"
+label = "participation financière"
+[[exclude_patterns]]
+pattern = "\\b(nutzertest\\w*|usability test\\w*|marktforschung)\\b"
+label = "co-design produit / UX commercial"
+[[exclude_patterns]]
+pattern = "\\b(offentlichkeitsarbeit|wissenschaftsfestival|tag der offenen tur|scientifica)\\b(?!.{0,150}(burger|partizip|ko kreation|co design|citizen|mitforsch))"
+label = "diffusion / vulgarisation seule"
+[[exclude_patterns]]
+pattern = "\\bgemeinsame entscheidungsfindung\\b(?!.{0,150}(forschung|co design|partizip|patientenbeteiligung))"
+label = "décision médicale partagée (soin)"
+[[exclude_patterns]]
+pattern = "\\bkollektive\\w* gedachtnis\\b(?!.{0,150}(partizip|burger|citizen|crowdsourc))"
+label = "mémoire collective (histoire)"
+[[exclude_patterns]]
+pattern = "\\b(konsens\\w* (leitlinie|empfehlung)\\w*)\\b|\\bdelphi (studie|befragung|verfahren)\\b(?!.{0,150}(burger|patient|laien|offentlichkeit))"
+label = "consensus d'experts cliniques"

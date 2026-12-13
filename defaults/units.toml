@@ -1,0 +1,57 @@
+# Organisations outside the institution, shared by every institution (scp-harvest/units.py). A name that is one of the
+# institution's own names (its lists, instance.toml [[organisations]] names) is dropped for that institution.
+# Regular expressions on normalised text: lower case, no accents, punctuation as spaces; each is read from the start of
+# a word, and (for `patterns`) to the end of a word.
+
+[external]
+# Unit attribution (« External partners »): a mention of one of these in a unit, an affiliation or a description.
+pole_patterns = [
+    "partenaires? externes?", "partenaires? (non academique|de terrain|societe civile|du projet)", "societe savante",
+    "musee", "eawag", "wsl\\b", "empa\\b", "agroscope", "epfl\\b", "unige\\b", "unibe\\b", "unibas\\b", "unil\\b",
+    "universitat bern", "universitat basel", "universitat st gallen", "universitat luzern", "universitat zurich",
+    "university of zurich", "universite de geneve", "universite de fribourg", "universite de lausanne",
+    "science et cite", "schweiz forscht", "academies suisses", "wwf\\b", "pro natura", "birdlife",
+    "fondation(?!s)", "stiftung(?!en)", "association(?!s)", "verein\\b", "croix rouge", "rotes kreuz", "ong\\b",
+    "ngo\\b", "swiss tph", "idiap", "cooperative", "genossenschaft", "office (cantonal|federal)", "bundesamt",
+]
+# Named external organisations, cited in « Why this unit » (the « External partners » unit is added as a partner).
+# A generic plural (« des universités », « autres hautes écoles ») names no organisation.
+patterns = [
+    # universities and institutes of technology
+    "universit(?:e|y|at|aet|a|eit|iteit)", "univ", "unige", "unine", "unibe", "unibas", "unil", "uzh", "unifr", "unisg",
+    "eth(?: zurich|z)?", "epfl", "epf", "stanford", "karolinska(?: institutet)?", "university college", "dartmouth",
+    "sorbonne", "ulb", "ugent", "uqam",
+    # international networks and bodies named by their acronym or name
+    "reiunis", "l auf", "agence universitaire de la francophonie", "iucn", "uicn", "codesria", "unite psps", "psps",
+    # universities in the plural followed by their names (« universités de Lausanne, Savoie Mont Blanc et Grenoble »)
+    "universites (?:de|d) [a-z][a-z ]{2,40}? et [a-z]+",
+    # universities of applied sciences and teacher education
+    "haute ecole", "hes so", "hes", "hesav", "heig vd", "heig", "hetsl", "hets", "hemu", "hep(?: vaud| bejune| valais)?",
+    "hepia", "heds", "ecal", "zhaw", "zhdk", "phzh", "supsi", "fhnw", "bfh", "hslu", "fachhochschule", "hochschule",
+    # hospitals and research institutes
+    "hug", "hopitaux universitaires de geneve", "inselspital", "chuv", "usz", "swiss tph", "swiss tropical", "sib",
+    "swiss institute of bioinformatics", "idiap", "eawag", "empa", "agroscope", "wsl", "inserm", "cnrs",
+    "institut pasteur",
+    # foundations, associations, NGOs, cooperatives, companies
+    "fondation", "foundation", "stiftung", "fondazione", "fundacion", "association", "associazione", "asociacion", "verein",
+    "syndicat", "ong", "ngo", "cooperative", "sarl", "gmbh",
+    "croix rouge", "pro senectute", "pro infirmis", "eper", "caritas", "insieme", "avivo", "adlatus", "avasad", "grea",
+    "frc", "federation", "centre patronal", "chambre vaudoise", "romande energie", "services industriels", "swisstransplant",
+    "smarter medicine", "choosing wisely", "palliative vaud", "institution de lavigny", "hackuarium", "fablab",
+    "connaissance 3", "natureum", "serac", "lycee",
+    # public bodies (municipalities, cities, cantons, Confederation, offices)
+    "(?<!centre )villes? d(?:e|u|es)? [a-z]", "(?<!direction )communes? (?:du|de|d)", "municipalite", "canton (?:de|du|d)",
+    "stadt (?:zurich|winterthur|genf|bern|basel)", "kanton (?:zurich|bern|basel|genf)", "gemeinde", "bundesamt",
+    "regions? (?:de|du|d) [a-z]+", "la ville(?= *$)",
+    "etat (?:de|du) (?:vaud|geneve|fribourg|valais|neuchatel|jura|berne)", "office (?:cantonal|federal|du medecin cantonal)",
+    "direction generale (?:de|du|des)", "dgs", "dsas", "dgeo", "dfjc", "ofen", "ofsp", "ofev", "confederation",
+    "minister(?:e|ium|y)", "agence (?:de|du|des)", "organisation mondiale de la sante", "world health organi[sz]ation",
+    "services? cantona(?:l|ux)", "service des affaires culturelles",
+    # learned societies, registries, platforms, panels and networks, museums and cultural institutions
+    "societe (?:suisse|vaudoise|romande|genevoise|francaise|savante|academique)", "swiss society",
+    "swiss (?:[a-z0-9]+ ){0,3}(?:platform|panel|registry|network|foundation|association|families)", "swiss bee",
+    "academies suisses", "science et cite", "ta swiss", "cite des sciences", "musee", "museum", "palais de rumine",
+    "festival (?:de|du|des)", "rts", "radio television suisse", "srf", "wwf", "pro natura", "birdlife",
+]
+# Sites that publish for institutions (funders, national platforms): their pages are not media items.
+institutional_hosts = ["snf.ch", "schweizforscht.ch", "citscihelvetia.ch"]

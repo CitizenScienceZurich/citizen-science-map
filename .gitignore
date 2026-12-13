@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Réglages locaux : jamais dans le dépôt
+deploiement/config*.env
+!deploiement/config.exemple.env
+deploiement/.base*/
+
+
+# Produits du build et de la publication (build_cartographie.py, puis publier.py)
+scp-harvest/web/
+scp/data/
+
+# Fichiers de travail que le serveur régénère
+scp-harvest/logs/
+scp-harvest/backups/
+scp-harvest/cs_allsources_bruts.json
+scp-harvest/cs_allsources_candidats.json
+scp-harvest/cs_roster_candidats.json
+scp-harvest/config/snf_grants.json
+scp-harvest/config/cordis_projects.json
+scp-harvest/cs_revue_publie.json
+scp-harvest/cs_reservoir_repeches.json
+
+# Sorties d'outils de mesure et de revue
+scp-harvest/echantillon_aveugle/
+
+# Données des installations (et leurs copies) : jamais dans le dépôt
+/data/
+/sauvegardes/
+/.instance
+
+# Institution folders (context/<id>/): never in git, sent to the server by the deployment (README § 0, step 2)
+context/*/*
+!context/*/.gitignore

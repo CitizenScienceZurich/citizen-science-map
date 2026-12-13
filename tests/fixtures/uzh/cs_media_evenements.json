@@ -1,0 +1,61 @@
+{
+ "n": 4,
+ "items": [
+  {
+   "source": "Tages-Anzeiger",
+   "title": "Freiwillige zählen Wildbienen in Zürich",
+   "url": "https://exemple.org/uzh/media-1",
+   "doi": null,
+   "year": 2026,
+   "authors": [],
+   "snippet": "Citizen science at the University of Zurich.",
+   "institutions": [],
+   "etype": "news",
+   "scope_ok": true,
+   "scp_tier": "GARDER"
+  },
+  {
+   "source": "UZH News",
+   "title": "Citizen Science Day at UZH",
+   "url": "https://exemple.org/uzh/media-2",
+   "doi": null,
+   "year": 2026,
+   "authors": [],
+   "snippet": "Citizen science at the University of Zurich.",
+   "institutions": [
+    "UZH"
+   ],
+   "etype": "event",
+   "scope_ok": true,
+   "scp_tier": "GARDER"
+  },
+  {
+   "source": "NZZ",
+   "title": "Wie Freiwillige den Stadtlärm in Zürich kartieren",
+   "url": "https://exemple.org/uzh/media-3",
+   "doi": null,
+   "year": 2026,
+   "authors": [],
+   "snippet": "Citizen science at the University of Zurich.",
+   "institutions": [],
+   "etype": "news",
+   "scope_ok": true,
+   "scp_tier": "GARDER"
+  },
+  {
+   "source": "UZH News",
+   "title": "Mitmachen: Luftqualität im Quartier messen",
+   "url": "https://exemple.org/uzh/media-4",
+   "doi": null,
+   "year": 2026,
+   "authors": [],
+   "snippet": "Citizen science at the University of Zurich.",
+   "institutions": [
+    "UZH"
+   ],
+   "etype": "news",
+   "scope_ok": true,
+   "scp_tier": "GARDER"
+  }
+ ]
+}

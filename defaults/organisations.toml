@@ -1,0 +1,195 @@
+# How texts name organisations and partners (scp-harvest/build_cartographie.py, vocab.py): who leads, who is a partner,
+# which words are generic. Shared by every institution. Unless a list says otherwise, entries are fragments of regular
+# expressions on normalised text (lower case, no accents, punctuation as spaces). German and English completed in
+# December 2026: to be checked by native speakers.
+
+[partner_role]
+# the institution's team is declared a PARTNER in the unit or affiliation field (whole words)
+fr = ["participant(?:e|es|s)?", "partenaire associe(?:e)?", "co pilote", "membre (?:du|de l|de la) (?:consortium|alliance|reseau)"]
+en = ["associated partner"]
+de = ["projektpartner(?:in)?", "assoziierte[rs]? partner(?:in)?", "mitglied (?:des|der) (?:konsortiums|allianz|netzwerks)"]
+
+[generic_names]
+# words that name a kind of organisation, not an organisation (plain normalised words)
+fr = ["fondation", "association", "societe", "federation", "office", "service", "services", "ville", "villes", "commune",
+      "communes", "musee", "haute ecole", "cooperative", "universite", "canton", "etat"]
+en = ["university"]
+de = ["stiftung", "verein", "gesellschaft", "amt", "stadt", "gemeinde", "kanton", "museum", "hochschule", "universitat", "bundesamt"]
+
+[cite_heads]
+# what comes before an organisation's name in a phrase and is not part of it (raw text, case ignored), removed from the
+# start of a cited segment
+fr = ["[–—-]\\s*", "(?:et|avec)\\s+", "partenaires?\\s*:?\\s*", "en collaboration avec\\s+", "en partenariat avec\\s+",
+      "(?:consortium\\s+)?(?:coordonn|port|pilot|organis|financ|soutenu)[ée]e?\\s+(?:par|via)\\s+", "coordination\\s+",
+      "(?:à|au|aux|de|du|des|chez)\\s+", "financement\\s+", "(?:sur\\s+)?mandat(?:\\s+initial)?(?:\\s+de(?:\\s+la|\\s+l['’]|\\s+du)?)?\\s+",
+      "co-?fondat(?:eur|rice)s?\\s+", "collab(?:oration|\\.)?\\s+", "(?:les|la|le)\\s+", "l['’]\\s*"]
+en = ["(?:and|with|&)\\s+", "in collaboration with\\s+", "in partnership with\\s+", "(?:coordinated|led|run|organi[sz]ed|funded|supported)\\s+by\\s+", "the\\s+"]
+de = ["(?:und|mit)\\s+", "partner(?:innen)?\\s*:?\\s*", "in zusammenarbeit mit\\s+", "in kooperation mit\\s+", "(?:koordiniert|geleitet|getragen|organisiert|finanziert|unterstützt)\\s+(?:von|durch)\\s+", "(?:im\\s+)?auftrag\\s+(?:von|der|des)\\s+", "(?:der|die|das|dem|den)\\s+", "(?:von|vom|bei|beim)\\s+"]
+
+[generic_cite_words]
+# a generic word that names an organisation only together with its proper name (« association NADA »)
+all = ["fondation", "foundation", "stiftung", "fondazione", "association", "associazione", "verein", "ong", "ngo", "syndicat",
+       "cooperative", "federation", "musee", "museum"]
+
+[linking_words]
+# small words inside an organisation's name (« Université de La Havane »), plain normalised words
+fr = ["de", "du", "des", "la", "le", "les", "et", "pour"]
+en = ["of", "the", "and", "for"]
+de = ["der", "die", "das", "des", "und", "fur"]
+
+[partners_intro]
+# words that introduce partners in a description (raw text, case ignored)
+fr = ["partenaires?\\s*:", "en partenariat avec", "en collaboration avec", "avec le soutien d[eu']"]
+en = ["in partnership with", "in collaboration with", "partners?\\s*:"]
+de = ["partner(?:innen)?\\s*:", "projektpartner(?:innen)?\\s*:", "in zusammenarbeit mit", "in kooperation mit", "mit unterstützung (?:von|der|des)"]
+
+[partners_mention]
+# words around which a description may name a partner organisation (raw text, case ignored, whole words)
+fr = ["\\bpartenaires?\\b", "\\bpartenariats?\\b", "\\bcollaborations?\\b", "\\bcoop[ée]rations?\\b", "\\bavec\\b", "\\bchez\\b",
+      "\\bco-?port[ée]e?s?\\b", "\\bco-?port(?:e|ent)\\b", "\\bco-?requ[ée]rant", "\\bsoutien\\b", "\\bsoutenue?s? par\\b",
+      "\\bfinanc[ée]e?s? par\\b", "\\bfinancements?\\b", "\\bmandat[ée]?e?s?\\b", "\\bconjointement\\b",
+      "\\b(?:lanc|initi|anim|commandit|co-?dirig)[ée]e?s?\\b"]
+en = ["\\bpartners?\\b", "\\bwith\\b"]
+all = ["\\balliance\\b", "\\bconsortium\\b"]
+de = ["\\bpartner(?:innen|schaft)?\\b", "\\bzusammenarbeit\\b", "\\bkooperation\\b", "\\bgemeinsam mit\\b", "\\bunterstützt (?:von|durch)\\b", "\\bfinanziert (?:von|durch)\\b"]
+
+[partner_of]
+# « partner of: X, Y » in a description: the items are linked to the cards they name (raw text, case ignored); the
+# fragment ends where the list starts
+fr = ["partenaire de\\s*:?\\s*(?!(?:terrain|recherche|choix|confiance|longue date)\\b|(?:un|une|des|ses|leurs?)\\s)"]
+en = ["partner of\\s*:?\\s*(?!(?:the|a|an|its|their)\\s)"]
+de = ["partner(?:in)? von\\s*:?\\s*(?!(?:der|die|das|einer?|seine[mnr]?|ihre[mnr]?)\\s)"]
+
+[partnership_phrases]
+# a sentence of « Why listed? » that says a partnership (raw text, case ignored)
+fr = ["partena", "collabor", "\\bavec\\b", "mandat", "soutien", "soutenu", "financ", "co-?port", "co-?organis", "co-?requ",
+      "\\bmembre\\b"]
+en = ["\\bwith\\b"]
+all = ["consortium"]
+de = ["partner", "zusammenarbeit", "kooperation", "auftrag", "unterstütz", "finanzier", "\\bmitglied\\b"]
+
+[external_lead]
+# an external organisation explicitly LEADS (« organisé par TA-SWISS »): raw text, case ignored, followed by the name
+fr = ["port[ée]e?s? par", "coordonn[ée]e?s? par", "pilot[ée]e?s? par", "organis[ée]e?s? par", "initi[ée]e?s? par",
+      "dirig[ée]e?s? par", "men[ée]e?s? par"]
+en = ["led by", "coordinated by", "organi[sz]ed by", "run by"]
+de = ["geleitet von", "koordiniert von", "organisiert von", "getragen von", "durchgeführt von", "initiiert von", "unter der leitung (?:von|der|des)"]
+
+[carried_by]
+# who carries a resource, named in its description (« porté par X », « ein Projekt von X ») → the unit of X leads
+# (raw text, case ignored, followed by the name)
+fr = ["port[ée]e?s? par", "coordonn[ée]e?s? par", "rattach[ée]e?s?(?: aussi)? (?:à|au|aux)", "pilot[ée]e?s? par", "men[ée]e?s? par",
+      "h[ée]berg[ée]e?s? par", "initi[ée]e?s? par", "dirig[ée]e?s? par", "organis[ée]e?s? par"]
+en = ["led by", "coordinated by", "hosted by", "run by"]
+de = ["(?:ein|das) projekt (?:von|der|des)", "geleitet von", "koordiniert von", "angesiedelt (?:an|bei|am|beim)", "getragen von",
+      "durchgeführt von", "initiiert von", "organisiert von", "unter der leitung (?:von|der|des)",
+      "in trägerschaft (?:von|der|des)"]
+
+[public_body]
+# a public body named as an INSTITUTION: start of the normalised mention…
+fr = ["villes? d", "communes? d", "canton ", "etat d", "municipalite", "regions? d", "la ville"]
+de = ["stadt ", "gemeinde ", "kanton ", "bundesamt"]
+
+[public_body_named]
+# … and its capitalised name in the raw text (« la Ville de Montbrison », not « les habitants du canton »)
+fr = ["Villes? d", "Communes? d", "Canton d", "[ÉE]tat d", "Municipalit", "R[ée]gions? d", "la Ville\\b"]
+de = ["Stadt [A-ZÄÖÜ]", "Gemeinde [A-ZÄÖÜ]", "Kanton [A-ZÄÖÜ]", "Bundesamt\\b"]
+
+[org_words]
+# normalised generic word → how it is written in a raw text (case ignored)
+fondation = "fondation"
+foundation = "foundation"
+stiftung = "stiftung"
+fondazione = "fondazione"
+fundacion = "fundaci[óo]n"
+association = "association"
+associazione = "associazione"
+asociacion = "asociaci[óo]n"
+verein = "verein"
+ong = "ong"
+ngo = "ngo"
+cooperative = "coop[ée]rative"
+federation = "f[ée]d[ée]ration"
+musee = "mus[ée]e"
+museum = "museum"
+"haute ecole" = "haute [ée]cole"
+hochschule = "hochschule"
+fachhochschule = "fachhochschule"
+hes = "hes"
+syndicat = "syndicat"
+
+[job_titles]
+# a cited segment that starts with a job title is not the organisation's name (raw text, case ignored)
+fr = ["ancien", "ancienne", "professeur", "professeure", "directeur", "directrice", "responsable", "co-?doyen", "doyen",
+      "chercheur", "chercheuse", "collaborat", "charg[ée]", "maître", "maitre", "chef", "cheffe"]
+en = ["former", "professor", "director", "head of", "researcher", "lecturer"]
+de = ["ehemalige[rs]?", "professor(?:in)?", "direktor(?:in)?", "leiter(?:in)?", "projektleiter(?:in)?", "doktorand(?:in)?", "mitarbeiter(?:in)?", "dozent(?:in)?"]
+
+[acronym_common_words]
+# capitalised words that are not a project's acronym (plain normalised words)
+fr = ["recherche", "science", "sciences", "projet", "centre", "institut", "universite", "participative", "groupe", "reseau",
+      "service"]
+en = ["participatory", "community", "citizen", "living", "social", "health", "urban", "rural", "public", "association",
+      "covid", "covid-19", "toxic", "forest", "swiss", "alpine", "water", "food", "cancer", "mental", "global", "digital",
+      "ocean", "river", "lake", "open", "data", "smart", "green", "climate", "energy", "city", "nature"]
+de = ["forschung", "wissenschaft", "projekt", "zentrum", "gesundheit", "umwelt", "stadt", "klima", "wasser", "daten", "offene", "schweiz"]
+
+[generic_heads]
+# heads of « partner of » items that name no organisation (plain normalised phrases)
+fr = ["la recherche action", "le projet", "la recherche", "l etude", "le programme", "la plateforme", "l initiative",
+      "la demarche", "le mandat", "un projet"]
+de = ["das projekt", "die forschung", "das programm", "die plattform", "die initiative"]
+
+[generic_items]
+# items of a partner list that are common nouns, not names (plain normalised words)
+fr = ["musee", "musees", "association", "associations", "ong", "institution culturelle", "entreprise",
+      "administration publique", "fondation", "commune", "ville", "canton", "ecole", "universite", "reseau", "cooperative",
+      "collectif", "service"]
+de = ["museum", "verein", "stiftung", "gemeinde", "stadt", "kanton", "schule", "hochschule", "netzwerk", "unternehmen", "verwaltung"]
+
+[generic_cores]
+# cores of organisation names too generic to be searched in other cards (plain normalised phrases)
+fr = ["association", "fondation", "reseau", "cooperative", "federation", "societe", "partenaire externe",
+      "partenaires externes", "commune", "communes", "ville", "canton", "musee"]
+de = ["verein", "stiftung", "netzwerk", "genossenschaft", "gesellschaft", "gemeinde", "stadt", "kanton", "museum"]
+
+[head_stop]
+# heads of card names too generic to link cards that cite them (plain normalised phrases)
+all = ["recherche action", "living lab", "living labs", "science citoyenne", "sciences citoyennes", "recherche participative",
+       "budget participatif"]
+de = ["aktionsforschung", "burgerwissenschaft", "partizipative forschung", "reallabor"]
+
+[head_stop_monitoring]
+all = ["projet", "programme", "recherche action", "living lab", "science citoyenne", "sciences citoyennes"]
+de = ["projekt", "programm", "reallabor"]
+
+[place_qualifiers]
+# place words at the end of an organisation's name, dropped to find it in other cards (« Office du médecin cantonal
+# cantonal » → « office du medecin cantonal »); the institution's context terms and partner names are added at run
+# time (instance.toml [recognition]); plain normalised words
+all = ["schweiz", "suisse", "switzerland", "svizzera"]
+
+[generic_card_heads]
+# a card name that is only a generic head (« Projet FNS Agora », « Programme ») identifies no resource: the head…
+fr = ["projet", "programme", "subside", "recherche", "dispositif"]
+de = ["projekt", "programm", "forschungsprojekt"]
+[generic_card_qualifiers]
+# … optionally followed by these words
+all = ["fns", "snf", "snsf", "agora", "horizon", "interreg", "nccr", "pnr", "nfp", "sinergia", "spark"]
+fr = ["europeen", "de recherche", "participatif", "pilote", "national"]
+de = ["europaisch", "partizipativ", "pilot"]
+
+[org_prefixes]
+# a generic word at the start of an organisation's name, dropped to find the name elsewhere (« Association pour la
+# Sauvegarde du lac » → « sauvegarde du lac »), with the small words after it
+fr = ["association", "fondation", "cooperative", "federation", "societe"]
+de = ["verein", "stiftung", "genossenschaft", "gesellschaft"]
+[org_prefix_links]
+fr = ["de", "des", "du", "pour", "la", "le", "les", "l"]
+de = ["der", "die", "das", "des", "fur", "zur", "zum"]
+
+[name_ends]
+# words after which a sentence goes on and the organisation's name has ended (« HETSL pour favoriser… »), raw text
+fr = ["pour", "afin", "qui", "dont", "sur", "dans", "en vue", "lors", "autour", "visant"]
+en = ["to", "which", "who", "in order"]
+de = ["um", "damit", "welche[rs]?", "zur förderung"]

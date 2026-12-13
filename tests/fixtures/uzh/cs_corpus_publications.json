@@ -1,0 +1,107 @@
+{
+ "n": 6,
+ "publications": [
+  {
+   "id": "pub-001",
+   "title": "Citizen science monitoring of wild bees in Zurich gardens",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.1",
+   "url": "https://doi.org/10.99998/uzh.fixture.1",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-002",
+   "title": "Participatory research with patients on long-term care in Zurich",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.2",
+   "url": "https://doi.org/10.99998/uzh.fixture.2",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-003",
+   "title": "Bürgerwissenschaft in der Stadtökologie: eine Fallstudie aus Zürich",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.3",
+   "url": "https://doi.org/10.99998/uzh.fixture.3",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-004",
+   "title": "Co-designing a public health survey with residents",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.4",
+   "url": "https://doi.org/10.99998/uzh.fixture.4",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "co-design"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  },
+  {
+   "id": "pub-005",
+   "title": "A citizen science dataset of urban noise measurements",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.5",
+   "url": "https://doi.org/10.99998/uzh.fixture.5",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "dataset"
+  },
+  {
+   "id": "pub-006",
+   "title": "Participatory mapping of green spaces (removed by a tracked correction)",
+   "year": 2025,
+   "source": "OpenAlex",
+   "doi": "10.99998/uzh.fixture.6",
+   "url": "https://doi.org/10.99998/uzh.fixture.6",
+   "authors": [
+    "Anna Muster",
+    "Peter Beispiel"
+   ],
+   "phrases": [
+    "citizen science"
+   ],
+   "scp_tier": "GARDER",
+   "kind": "publication"
+  }
+ ]
+}

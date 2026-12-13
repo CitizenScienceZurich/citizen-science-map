@@ -1,0 +1,43 @@
+# Status of a project read in its text (scp-harvest/build_cartographie.py, vocab.py). Entries are fragments of regular
+# expressions, read without case. German added in December 2026: to be checked by a native speaker.
+
+[status.ended]
+# the project is over (« achevé », « completed », « abgeschlossen ») — whole words
+fr = ["achev[ée]e?s?", "termin[ée]e?s?", "clos", "cl[ôo]tur[ée]e?s?", "a pris fin", "s['’]est (?:achev|termin)\\w*",
+      "participation termin[ée]e?"]
+en = ["ended", "completed", "concluded"]
+de = ["abgeschlossen(?:e|en|er|es)?", "beendet(?:e|en|er|es)?", "ausgelaufen(?:e|en|er|es)?", "fertiggestellt",
+      "wurde abgeschlossen", "ist abgeschlossen"]
+
+[status.ongoing]
+# the project is running; each fragment carries its own word boundaries
+fr = ["\\(en cours\\b", "\\ben cours\\)", "\\ben cours depuis\\b", "\\btoujours en cours\\b", "\\best en cours\\b",
+      "\\bprojet en cours\\b", "\\ben cours de r[ée]alisation\\b"]
+en = ["\\bongoing\\b"]
+de = ["\\blaufend(?:e|en|er|es)?\\b", "\\bläuft (?:noch|derzeit|zurzeit|bis)\\b", "\\blaeuft (?:noch|derzeit|zurzeit|bis)\\b",
+      "\\bnoch nicht abgeschlossen\\b", "\\bin durchführung\\b", "\\bderzeit aktiv\\b"]
+
+[status.negation]
+# a negation just before a mention: the mention does not count literally (ends the text before it)
+fr = ["\\bn\\s*['’]\\s*(?:est|a|etait|était|sont|ont)\\s+(?:pas|plus|jamais)(?:\\s+encore)?", "\\bpas\\s+encore", "\\bnon",
+      "\\bjamais"]
+en = ["\\bnot(?:\\s+yet)?", "\\bno\\s+longer", "\\bnever"]
+de = ["\\bnicht(?:\\s+mehr)?", "\\bnoch\\s+nicht", "\\bnie"]
+
+[status.phase]
+# a year range of a PHASE (« pilote 2019-2023 »), not of the whole project (ends the text before it)
+fr = ["\\bpilote?s?", "\\bphase\\s+pilote"]
+en = ["\\bpilot\\s+phase", "\\bpilot\\s+study"]
+de = ["\\bpilotphase", "\\bpilotprojekt", "\\bpilotstudie"]
+
+[status.still]
+# says explicitly that the project goes on beyond a dated phase
+fr = ["\\btoujours en cours\\b"]
+en = ["\\bstill (?:ongoing|running|in progress)\\b"]
+de = ["\\bläuft weiterhin\\b", "\\blaeuft weiterhin\\b", "\\bweiterhin aktiv\\b"]
+
+[status.range_words]
+# between two years or dates of a period (« 2019 à 2023 », « 2019 to 2023 », « 2019 bis 2023 »), besides dashes
+fr = ["à", "au"]
+en = ["to"]
+de = ["bis"]

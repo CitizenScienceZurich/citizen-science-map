@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin</title>
+<link rel="stylesheet" href="admin.css?v=2026-12-06b">
+</head>
+<body>
+<!-- Admin view of the map: the review and the runs (backend: scp-harvest/admin_server.py, behind nginx's admin
+     password). Texts: data-i18n="key", dictionaries in admin/i18n/<lang>.json; the language mechanism is the site's
+     (../i18n.js). -->
+<header class="top"><div class="wrap">
+  <div class="brand"><h1><span data-i18n="admin.title">Administration</span> · <span id="instName"></span></h1>
+    <p class="sub" id="liveLine"></p></div>
+  <div class="right">
+    <span class="who" id="who"></span>
+    <div class="langs" id="langs" role="group" hidden></div>
+    <a href="../" data-i18n="admin.toMap">Voir la carte</a>
+  </div>
+</div></header>
+
+<main class="wrap" id="main">
+  <p class="banner" id="banner" hidden></p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-decide" aria-controls="pane-decide" aria-selected="true" data-tab="decide"><span data-i18n="admin.tab.decide">À décider</span> <span class="count" id="nDecide"></span></button>
+    <button role="tab" id="tab-published" aria-controls="pane-published" aria-selected="false" data-tab="published"><span data-i18n="admin.tab.published">Publié automatiquement</span> <span class="count" id="nPublished"></span></button>
+    <button role="tab" id="tab-sites" aria-controls="pane-sites" aria-selected="false" data-tab="sites"><span data-i18n="admin.tab.sites">Sites</span> <span class="count" id="nSites"></span></button>
+    <button role="tab" id="tab-runs" aria-controls="pane-runs" aria-selected="false" data-tab="runs"><span data-i18n="admin.tab.runs">Mises à jour</span> <span class="count" id="nRunning"></span></button>
+  </nav>
+
+  <section class="reviewbar" id="reviewbar">
+    <div class="line">
+      <strong id="reviewTitle"></strong>
+      <span class="muted" id="reviewCounts"></span>
+      <span class="saved muted" id="saved" aria-live="polite"></span>
+    </div>
+    <div class="line actions">
+      <button id="btnNew" data-i18n="admin.review.new">Nouvelle revue</button>
+      <button id="btnPreview" data-i18n="admin.review.preview">Aperçu</button>
+      <button id="btnApply" class="primary" data-i18n="admin.review.apply">Appliquer et publier</button>
+      <span class="sep"></span>
+      <a id="btnXlsx" class="button" href="#" data-i18n="admin.review.download">Télécharger le classeur</a>
+      <label class="button" for="upload" data-i18n="admin.review.upload">Déposer un classeur rempli</label>
+      <input type="file" id="upload" accept=".xlsx" hidden>
+    </div>
+  </section>
+
+  <section id="pane-decide" class="pane" role="tabpanel" aria-labelledby="tab-decide">
+    <div class="filters">
+      <input type="search" id="q" data-i18n-placeholder="admin.filter.search" placeholder="Rechercher">
+      <select id="fType" data-i18n-aria="admin.filter.type"></select>
+      <select id="fVerdict" data-i18n-aria="admin.filter.verdict"></select>
+      <select id="fSource" data-i18n-aria="admin.filter.source"></select>
+      <select id="fState" data-i18n-aria="admin.filter.state"></select>
+      <label><input type="checkbox" id="fDup"> <span data-i18n="admin.filter.duplicates">doublons possibles</span></label>
+      <span class="bulk"><span id="nShown"></span>
+        <select id="bulkWord" data-i18n-aria="admin.bulk.aria"></select>
+        <button id="bulkGo" data-i18n="admin.bulk.go">Appliquer aux lignes filtrées</button></span>
+    </div>
+    <p class="keys muted" data-i18n="admin.keys">Clavier : j / k ligne suivante / précédente, 1 publier, 2 limite, 3 rejeter, 0 effacer, Entrée détails.</p>
+    <div class="rows" id="rowsDecide"></div>
+    <button id="moreDecide" class="more" hidden data-i18n="admin.more">Afficher plus</button>
+  </section>
+
+  <section id="pane-published" class="pane" role="tabpanel" aria-labelledby="tab-published" hidden>
+    <div class="filters">
+      <input type="search" id="qp" data-i18n-placeholder="admin.filter.search" placeholder="Rechercher">
+      <select id="fStateP" data-i18n-aria="admin.filter.state"></select>
+    </div>
+    <div class="rows" id="rowsPublished"></div>
+    <button id="morePublished" class="more" hidden data-i18n="admin.more">Afficher plus</button>
+  </section>
+
+  <section id="pane-sites" class="pane" role="tabpanel" aria-labelledby="tab-sites" hidden>
+    <p class="muted" data-i18n="admin.sites.help">Les sites lus par la collecte. Un site ajouté ici compte comme une ligne de la liste Excel : ses pages sont lues à la prochaine lecture des sites, et une page de ce site prouve le rattachement.</p>
+    <form id="siteForm" class="siteform" autocomplete="off">
+      <label><span data-i18n="admin.sites.name">Nom</span> <input id="siteName" required maxlength="120" data-i18n-placeholder="admin.sites.namePh" placeholder="Institut de …"></label>
+      <label><span data-i18n="admin.sites.url">Adresse</span> <input id="siteUrl" required maxlength="500" data-i18n-placeholder="admin.sites.urlPh" placeholder="www.exemple.ch/institut"></label>
+      <label><span data-i18n="admin.sites.comment">Commentaire</span> <input id="siteComment" maxlength="500"></label>
+      <button class="primary" type="submit" data-i18n="admin.sites.add">Ajouter le site</button>
+    </form>
+    <p class="banner" id="sitesSkipped" hidden></p>
+    <div class="line sitesbar"><span class="muted" id="sitesCrawled"></span><span class="sep"></span>
+      <a class="button" id="btnSitesXlsx" href="api/sites.xlsx" data-i18n="admin.sites.download">Télécharger tous les sites</a></div>
+    <table class="runs sites"><thead><tr>
+      <th data-i18n="admin.sites.col.name">Site</th><th data-i18n="admin.sites.col.origin">Origine</th>
+      <th data-i18n="admin.sites.col.crawl">Dernière lecture</th><th></th>
+    </tr></thead><tbody id="sitesBody"></tbody></table>
+  </section>
+
+  <section id="pane-runs" class="pane" role="tabpanel" aria-labelledby="tab-runs" hidden>
+    <div class="schedule" id="schedule"></div>
+    <div class="jobs" id="jobs"></div>
+    <h2 data-i18n="admin.runs.history">Dernières mises à jour</h2>
+    <table class="runs"><thead><tr>
+      <th data-i18n="admin.runs.job">Tâche</th><th data-i18n="admin.runs.user">Par</th>
+      <th data-i18n="admin.runs.started">Début</th><th data-i18n="admin.runs.state">État</th><th></th>
+    </tr></thead><tbody id="runsBody"></tbody></table>
+    <div class="log" id="logBox" hidden>
+      <div class="line"><strong id="logTitle"></strong>
+        <button id="btnStop" class="danger" hidden data-i18n="admin.runs.stop">Arrêter</button></div>
+      <pre id="logText"></pre>
+      <pre id="ownLogText" hidden></pre>
+    </div>
+    <h2 data-i18n="admin.alerts">Alertes récentes</h2>
+    <pre id="alerts" class="muted"></pre>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText"></p>
+    <div id="dlgFields"></div>
+    <pre id="dlgPre" hidden></pre>
+    <div class="line actions">
+      <button value="cancel" id="dlgCancel" data-i18n="admin.cancel">Annuler</button>
+      <button value="ok" id="dlgOk" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../i18n.js?v=2026-12-06b"></script>
+<script src="admin.js?v=2026-12-06b"></script>
+</body>
+</html>

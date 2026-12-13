@@ -1,0 +1,19 @@
+{
+ "_meta": {
+  "role": "Surcharges manuelles TRACÉES appliquées par build_cartographie.py. Les sources ne sont jamais modifiées : on corrige ici, par identifiant de carte, ce que les règles du build ne peuvent pas trancher seules.",
+  "format": {
+   "exclusions": "{id: {categorie, motif, garder?}} → carte retirée (pas supprimée des sources), comptée dans meta.exclusions[categorie] ; avec « garder » (doublon), l'ancien lien #id= est redirigé vers la fiche gardée (meta.redirections) et ses personnes / année / lien y sont reportés ; sans « garder », le motif est publié dans meta.retraits",
+   "types": "{id: {type, motif}} → type « de travail » (catégorie source) ; le build en déduit le type d'affichage (ex. production → projet)",
+   "poles": "{id: {pole, partenaires?, motif}} → pôle porteur (libellé de la liste fermée) + partenaires",
+   "themes": "{id: {theme, motif}} → clé de thème (formes, sante, enviro, democratie, humanites, sts, autres)",
+   "medias": "{id med-…: {classe: média|publication|exclu, subtype?, categorie?, motif}} → classement d'un item de la veille médias",
+   "noms": "{id: {nom, prenom, motif}} → découpage nom/prénom quand la règle se trompe (tri par nom de famille)",
+   "alias_personnes": "{nom variante: {nom_canonique, motif}} → la variante est remplacée partout (fiches personnes, listes de personnes, auteur·es) ; les deux fiches personnes fusionnent",
+   "affiliations": "{id personne: {affiliation, source, motif}} → affiliation VÉRIFIÉE à la main (annuaire de l'institution…) qui remplace celle de la fiche source ; `source` est affichée comme provenance (champ affiliation_source) et l'affiliation sert à attribuer le pôle (une affiliation « OpenAlex (non vérifiée) » n'y sert plus)",
+   "fiches": "{id: {description?, affiliation?, faculty?, url?, year?, date?, motif}} → corrige les champs d'une carte, QUELLE QU'ELLE SOIT (fiche vérifiée, publication, média), avant toute règle du build puis à nouveau en fin de build ; une valeur null RETIRE le champ. `faculty` = unité indiquée par la source (citée dans « Pourquoi ce pôle »). Textes non vides, year entier, date AAAA-MM-JJ.",
+   "lexique": "{ajouts: [{theme, terme, motif}], retraits: [{theme, terme, motif}]} → mot-clé ajouté à la liste d'un thème, ou retiré de cette liste, avant le classement des cartes par thème",
+   "textes": "{mediation: {texte, motif}} → texte de la rubrique d'aide « Médiation scientifique » (900 caractères conseillés)"
+  },
+  "regle": "Chaque surcharge porte un « motif » (obligatoire). ABSENT, ce fichier déclenche une ALERTE et le build fonctionne en mode dégradé ; PRÉSENT mais illisible ou de schéma invalide — racine ou section qui n'est pas un objet, ET (V3) une seule ENTRÉE invalide : entrée non-objet, motif absent, pôle / partenaire / thème / type / classe de média inconnu, champ mal typé — le build s'arrête (code 1) et la page en ligne est conservée."
+ }
+}

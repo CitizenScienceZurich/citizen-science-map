@@ -1,0 +1,1944 @@
+# Participatory-research vocabulary, shared by all institutions. Tab-separated. An institution adds its own terms in keywords.xlsx.
+# list: core, core-soft (generic label, needs corroboration), context, actor, process: relevance criterion (scp_pertinence)
+#       strong, medium: what the harvest looks for in a text. language: searches are sent only in the institution's languages.
+#       search: phrases sent first to every service, in this order.
+list	language	term
+search	en	citizen science
+search	en	participatory research
+search	en	community-based participatory research
+search	en	participatory action research
+search	en	crowdsourcing
+search	en	participatory science
+search	en	community science
+search	en	patient and public involvement
+search	en	science shop
+search	en	living lab
+search	en	co-production of knowledge
+search	en	participatory mapping
+search	en	community-based research
+search	en	public engagement with science
+search	de	Bürgerwissenschaft
+search	de	Bürgerwissenschaften
+search	de	Bürgerforschung
+search	de	partizipative Forschung
+search	de	partizipative Wissenschaft
+search	de	partizipative Aktionsforschung
+search	de	partizipative Gesundheitsforschung
+search	de	Mitmachforschung
+search	de	Laienforschende
+search	de	Bürgerbeteiligung in der Forschung
+search	de	Patientenbeteiligung
+search	de	Reallabor
+search	fr	science citoyenne
+search	fr	sciences citoyennes
+search	fr	sciences participatives
+search	fr	recherche participative
+search	fr	science participative
+search	fr	recherche-action participative
+search	fr	budget participatif
+search	fr	panel citoyen
+search	fr	boutique des sciences
+search	fr	patients partenaires
+search	fr	co-construction des savoirs
+search	fr	médiation scientifique
+core	en	citizen science
+core	en	citizen sciences
+core	en	citizen scientist
+core	en	citizen scientists
+core	en	community science
+core	en	volunteer science
+core	en	volunteer scientists
+core	en	participatory science
+core	en	participatory sciences
+core	en	participatory research
+core	fr	science citoyenne
+core	fr	sciences citoyennes
+core	fr	science participative
+core	fr	sciences participatives
+core	fr	recherche participative
+core	fr	recherches participatives
+core	fr	sciences citoyennes et participatives
+core	fr	citoyens-chercheurs
+core	fr	citoyen nes chercheur es
+core	en	citizen researchers
+core	en	lay researchers
+core	en	co-researchers
+core	fr	co-chercheurs
+core	fr	co-chercheur es
+core	en	peer researcher
+core	en	peer researchers
+core	fr	pair-chercheur
+core	en	co-research
+core	fr	co-recherche
+core	de	bürgerwissenschaft
+core	de	buergerwissenschaft
+core	de	partizipative forschung
+core	en	citizen and participatory science
+core	de	bürgerwissenschaften
+core	de	buergerwissenschaften
+core	de	bürgerwissenschaftler
+core	de	bürgerwissenschaftlerinnen
+core	de	bürgerwissenschaftliche
+core	de	bürgerwissenschaftlichen
+core	de	bürgerforschung
+core	de	bürgerforschende
+core	de	partizipative wissenschaft
+core	de	partizipative wissenschaften
+core	de	partizipatives forschen
+core	de	partizipative forschungsprojekte
+core	de	partizipative aktionsforschung
+core	de	partizipative gesundheitsforschung
+core	de	mitmachforschung
+core	de	mitforschende
+core	de	mitforschen
+core	de	laienforschende
+core	de	laienforscher
+core	de	laienforscherinnen
+core	de	ko-forschende
+core	de	co-forschende
+core	de	forschen mit bürgerinnen und bürgern
+core	en	participatory action research
+core	fr	recherche-action participative
+core	fr	action-recherche participative
+core	en	community-based participatory research
+core	en	cbpr
+core	en	community based participatory
+core	fr	recherche communautaire
+core	fr	action-recherche communautaire
+core	en	community-based action research
+core	en	participatory health research
+core	fr	recherche participative en santé
+core	en	participatory epidemiology
+core	en	popular epidemiology
+core	fr	épidémiologie participative
+core	en	participatory inquiry
+core	fr	enquête participative
+core	en	collaborative inquiry
+core	fr	enquête collaborative
+core	fr	co-enquête
+core	fr	co-enquêteur
+core	fr	co-enquêteurs
+core	en	patient and public involvement
+core	en	public and patient involvement
+core	en	patient and public engagement
+core	en	patient and public partners
+core	en	patient partners
+core	en	patient partner
+core	fr	patients partenaires
+core	fr	patient es partenaires
+core	fr	partenariat patient
+core	en	patient partnership
+core	en	patient-led research
+core	fr	implication des patients et du public
+core	fr	implication et engagement des patient es et du public
+core	fr	partenariat avec les patient es et le public
+core	en	research-driven patient communities
+core	fr	collège citoyen
+core	fr	essais cliniques participatifs
+core	en	participatory clinical trials
+core	en	citizens jury
+core	en	citizens juries
+core	fr	jury citoyen
+core	fr	jurys citoyens
+core	en	citizens assembly
+core	en	citizens assemblies
+core	fr	assemblée citoyenne
+core	fr	assemblées citoyennes
+core	fr	convention citoyenne
+core	fr	conventions citoyennes
+core	en	citizens convention
+core	en	citizen panel
+core	en	citizens panel
+core	en	citizens panels
+core	fr	panel citoyen
+core	fr	panels citoyens
+core	en	mini-public
+core	en	mini-publics
+core	en	deliberative mini-public
+core	en	deliberative mini-publics
+core	fr	mini publics délibératifs
+core	en	citizens forum
+core	fr	forum citoyen
+core	fr	forums citoyens
+core	en	citizen forum
+core	en	deliberative democracy
+core	fr	démocratie délibérative
+core	en	deliberative assembly
+core	fr	démocratie participative
+core	en	participatory democracy
+core	en	public deliberation
+core	fr	délibération citoyenne
+core	en	citizen deliberation
+core	en	sortition
+core	en	lottocracy
+core	en	participatory budgeting
+core	fr	budget participatif
+core	fr	budgets participatifs
+core	en	citizen consultation
+core	fr	consultation citoyenne
+core	fr	cahiers de doléances
+core	en	citizens grievance books
+core	fr	conseil de quartier
+core	fr	conseils de quartier
+core	en	neighbourhood council
+core	fr	table de quartier
+core	en	participatory monitoring
+core	fr	monitoring citoyen
+core	en	citizen monitoring
+core	en	citizen observation
+core	fr	observation citoyenne
+core	fr	observation naturaliste participative
+core	en	participatory data collection
+core	fr	collecte participative
+core	fr	collecte participative de données
+core	en	citizen data collection
+core	en	citizen-collected
+core	fr	capteurs citoyens
+core	en	citizen sensors
+core	en	citizen sensing
+core	en	participatory sensing
+core	en	participatory air quality monitoring
+core	fr	mesure participative de la qualité de l air
+core	en	participatory mapping
+core	fr	cartographie participative
+core	en	participatory gis
+core	en	volunteered geographic information
+core	en	participatory inventory
+core	fr	inventaire participatif
+core	fr	atlas participatif
+core	en	participatory atlas
+core	en	citizen atlases
+core	fr	atlas citoyens
+core	fr	recensement participatif
+core	en	participatory census
+core	en	participatory species census
+core	en	participatory phenology
+core	en	farmer-led research
+core	en	farmer-led monitoring
+core	en	participatory plant breeding
+core	fr	sélection participative des semences
+core	en	participatory agroecology
+core	fr	agriculture participative
+core	fr	observatoire paysan
+core	en	farmer observatory
+core	en	citizen seismology
+core	fr	sismologie citoyenne
+core	en	citizen hydrology
+core	en	citizen glaciology
+core	fr	glaciologie citoyenne
+core	en	participatory meteorology
+core	fr	météorologie participative
+core	en	citizen weather monitoring
+core	en	participatory climatology
+core	fr	climatologie participative
+core	en	biodiversity citizen science
+core	fr	sciences participatives en biodiversité
+core	fr	biodiversité citoyenne
+core	fr	données naturalistes citoyennes
+core	en	citizen neuroscience
+core	fr	neurosciences citoyennes
+core	en	citizen cognitive science
+core	en	citizen pharmacovigilance
+core	fr	pharmacovigilance citoyenne
+core	en	scientific crowdsourcing
+core	fr	crowdsourcing scientifique
+core	en	crowdsourced transcription
+core	fr	transcription participative
+core	en	participatory transcription
+core	en	collaborative transcription
+core	fr	transcription collaborative
+core	en	heritage crowdsourcing
+core	fr	crowdsourcing patrimonial
+core	en	archive crowdsourcing
+core	fr	crowdsourcing d archives
+core	en	crowdsourced language mapping
+core	fr	crowdsourcing linguistique
+core	en	linguistic crowdsourcing
+core	en	crowdsourced genealogy
+core	fr	généalogie collaborative
+core	en	collaborative genealogy
+core	en	participatory indexing
+core	fr	indexation participative
+core	en	civic hackathon
+core	fr	hackathon citoyen
+core	en	co-production of knowledge
+core	en	knowledge co-production
+core	en	coproduction of knowledge
+core	fr	co-production de connaissances
+core	fr	co-production de savoirs
+core	fr	coproduction des connaissances
+core	fr	co-construction des savoirs
+core	en	co-construction of knowledge
+core	en	knowledge co-construction
+core	en	lay expertise
+core	fr	expertise profane
+core	fr	expérience vécue des personnes concernées
+core	fr	savoirs des habitant es
+core	fr	expertise habitante
+core	en	inhabitant expertise
+core	en	resident expertise
+core	fr	savoirs paysans
+core	en	peasant knowledge
+core	en	indigenous and local knowledge
+core	en	epistemic extractivism
+core	fr	extractivisme scientifique
+core	en	ladder of participation
+core	fr	échelle de participation
+core	en	tokenistic participation
+core	fr	participation alibi
+core	fr	instrumentalisation de la participation
+core	fr	recherche avec les gens et non sur eux
+core	en	research with rather than on people
+core	en	photovoice
+core	fr	théâtre-forum
+core	en	forum theatre
+core	fr	théâtre participatif
+core	en	participatory theatre
+core	en	participatory workshop
+core	en	participatory workshops
+core	fr	atelier participatif
+core	fr	ateliers participatifs
+core	en	participatory design workshop
+core	en	participatory design
+core	fr	design participatif
+core	en	participatory co-design
+core	fr	atelier de design participatif
+core	fr	marche exploratoire
+core	fr	marches exploratoires
+core	en	exploratory walk
+core	en	exploratory walks
+core	en	walking interview
+core	en	go-along method
+core	fr	diagnostic partagé
+core	en	toxic tour
+core	en	science shop
+core	fr	boutique des sciences
+core	fr	boutiques des sciences
+core	en	science shops
+core	en	living knowledge network
+core	en	university-community partnership
+core	fr	partenariat université-société civile
+core	en	citizen humanities
+core	fr	humanités citoyennes
+core	en	participatory digital humanities
+core	fr	humanités numériques participatives
+core	en	community archives
+core	fr	archives communautaires
+core	en	participatory archives
+core	fr	archives participatives
+core	en	community archaeology
+core	en	participatory archaeology
+core	fr	archéologie participative
+core	en	community-based language documentation
+core	en	participatory public history
+core	fr	histoire publique participative
+core	fr	histoire orale participative
+core	en	collaborative ethnography
+core	fr	ethnographie collaborative
+core	en	community memory projects
+core	fr	plateforme participative de mémoire
+core	en	participatory urban planning
+core	fr	urbanisme participatif
+core	fr	planification participative
+core	en	participatory planning
+core	en	participatory spatial planning
+core	fr	aménagement participatif
+core	fr	projet urbain participatif
+core	en	participatory urban project
+core	en	urban co-production
+core	fr	co-production urbaine
+core	en	participatory urban governance
+core	fr	gouvernance urbaine participative
+core	en	participatory governance
+core	fr	gouvernance participative
+core	fr	co-construction territoriale
+core	en	territorial co-construction
+core	fr	recherche participative territoriale
+core	fr	enquête participative territoriale
+core	fr	chantiers participatifs
+core	fr	co-production en santé
+core	en	coproduction in health
+core	en	health coproduction
+core	fr	co-recherche en santé
+core	fr	panel citoyen en santé
+core	fr	laboratoire citoyen
+core	fr	laboratoires citoyens
+core	en	citizen laboratory
+core	en	community advisory board
+core	en	community advisory boards
+core	en	citizen advisory group
+core	en	citizen advisory groups
+core	en	citizens advisory group
+core	fr	groupes consultatifs de citoyen nes
+core	en	society advisory group
+core	en	participatory mental health research
+core	fr	santé mentale participative
+core	en	participatory health promotion
+core	fr	promotion de la santé participative
+core	fr	médecine participative
+core	en	participatory medicine
+core	fr	démocratie sanitaire
+core	fr	démocratie en santé
+core	en	health democracy
+core	en	democratic health governance
+core	en	european citizen science association
+core	en	eu-citizen science
+core	en	citizenscience eu
+core	en	citizenscience ch
+core	de	schweiz forscht
+core	en	citsschelvetia
+core	en	citscihelvetia
+core	en	citizen science network switzerland
+core	fr	réseau suisse de sciences citoyennes
+core	fr	réseau romand science et cité
+core	fr	fondation science et cité
+core	en	zooniverse
+core	en	scistarter
+core	en	living knowledge
+core	en	science with and for society
+core	en	swafs
+core	en	snsf agora
+core	fr	fns agora
+core	fr	programme agora du fns
+core	fr	instrument agora
+core	fr	opération fourmis
+core	fr	tous scientifiques
+core	en	public engagement in research
+core	en	publicly engaged research
+core	en	engaged research with communities
+core-soft	en	participative research
+core-soft	en	participatory study
+core-soft	en	participatory studies
+core-soft	en	community-based research
+core-soft	fr	laboratoire des patients
+core-soft	fr	laboratoire des patient e s
+core-soft	en	lay knowledge
+core-soft	fr	savoirs profanes
+core-soft	fr	science et cité
+core-soft	fr	savoirs expérientiels
+core-soft	en	experiential knowledge
+core-soft	en	body mapping
+core-soft	fr	croisement des savoirs
+core-soft	en	crossing of knowledge
+core-soft	en	merging of knowledges
+core-soft	fr	savoirs situés
+core-soft	en	situated knowledge
+core-soft	en	participatory approach
+core-soft	fr	approche participative
+core-soft	fr	démarche participative
+core-soft	en	participatory foresight
+core-soft	fr	prospective participative
+core-soft	fr	recherche-action
+core-soft	en	participatory development
+core-soft	en	participatory evaluation
+core-soft	fr	évaluation participative
+core-soft	en	participatory methods
+core-soft	fr	méthodes participatives
+core-soft	en	participatory platform
+core-soft	fr	plateforme participative
+core-soft	en	participatory intervention
+core-soft	en	participatory protocol
+context	en	co-design
+context	fr	co-conception
+context	en	co-creation
+context	en	co-produced
+context	en	co-production
+context	en	coproduction
+context	en	co-development
+context	fr	co-développement
+context	en	co-analysis
+context	en	co-analyse
+context	en	co-evaluation
+context	en	co-decision
+context	en	co-construction
+context	en	co-constructed
+context	en	co-management
+context	en	co-gestion
+context	en	co-designed
+context	en	co-created
+context	de	ko-kreation
+context	de	ko-design
+context	de	ko-produktion
+context	de	partizipation
+context	de	bürgerbeteiligung
+context	de	öffentlichkeitsbeteiligung
+context	de	reallabor
+context	de	reallabore
+context	de	aktionsforschung
+context	de	transdisziplinäre forschung
+context	en	living lab
+context	en	living labs
+context	en	urban living lab
+context	en	fab lab
+context	en	civic lab
+context	en	tiers-lieu
+context	en	third place
+context	en	makerspace
+context	en	action research
+context	fr	recherche-action
+context	en	embedded research
+context	fr	recherche embarquée
+context	en	intervention research
+context	fr	recherche-intervention
+context	en	interventionist research
+context	en	practice-based research
+context	en	collaborative research
+context	fr	recherche collaborative
+context	fr	recherche partenariale
+context	en	collaborative project
+context	en	collaborative approach
+context	fr	démarche collaborative
+context	en	transdisciplinary research
+context	fr	recherche transdisciplinaire
+context	en	transdisciplinarity
+context	fr	transdisciplinarité
+context	en	mode 2 research
+context	en	shared decision-making
+context	fr	décision partagée
+context	fr	prise de décision médicale partagée
+context	fr	aide à la décision partagée
+context	en	decision aid
+context	fr	outil d aide à la décision
+context	en	community health
+context	fr	santé communautaire
+context	en	community health workers
+context	fr	agents communautaires
+context	fr	promotion de la santé communautaire
+context	fr	santé de quartier
+context	en	neighbourhood health
+context	en	community laboratory
+context	fr	laboratoire communautaire
+context	en	community lab
+context	en	community council
+context	en	community councils
+context	fr	conseil communautaire
+context	en	advisory board
+context	en	community engagement
+context	fr	engagement communautaire
+context	en	community involvement
+context	fr	implication communautaire
+context	en	community participation
+context	en	community mobilization
+context	en	community stewardship
+context	en	community partnership
+context	en	citizen participation
+context	fr	participation citoyenne
+context	en	citizen engagement
+context	fr	engagement citoyen
+context	en	civic engagement
+context	en	civic participation
+context	en	public participation
+context	en	participation publique
+context	en	public involvement
+context	en	public engagement
+context	fr	engagement du public
+context	en	digital participation
+context	fr	participation numérique
+context	en	e-participation
+context	en	political participation
+context	en	participation politique
+context	en	inclusion politique
+context	en	collective memory
+context	fr	mémoire collective
+context	en	oral history
+context	en	histoire orale
+context	en	public history
+context	en	histoire publique
+context	en	stakeholder engagement
+context	en	stakeholder involvement
+context	en	stakeholder participation
+context	fr	implication des parties prenantes
+context	fr	panel de parties prenantes
+context	en	stakeholder workshops
+context	en	stakeholder panel
+context	en	consensus conference
+context	fr	conférence de consensus
+context	fr	conférences de consensus
+context	en	consensus statement
+context	en	consensus report
+context	en	Delphi consensus
+context	en	concertation
+context	en	concertation publique
+context	fr	ateliers de concertation
+context	en	public consultation
+context	en	consultation publique
+context	fr	enquête publique
+context	en	public inquiry
+context	en	public hearing
+context	en	public forum
+context	en	local communities
+context	fr	communautés locales
+context	en	grassroots
+context	fr	collectifs citoyens
+context	fr	collectif d habitant es
+context	en	citizen collectives
+context	en	community groups
+context	fr	implication des habitant es
+context	en	resident engagement
+context	fr	habitant es impliqué es
+context	en	pouvoir d agir
+context	en	capacity building
+context	fr	capabilité
+context	en	legal empowerment
+context	en	crowdsourcing
+context	en	crowdsourced
+context	en	crowd science
+context	en	volunteers
+context	fr	bénévoles
+context	fr	bénévolat scientifique
+context	en	scientific volunteering
+context	en	volunteer monitoring
+context	en	volunteer-collected
+context	en	science communication
+context	fr	médiation scientifique
+context	fr	science mediation
+context	fr	dialogue science-société
+context	en	science-society dialogue
+context	fr	interface science-société
+context	en	science-society interface
+context	fr	médiation science-société
+context	en	science outreach
+context	fr	vulgarisation scientifique
+context	fr	culture scientifique
+context	en	epistemic justice
+context	fr	justice épistémique
+context	en	epistemic injustice
+context	fr	injustice épistémique
+context	en	cognitive justice
+context	en	justice cognitive
+context	en	situated knowledge
+context	fr	savoirs d usage
+context	fr	expertise d usage
+context	en	user knowledge
+context	en	user expertise
+context	en	knowledge in use
+context	fr	compétences d usage
+context	en	responsible research and innovation
+context	en	rri
+context	en	societal impact
+context	fr	impact sociétal
+context	en	social relevance of research
+context	fr	pertinence sociale de la recherche
+context	en	demande sociale
+context	en	social demand
+context	fr	recherche hors les murs
+context	en	public sociology
+context	en	sociologie publique
+context	en	engaged ethnography
+context	fr	ethnographie engagée
+context	en	research-creation
+context	fr	recherche-création
+context	en	artist-researchers
+context	fr	artistes chercheurs
+context	en	deliberation
+context	en	deliberative
+context	fr	délibératif
+context	fr	délibéré
+context	fr	délibérée
+context	fr	délibérer
+context	fr	délibèrent
+context	en	deliberated
+context	fr	tirage au sort
+context	fr	tiré au sort
+context	fr	tirée au sort
+context	fr	tirés au sort
+context	fr	tirées au sort
+context	en	random selection
+context	en	randomly selected citizens
+context	fr	usages du tirage au sort
+context	en	co-construit
+context	en	co-construite
+context	fr	co-élaboré
+context	fr	co-conçu
+context	fr	co-conçue
+context	en	co-produit
+context	en	co-produite
+context	en	coconstruit
+context	en	hybrid forum
+context	en	forum hybride
+context	fr	démocratie technique
+context	en	technical democracy
+context	en	citizen input
+context	en	feedback from patients
+context	fr	retours des patient es
+context	fr	personnes concernées
+context	en	people with lived experience
+context	en	lived experience
+context	en	concerned people
+context	fr	proches partenaires
+context	fr	usagers
+context	en	service users
+context	fr	dispositifs participatifs
+context	en	participatory process
+context	fr	processus participatif
+context	en	participatory tools
+context	en	participatory component
+context	fr	volet participatif
+context	en	participatory governance model
+context	en	empowerment
+context	en	empowering
+context	en	empower
+context	en	encapacitation
+actor	en	citizen
+actor	en	citizens
+actor	fr	citoyen
+actor	fr	citoyens
+actor	fr	citoyenne
+actor	fr	citoyennes
+actor	fr	citoyen ne
+actor	fr	citoyen nes
+actor	en	patient
+actor	en	patients
+actor	en	patiente
+actor	en	patientes
+actor	fr	patient e
+actor	en	patient es
+actor	en	public
+actor	en	publics
+actor	en	the public
+actor	en	grand public
+actor	en	lay people
+actor	en	laypeople
+actor	en	non-scientists
+actor	en	non-experts
+actor	en	amateurs
+actor	en	volunteer
+actor	en	volunteers
+actor	fr	bénévole
+actor	fr	bénévoles
+actor	fr	habitant
+actor	fr	habitants
+actor	fr	habitante
+actor	fr	habitantes
+actor	fr	habitant es
+actor	en	resident
+actor	en	residents
+actor	fr	riverains
+actor	en	community members
+actor	fr	membres de la communauté
+actor	en	community
+actor	fr	communauté
+actor	fr	communautés
+actor	fr	usager
+actor	fr	usagers
+actor	fr	usagère
+actor	fr	usagères
+actor	en	service users
+actor	en	caregivers
+actor	fr	proches aidants
+actor	en	aidant es
+actor	fr	association de patients
+actor	en	patient organisations
+actor	en	patient organizations
+actor	en	school students
+actor	fr	élèves
+actor	en	pupils
+actor	en	schoolchildren
+actor	en	farmers
+actor	fr	agriculteurs
+actor	fr	agricultrices
+actor	fr	paysans
+actor	fr	paysannes
+actor	en	beekeepers
+actor	en	birdwatchers
+actor	en	naturalistes amateurs
+actor	en	amateur naturalists
+actor	fr	personnes concernées
+actor	en	stakeholders
+actor	en	parties prenantes
+actor	en	civil society
+actor	fr	société civile
+actor	en	grassroots
+actor	en	neighbourhood
+actor	fr	quartier
+actor	en	local population
+actor	en	population locale
+actor	de	bürgerinnen
+actor	de	bürgerinnen und bürger
+actor	de	bevölkerung
+actor	de	öffentlichkeit
+actor	de	laien
+actor	de	freiwillige
+actor	de	ehrenamtliche
+actor	de	patientinnen
+actor	de	patienten
+actor	de	anwohnende
+actor	de	anwohner
+actor	de	einwohnende
+actor	de	schülerinnen
+actor	de	schüler
+actor	de	landwirte
+actor	de	landwirtinnen
+actor	de	imker
+actor	de	imkerinnen
+actor	de	betroffene
+actor	de	zivilgesellschaft
+actor	en	interessierte
+actor	de	quartierbevölkerung
+process	en	research
+process	fr	recherche
+process	en	study
+process	fr	études
+process	fr	étude
+process	en	project
+process	fr	projet
+process	en	protocol
+process	en	protocole
+process	en	data collection
+process	fr	collecte de données
+process	en	dataset
+process	en	survey
+process	fr	enquête
+process	en	questionnaire
+process	en	fieldwork
+process	fr	terrain
+process	en	analysis
+process	en	analyse
+process	en	co-analysis
+process	en	publication
+process	en	article
+process	en	trial
+process	fr	essai
+process	en	intervention
+process	en	programme
+process	en	program
+process	en	workshop
+process	fr	atelier
+process	en	methodology
+process	fr	méthodologie
+process	en	method
+process	fr	méthode
+process	en	design of the study
+process	fr	design du projet
+process	en	researchers
+process	fr	chercheurs
+process	fr	chercheur es
+process	en	scientists
+process	fr	scientifiques
+process	en	university
+process	fr	université
+process	fr	laboratoire
+process	en	laboratory
+process	en	cohort
+process	en	cohorte
+process	en	monitoring
+process	fr	suivi
+process	en	observatory
+process	en	observatoire
+process	en	evaluation
+process	en	knowledge production
+process	fr	production de connaissances
+process	en	science
+process	en	sciences
+process	de	forschung
+process	de	forschungsprojekt
+process	de	studie
+process	de	studien
+process	de	projekt
+process	de	projekte
+process	de	datenerhebung
+process	de	daten
+process	de	umfrage
+process	de	befragung
+process	de	fragebogen
+process	de	feldarbeit
+process	de	methodik
+process	de	forschende
+process	de	wissenschaftler
+process	de	wissenschaftlerinnen
+process	de	universität
+process	de	labor
+process	de	beobachtungen
+process	de	wissenschaft
+process	de	auswertung
+strong	fr	accompagnement de collectifs citoyens
+strong	fr	action-recherche communautaire
+strong	fr	action-recherche participative
+strong	en	action research
+strong	fr	agents communautaires
+strong	fr	Agriculture et agroécologie participative
+strong	fr	Alliance Sciences-Sociétés
+strong	fr	aménagement participatif
+strong	fr	Appropriation des savoirs
+strong	fr	Archéologie participative
+strong	en	archive crowdsourcing
+strong	fr	Archives communautaires
+strong	fr	archives participatives
+strong	fr	assemblée citoyenne
+strong	fr	assemblée délibérative
+strong	fr	Assemblées citoyennes délibératives
+strong	fr	Asymétrie entre chercheurs et citoyens
+strong	fr	atelier de design participatif
+strong	fr	atelier participatif
+strong	fr	Ateliers de design participatif
+strong	fr	Ateliers participatifs
+strong	fr	Atlas citoyens
+strong	fr	Atlas linguistiques participatifs
+strong	fr	atlas participatif
+strong	en	balance of knowledge
+strong	fr	Biais de participation
+strong	fr	binômes citoyen·nes-chercheur·es
+strong	fr	biodiversité citoyenne
+strong	en	biodiversity citizen science
+strong	en	body mapping
+strong	fr	boutique des sciences
+strong	fr	Boutiques des Sciences francophones
+strong	fr	budget participatif
+strong	fr	Budgets participatifs
+strong	fr	Budgets participatifs comme objet de recherche
+strong	fr	Cahiers citoyens
+strong	en	Capt'Air
+strong	fr	capteurs citoyens
+strong	en	caravane participative
+strong	fr	cartographie participative
+strong	en	CBPR
+strong	fr	Chantiers participatifs
+strong	en	citizen advisory group
+strong	en	citizen advisory groups
+strong	en	citizen and participatory science
+strong	en	Citizen atlases
+strong	en	citizen biodiversity
+strong	en	citizen biodiversity monitoring
+strong	en	citizen climate science
+strong	en	citizen coastal observation
+strong	en	Citizen cohorts
+strong	en	citizen-collected species data
+strong	en	citizen collectives
+strong	en	citizen consultation
+strong	en	citizen data collection
+strong	en	citizen deliberation
+strong	en	citizen dialectology
+strong	en	citizen economic monitoring
+strong	en	citizen engagement
+strong	en	citizen fact-checking
+strong	en	Citizen glaciology
+strong	en	citizen humanities
+strong	en	citizen hydrology
+strong	en	citizen inequality monitoring
+strong	en	citizen input registers
+strong	en	Citizen justice observatories
+strong	en	citizen laboratory
+strong	en	citizen monitoring
+strong	en	Citizen neuroscience
+strong	en	Citizen observation
+strong	en	citizen panel
+strong	en	Citizen panels
+strong	en	citizen participation
+strong	en	Citizen pharmacovigilance
+strong	en	citizen researchers
+strong	en	citizen science
+strong	en	Citizen Science Network Switzerland
+strong	en	citizen scientists
+strong	en	Citizen seismology
+strong	en	citizen sensors
+strong	en	citizen weather monitoring
+strong	en	citizens' assembly
+strong	en	citizens' convention
+strong	en	citizens' forum
+strong	en	Citizens' forums
+strong	en	citizens' grievance books
+strong	en	Citizens' juries
+strong	en	citizens' jury
+strong	en	Citizens' notebooks
+strong	en	Citizens' panels
+strong	en	citizenscience.eu
+strong	fr	citoyen·nes chercheur·es
+strong	fr	citoyens-chercheurs
+strong	en	CitSciHelvetia
+strong	en	CitSciHelvetia'25
+strong	en	civic engagement
+strong	en	Civic hackathon
+strong	en	civic lab
+strong	en	Civic participation
+strong	fr	Climatologie participative
+strong	en	co-construction
+strong	fr	co-construction citoyenne
+strong	fr	co-construction des savoirs
+strong	en	co-construction of knowledge
+strong	fr	co-construction territoriale
+strong	fr	co-création
+strong	fr	co-création d'interventions de santé
+strong	en	co-creation of health interventions
+strong	en	co-design
+strong	fr	co-design d'outils numériques
+strong	en	co-development of interventions
+strong	fr	co-développement d'interventions
+strong	en	co-production
+strong	fr	co-production de connaissances
+strong	fr	co-production de connaissances environnementales
+strong	fr	co-production de savoirs
+strong	fr	co-production en santé
+strong	en	co-production of environmental knowledge
+strong	en	co-production of knowledge
+strong	en	co-production of urban space
+strong	en	Co-production urbaine
+strong	fr	co-recherche
+strong	fr	co-recherche en santé
+strong	fr	Cohortes citoyennes
+strong	en	collaborative ethnography
+strong	en	collaborative research
+strong	fr	collecte de données citoyenne
+strong	fr	collecte participative
+strong	fr	Collecte participative de données
+strong	fr	collectifs citoyens
+strong	en	collective memory
+strong	fr	collège citoyen
+strong	fr	collège citoyen de co-chercheur·e·s en santé
+strong	fr	collège citoyen de co-chercheur·es
+strong	fr	communauté épistémique
+strong	fr	Communautés locales
+strong	fr	communication scientifique participative
+strong	en	community advisory board
+strong	en	community archaeology
+strong	en	community archives
+strong	en	community atlases
+strong	en	community-based action research
+strong	en	community-based cohorts
+strong	en	community-based participatory research
+strong	en	Community-based participatory research — CBPR
+strong	en	community-based research
+strong	en	community biodiversity science
+strong	fr	"Community board" aux US (notamment NYC)
+strong	en	community council
+strong	en	community councils
+strong	en	community court monitoring
+strong	en	community drug safety monitoring
+strong	en	community education
+strong	en	Community gardens
+strong	en	community glacier monitoring
+strong	en	community health
+strong	en	community health workers
+strong	en	community involvement
+strong	en	community lab
+strong	en	Community laboratory
+strong	en	community land trusts
+strong	en	Community management
+strong	en	community memory projects
+strong	en	community moderation
+strong	en	community monitoring
+strong	en	community planning
+strong	en	community seed selection
+strong	en	community seismic monitoring
+strong	en	community table
+strong	en	community urban farming
+strong	fr	compétences d'usage
+strong	fr	Concertation, design participatif et urbanisme
+strong	fr	Consultation citoyenne
+strong	fr	Consultations locales d'initiative citoyenne
+strong	fr	convention citoyenne
+strong	fr	convention citoyenne pour le climat
+strong	fr	Conventions citoyennes locales
+strong	fr	coproduction des connaissances
+strong	fr	coproduction en santé
+strong	en	coproduction in health
+strong	en	coproduction learning collaborative
+strong	fr	croisement des savoirs
+strong	en	crowdsourced data collection
+strong	en	crowdsourced data labeling
+strong	en	crowdsourced genealogy
+strong	en	crowdsourced language mapping
+strong	en	crowdsourced transcription
+strong	en	crowdsourcing d'archives
+strong	fr	crowdsourcing d'archives privées
+strong	fr	crowdsourcing linguistique
+strong	fr	crowdsourcing patrimonial
+strong	fr	crowdsourcing scientifique
+strong	fr	culture numérique participative
+strong	fr	débat citoyen
+strong	fr	décision partagée
+strong	fr	décloisonnement des savoirs
+strong	fr	Délibération citoyenne formelle
+strong	fr	Délibération publique
+strong	en	deliberative assembly
+strong	en	Deliberative citizens' assemblies
+strong	en	deliberative democracy
+strong	en	deliberative mini-publics
+strong	fr	démocratie délibérative
+strong	fr	démocratie participative
+strong	fr	dépistage et médecine participative
+strong	en	digital participation
+strong	fr	Dispositifs institutionnels de consultation et délibération
+strong	fr	dispositifs participatifs
+strong	fr	Documentation participative des discriminations
+strong	fr	données naturalistes citoyennes
+strong	fr	Échelle de participation
+strong	en	Eco-citizen institute
+strong	en	ECSA
+strong	en	embedded action research
+strong	en	engaged ethnography
+strong	fr	engagement citoyen
+strong	fr	enquête participative
+strong	fr	enquête participative territoriale
+strong	en	environmental citizen institute
+strong	fr	épidémiologie participative
+strong	en	epistemic community
+strong	en	epistemic extractivism
+strong	en	epistemic justice
+strong	fr	Épistémologie des savoirs situés
+strong	fr	Épistémologie et savoirs
+strong	fr	équilibre des savoirs
+strong	fr	essais cliniques participatifs
+strong	en	ethics of participation
+strong	fr	éthique de la participation
+strong	fr	ethnographie collaborative
+strong	fr	ethnographie engagée
+strong	fr	études urbaines participatives
+strong	en	EU-Citizen.Science
+strong	en	European Citizen Science Association
+strong	fr	expertise habitante
+strong	fr	expertise profane
+strong	fr	extractivisme scientifique
+strong	en	feminist STS
+strong	fr	financement de la recherche participative
+strong	en	FNS Agora
+strong	en	Fondation Leenaards
+strong	fr	Fondation Science et Cité
+strong	fr	forum citoyen
+strong	en	forum hybride
+strong	fr	forum participatif
+strong	en	forum theatre
+strong	fr	Forums citoyens
+strong	fr	Géographie et cartographie participative
+strong	fr	Gestion des communautés
+strong	fr	Glaciologie citoyenne
+strong	fr	gouvernance participative
+strong	fr	gouvernance urbaine participative
+strong	fr	groupe citoyen
+strong	fr	groupes consultatifs de citoyen·nes
+strong	fr	guides communautaires
+strong	en	H2020 SwafS-15
+strong	fr	Hackathon citoyen
+strong	en	health coproduction
+strong	en	heritage crowdsourcing
+strong	fr	histoire orale participative
+strong	fr	histoire publique participative
+strong	fr	Horizon Europe co-création
+strong	en	Horizon SwafS
+strong	fr	humanités citoyennes
+strong	fr	humanités numériques participatives
+strong	en	hybrid forum
+strong	fr	implication citoyenne
+strong	fr	implication des patients et du public
+strong	fr	indexation participative
+strong	en	inhabitant expertise
+strong	fr	Institut éco-citoyen
+strong	en	instrument Agora
+strong	fr	Instrumentalisation de la participation
+strong	en	instrumentalization of participation
+strong	fr	inventaire participatif
+strong	fr	jury citoyen
+strong	fr	Jurys citoyens
+strong	fr	justice épistémique
+strong	en	knowledge co-construction
+strong	en	knowledge co-production
+strong	fr	laboratoire citoyen
+strong	fr	laboratoire citoyen en santé
+strong	fr	Laboratoire communautaire
+strong	fr	laboratoires citoyens
+strong	en	Ladder of participation
+strong	en	lay expertise
+strong	en	lay knowledge
+strong	en	lay knowledge of place
+strong	fr	Légitimité des savoirs
+strong	en	linguistic crowdsourcing
+strong	en	Living Knowledge
+strong	en	living lab
+strong	en	local citizens' assemblies
+strong	en	Local citizens' conventions
+strong	en	lutte biologique participative
+strong	fr	mandat cantonal participatif
+strong	fr	médecine participative
+strong	fr	mémoire collective
+strong	fr	mesure participative de la qualité de l'air
+strong	fr	Météorologie participative
+strong	en	mini-public
+strong	fr	mini-publics délibératifs
+strong	fr	Mission Santé et Société
+strong	fr	Modération participative
+strong	fr	monitoring citoyen
+strong	fr	Monitoring citoyen de la biodiversité citoyenne
+strong	fr	monitoring de la biodiversité
+strong	fr	Neurosciences citoyennes
+strong	fr	Observation citoyenne
+strong	fr	observation naturaliste participative
+strong	fr	Observatoires citoyens de la justice
+strong	fr	Observatoires participatifs des inégalités
+strong	fr	Opération Fourmis
+strong	fr	ouverture des boîtes noires numériques
+strong	fr	panel citoyen
+strong	fr	panel citoyen en santé
+strong	fr	panel citoyen permanent
+strong	fr	Panels citoyens
+strong	fr	partenariat patient
+strong	en	Participant compensation
+strong	en	Participation alibi
+strong	en	Participation bias
+strong	en	Participation charters
+strong	fr	participation citoyenne
+strong	fr	participation numérique
+strong	en	participation politique
+strong	en	participatory action research
+strong	fr	Participatory Action Research — PAR
+strong	en	Participatory agricultural observatories
+strong	en	participatory agroecology
+strong	en	participatory air quality monitoring
+strong	en	Participatory archaeology
+strong	en	participatory archives
+strong	en	participatory atlas
+strong	en	participatory budgeting
+strong	en	Participatory budgeting as a research object
+strong	en	participatory census
+strong	en	Participatory climatology
+strong	en	participatory clinical trials
+strong	en	Participatory content moderation
+strong	en	participatory cryosphere science
+strong	en	Participatory data collection
+strong	en	participatory democracy
+strong	en	participatory design workshop
+strong	en	Participatory design workshops
+strong	en	participatory digital culture
+strong	en	participatory digital humanities
+strong	en	participatory energy transition
+strong	en	participatory epidemiology
+strong	en	participatory ethics
+strong	en	participatory forum
+strong	en	Participatory GIS
+strong	en	participatory governance
+strong	en	participatory health promotion
+strong	en	participatory health research
+strong	en	participatory indexing
+strong	en	Participatory inequality observatories
+strong	en	participatory inquiry
+strong	en	participatory inventory
+strong	en	Participatory linguistic atlases
+strong	en	participatory mapping
+strong	en	participatory mechanisms in urban projects
+strong	en	participatory medicine
+strong	en	participatory mental health research
+strong	en	Participatory meteorology
+strong	en	participatory mobility surveys
+strong	en	participatory phenology
+strong	en	participatory planning
+strong	en	Participatory plant breeding
+strong	en	Participatory protocols
+strong	en	participatory public history
+strong	en	participatory research
+strong	en	participatory science
+strong	en	participatory science communication
+strong	en	participatory spatial planning
+strong	en	participatory species census
+strong	en	participatory tool co-design
+strong	en	participatory transcription
+strong	en	participatory urban governance
+strong	en	participatory urban planning
+strong	en	participatory urban project
+strong	en	participatory urban studies
+strong	en	participatory urbanism
+strong	en	participatory workshop
+strong	en	Participatory workshops
+strong	en	PartneREC
+strong	en	patient and public involvement
+strong	fr	patient·es partenaires
+strong	en	patient partners
+strong	en	patient partners in research
+strong	en	patient partnership
+strong	fr	patients-partenaires
+strong	en	permanent citizen panel
+strong	fr	Pharmacovigilance citoyenne
+strong	en	Photovoice
+strong	fr	plateforme participative de mémoire
+strong	en	political participation
+strong	en	popular epidemiology
+strong	en	PPI: patient and public involvement
+strong	fr	programme Agora du FNS
+strong	fr	projet urbain participatif
+strong	fr	promotion de la santé communautaire
+strong	fr	promotion de la santé participative
+strong	fr	Protocoles participatifs
+strong	en	Public deliberation
+strong	fr	recensement participatif
+strong	fr	recherche-action
+strong	fr	recherche-action.ch
+strong	fr	recherche-action collaborative
+strong	fr	recherche-action embarquée
+strong	fr	recherche-action participative
+strong	fr	recherche clinique participative
+strong	fr	recherche collaborative
+strong	fr	recherche communautaire
+strong	fr	recherche partenariale
+strong	fr	recherche participative
+strong	fr	recherche participative en santé
+strong	fr	recherche participative et collaborative
+strong	fr	recherche participative et communautaire
+strong	fr	recherche participative territoriale
+strong	en	recognition of citizen knowledge
+strong	fr	reconnaissance des savoirs citoyens
+strong	fr	Rémunération des participants
+strong	fr	rencontres citoyennes et participatives
+strong	fr	réseau international des Science Shops
+strong	fr	Réseau romand Science et Cité
+strong	fr	Réseau suisse de sciences citoyennes
+strong	fr	santé communautaire
+strong	fr	santé mentale participative
+strong	fr	Savoirs communs
+strong	fr	savoirs d'usage
+strong	fr	savoirs des habitant·es
+strong	fr	savoirs expérientiels
+strong	fr	savoirs expérientiels des personnes concernées
+strong	fr	savoirs expérientiels en santé
+strong	fr	Savoirs locaux
+strong	fr	Savoirs-métiers
+strong	fr	savoirs paysans
+strong	fr	savoirs situés
+strong	de	Schweiz forscht
+strong	en	science shop
+strong	en	Science with and for Society
+strong	fr	sciences citoyennes
+strong	fr	sciences citoyennes et participatives
+strong	fr	sciences participatives
+strong	fr	sciences participatives en biodiversité
+strong	en	scientific crowdsourcing
+strong	en	screening and participatory medicine
+strong	fr	Sélection participative des semences
+strong	en	shared decision-making
+strong	fr	Sismologie citoyenne
+strong	en	situated knowledge
+strong	en	SNSF Agora
+strong	en	sortition
+strong	fr	STS féministes
+strong	en	SwafS
+strong	en	territorial co-construction
+strong	en	territorial participatory research
+strong	fr	théâtre-forum
+strong	fr	théâtre participatif
+strong	fr	Tiers-lieux citoyens
+strong	fr	tirage au sort
+strong	en	Tokenistic participation
+strong	fr	Tous Scientifiques
+strong	en	toxic tour
+strong	fr	transcription participative
+strong	en	transdisciplinary research
+strong	fr	transition énergétique participative
+strong	en	transmedia collaborative research
+strong	en	U-change
+strong	en	Urban co-production
+strong	en	urban living lab
+strong	fr	urbanisme participatif
+strong	en	citizen human rights monitoring
+strong	en	citizen-led referendums
+strong	en	citizen-led third spaces
+strong	en	community discrimination reporting
+strong	en	community self-build projects
+strong	en	community votes on development
+strong	en	community-based language documentation
+strong	en	participatory accessibility assessment
+strong	en	participatory economic assessment
+strong	en	participatory risk mapping
+strong	en	research-driven patient communities
+strong	en	university-community partnership
+strong	en	public engagement in research
+strong	en	citizen cognitive science
+strong	en	citizen longitudinal research
+strong	de	Bürgerwissenschaft
+strong	de	Bürgerwissenschaften
+strong	de	Bürgerwissenschaftler
+strong	de	Bürgerwissenschaftlerinnen
+strong	de	bürgerwissenschaftlich
+strong	de	bürgerwissenschaftliche
+strong	de	bürgerwissenschaftlichen
+strong	de	Bürgerforschung
+strong	de	Bürgerforschende
+strong	de	partizipative Forschung
+strong	de	partizipative Wissenschaft
+strong	de	partizipative Wissenschaften
+strong	de	partizipatives Forschen
+strong	de	partizipative Aktionsforschung
+strong	de	partizipative Gesundheitsforschung
+strong	de	Mitmachforschung
+strong	de	Mitforschende
+strong	de	Laienforschende
+strong	de	Laienforscher
+strong	de	Bürger forschen
+strong	de	Bürgerinnen und Bürger forschen
+strong	de	Patientenbeteiligung in der Forschung
+strong	de	Citizen-Science-Projekt
+strong	de	Citizen-Science-Projekte
+medium	fr	Accès ouvert
+medium	fr	Accessibilité numérique co-évaluée
+medium	en	acknowledgment of contributors
+medium	fr	acteurs de la société civile
+medium	en	Action collective
+medium	en	action locale
+medium	fr	action-recherche
+medium	en	actions locales
+medium	en	addiction research
+medium	en	addictologie
+medium	en	advisory board
+medium	en	Advisory committee
+medium	fr	Affectation de fonds publics
+medium	en	age-friendly communities
+medium	en	Aging
+medium	en	Agriculture urbaine collective
+medium	fr	agroécologie
+medium	fr	aide à la décision partagée
+medium	en	air quality monitoring
+medium	en	Alpes valaisannes
+medium	fr	Aménagement du territoire et urbanisme
+medium	fr	Annotation collaborative de données
+medium	fr	anthropologie des sciences et des techniques
+medium	fr	approche interdisciplinaire des risques
+medium	en	Arnstein, 1969
+medium	en	Artist-researchers
+medium	fr	Artistes chercheurs
+medium	fr	Astronomie et sciences de l'espace
+medium	fr	Atelier de prototypage
+medium	fr	Ateliers de concertation
+medium	fr	Ateliers urbains
+medium	en	audiovisual history
+medium	en	Auto-mesure
+medium	en	balade urbaine
+medium	fr	Balades commentées
+medium	en	Balades urbaines
+medium	fr	Bénévolat scientifique
+medium	fr	Bien-être subjectif
+medium	en	biodiversity inventories
+medium	en	biodiversity monitoring
+medium	en	biodiversity observatory
+medium	en	Books of grievances
+medium	fr	Café scientifique
+medium	fr	Cahiers de doléances
+medium	fr	capacité d'agir collective
+medium	en	Capacity building
+medium	en	capteurs low-cost
+medium	fr	Cartographie des mobilités
+medium	fr	Cartographie des risques naturels
+medium	en	cartographie sensible
+medium	fr	Chartes de concertation
+medium	en	city design workshops
+medium	en	civil society
+medium	en	civil society actors
+medium	en	Civil society organisation
+medium	en	civil society stakeholders
+medium	fr	Classification de galaxies
+medium	en	climate emotions
+medium	en	co-analyse
+medium	en	co-analysis
+medium	fr	co-chercheur·e·s en santé
+medium	fr	co-chercheur·es
+medium	fr	co-chercheurs
+medium	fr	co-conception
+medium	fr	co-décision
+medium	en	co-decision making
+medium	fr	co-développeurs
+medium	en	co-diffusion
+medium	en	co-dissemination
+medium	fr	co-enquêteur
+medium	fr	co-enquêteur·rices
+medium	fr	co-évaluation
+medium	fr	co-expérimentation
+medium	en	co-gestion
+medium	en	co-inquirer
+medium	fr	co-interprétation
+medium	en	co-leadership
+medium	en	co-management
+medium	en	co-research
+medium	en	co-researchers
+medium	en	Coastal monitoring
+medium	fr	cobénéfices santé-environnement
+medium	en	cognitive justice
+medium	en	cohabitation humains-animaux
+medium	fr	cohésion sociale
+medium	fr	Cohésion sociale et vie de quartier
+medium	fr	collaboration chercheurs-agriculteurs
+medium	en	Collaborative
+medium	en	Collaborative data annotation
+medium	en	collaborative deconstruction of technical objects
+medium	en	collaborative ethnographic documentary
+medium	en	Collaborative genealogy
+medium	en	collaborative inquiry
+medium	en	Collaborative observation
+medium	en	collaborative planning
+medium	en	collaborative survey
+medium	en	collaborative territorial development
+medium	en	Collaborative transcription
+medium	fr	Collecte de corpus dialectaux
+medium	fr	collecte de témoignages
+medium	fr	collectif d'habitant·es
+medium	en	collectif hybride
+medium	en	Collective action
+medium	en	collective capacity to act
+medium	en	Collective urban agriculture
+medium	fr	Collectivités locales
+medium	fr	Comité consultatif
+medium	en	commented walks
+medium	en	Common knowledge
+medium	fr	Communs de la connaissance
+medium	fr	Communs, pratiques urbaines et autogestion
+medium	en	Communs urbains
+medium	en	concerned people
+medium	en	Concertation publique
+medium	fr	conférence de consensus
+medium	fr	Conférences de consensus
+medium	en	Confiance
+medium	fr	conseil de quartier
+medium	fr	Conseils de quartier
+medium	en	consensus conference
+medium	en	Consensus conferences
+medium	en	Consultation workshops
+medium	fr	contrat de quartier
+medium	en	Contributor recognition
+medium	fr	Coopératives d'habitants
+medium	en	coproduction
+medium	en	crossing of knowledge
+medium	fr	Culture scientifique
+medium	en	Data quality
+medium	fr	(dé)construction collaborative d'objets techniques
+medium	en	deaf and hard of hearing
+medium	en	decision aid
+medium	fr	déficience intellectuelle
+medium	en	demande sociale
+medium	en	democratic health governance
+medium	en	democratic legitimacy
+medium	en	democratic science
+medium	fr	démocratie en santé
+medium	fr	Démocratie et dialogue sciences-société
+medium	fr	démocratie sanitaire
+medium	fr	Démocratie scientifique
+medium	fr	démocratie technique
+medium	fr	déontologie de la recherche
+medium	fr	design de processus de projet urbain
+medium	fr	Détection d'exoplanètes
+medium	fr	Détection de fausses informations
+medium	fr	Diagnostic partagé
+medium	en	Dialectal corpus collection
+medium	fr	Dialogue science-société
+medium	fr	dialogue sciences-société
+medium	fr	diffusion de savoir de paysan·ne à paysan·ne
+medium	en	dioxines
+medium	fr	diplomatie scientifique
+medium	en	disability studies
+medium	fr	disparités en santé
+medium	en	documentaire ethnographique collaboratif
+medium	fr	Documentation de langues menacées
+medium	fr	Données ouvertes
+medium	fr	Droit, justice et droits humains
+medium	fr	durabilité
+medium	fr	durabilité en montagne
+medium	fr	éco-émotions
+medium	en	ecological transition
+medium	fr	écologie urbaine
+medium	fr	Économie et sciences sociales
+medium	fr	économie sociale et solidaire
+medium	fr	Éducation et culture scientifique
+medium	fr	Éducation populaire
+medium	fr	Émancipation
+medium	en	embedded research
+medium	en	Encapacitation
+medium	fr	endométriose
+medium	en	endometriosis
+medium	fr	enquête collaborative
+medium	fr	Enquêtes publiques
+medium	en	environmental health
+medium	en	environmental justice
+medium	fr	Environnement et biodiversité
+medium	fr	environnement-santé
+medium	en	epistemic balance
+medium	en	epistemic injustice
+medium	en	epistemic legitimacy
+medium	en	Epistemology of situated knowledge
+medium	fr	équité des soins
+medium	fr	équité en santé
+medium	en	espace public
+medium	fr	esprit du lieu
+medium	fr	éthique de la recherche
+medium	fr	Études de coûts-bénéfices co-produites
+medium	fr	Études longitudinales avec auto-rapport
+medium	fr	études sociales des sciences
+medium	en	Exoplanet detection
+medium	en	exoplanet transit detection
+medium	fr	Expériences en ligne à grande échelle
+medium	en	experiential knowledge
+medium	en	Experiential professional knowledge
+medium	en	experiential urban knowledge
+medium	en	Experimental research
+medium	fr	expertise d'usage
+medium	en	expertise plurielle
+medium	en	Exploratory walks
+medium	en	fab lab
+medium	en	farmer-led research
+medium	en	farmer observatories
+medium	en	farmer-to-farmer knowledge
+medium	fr	Fiabilité scientifique
+medium	en	frequent emergency department users
+medium	en	Galaxy classification
+medium	en	galaxy morphology classification
+medium	fr	Généalogie collaborative
+medium	en	Gestion collective d'espaces publics
+medium	en	Glacier monitoring
+medium	en	go-along method
+medium	fr	gouvernance des technologies
+medium	en	governance of technology
+medium	en	grassroots groups
+medium	en	Grievance registers
+medium	en	Guided urban walks
+medium	en	handicap
+medium	en	health democracy
+medium	en	health disparities
+medium	en	health-environment co-benefits
+medium	en	health equity
+medium	en	health inequalities
+medium	en	health of vulnerable populations
+medium	en	healthy aging
+medium	en	histoire audiovisuelle
+medium	en	histoire orale
+medium	en	histoire publique
+medium	en	homeless
+medium	en	homelessness census
+medium	en	Housing cooperatives
+medium	en	human-animal cohabitation
+medium	en	human-animal relations
+medium	en	Hydrological measurements
+medium	en	immersive research
+medium	fr	impact sociétal
+medium	fr	implication des habitant·es
+medium	fr	implication des habitant·es dans le projet urbain
+medium	fr	Implication des parties prenantes
+medium	fr	implication et engagement des patient·es et du public en recherche
+medium	en	incentivization
+medium	en	inclusion politique
+medium	fr	inégalités de santé
+medium	fr	inégalités sociales de santé
+medium	fr	injustice épistémique
+medium	en	innovation sociale
+medium	fr	innovation sociale par la recherche
+medium	en	integrative health
+medium	en	intellectual disability
+medium	fr	interface science-société
+medium	fr	intermédiation de la demande sociale
+medium	en	intervention research
+medium	en	interventionist research
+medium	en	Inventaires naturalistes
+medium	fr	Jardins partagés
+medium	en	joint assessment
+medium	en	joint decision-making
+medium	en	joint evaluation
+medium	en	justice cognitive
+medium	fr	Justice, émancipation et éthique
+medium	en	justice environnementale
+medium	en	Justice redistributive
+medium	en	justice sociale
+medium	fr	kit de collecte
+medium	en	Knowledge appropriation
+medium	en	Knowledge balance
+medium	en	Knowledge commons
+medium	en	knowledge in use
+medium	en	Knowledge production regime
+medium	en	Knowledge regime
+medium	fr	laboratoire numérique
+medium	en	lay researchers
+medium	en	Legal empowerment
+medium	en	Legitimacy of knowledge
+medium	fr	légitimité démocratique
+medium	en	LGBTQ+
+medium	en	LGBTQ+ lived experiences
+medium	fr	lien science-société
+medium	en	life course
+medium	en	Light pollution monitoring
+medium	fr	Linguistique et sciences du langage
+medium	en	lived experience
+medium	en	local action
+medium	en	Local authorities
+medium	en	local ballots
+medium	en	Local communities
+medium	en	Local market monitoring
+medium	en	Local referendums
+medium	en	lottocracy
+medium	en	low-cost sensors
+medium	fr	marche exploratoire
+medium	en	Marches exploratoires
+medium	fr	médecine sociale
+medium	fr	médiation science-société
+medium	fr	médiation scientifique
+medium	fr	Mémoire des quartiers
+medium	fr	mémoire ouvrière
+medium	en	memory platform
+medium	en	merging of knowledges
+medium	en	Mesures hydrologiques
+medium	en	migrants
+medium	fr	mise en réseau science-société
+medium	en	Misinformation detection
+medium	en	mixed panel
+medium	en	Mobility mapping
+medium	en	Mode 2 research
+medium	fr	Monitoring côtier
+medium	fr	Monitoring des marchés locaux
+medium	fr	Monitoring des violations des droits humains
+medium	en	Monitoring glaciaire
+medium	en	monitoring naturaliste
+medium	en	more-than-human health
+medium	en	mountain sustainability
+medium	en	naturalist monitoring
+medium	en	Naturalist surveys
+medium	fr	nature en ville
+medium	en	neighbourhood contract
+medium	en	neighbourhood council
+medium	en	Neighbourhood councils
+medium	en	neighbourhood health
+medium	en	Neighbourhood memory
+medium	en	Neighbourhood roundtable
+medium	fr	neurodiversité
+medium	en	neurodiversity
+medium	fr	numérisation d'archives personnelles
+medium	en	Observation collaborative
+medium	fr	observatoire de la biodiversité
+medium	fr	Observatoires des pratiques agricoles
+medium	en	Open access
+medium	en	Open data
+medium	en	open data platform for observations
+medium	en	Open science
+medium	en	opening the black box
+medium	en	oral history
+medium	fr	Organisation de la société civile
+medium	fr	outil d'aide à la décision
+medium	en	outreach research
+medium	fr	panel de parties prenantes
+medium	en	panel mixte
+medium	fr	parcours de vie
+medium	fr	Partenariat académique-société civile
+medium	fr	partenariat avec les patient·es et le public en recherche
+medium	en	participative
+medium	en	patient and public engagement
+medium	en	patient and public partners
+medium	en	patient engagement
+medium	fr	patient·es-partenaires âgé·es
+medium	en	patient-led research
+medium	fr	Patrimoine, archives et histoire
+medium	en	paysages religieux
+medium	en	peasant knowledge
+medium	en	peer-researcher
+medium	en	people with lived experience
+medium	en	perinatal health equity
+medium	en	personalized health
+medium	fr	personnes concernées
+medium	en	personnes migrantes
+medium	fr	pertinence sociale de la recherche
+medium	fr	Phénologie collaborative
+medium	fr	plateforme de partage de données
+medium	en	political inclusion
+medium	en	political representation
+medium	en	Pollution lumineuse
+medium	en	pollutions environnementales
+medium	en	Popular education
+medium	fr	populations vulnérables
+medium	en	pouvoir d'agir
+medium	en	practice-based research
+medium	fr	prise de décision médicale partagée
+medium	en	problem-oriented research
+medium	fr	proches partenaires
+medium	fr	Projets établis — Transcribe Bentham, Scripto, FromThePage
+medium	en	promenade sensible
+medium	en	Prototyping workshop
+medium	fr	Psychologie et sciences cognitives
+medium	en	public complaint registers
+medium	en	Public consultation
+medium	en	public engagement charters
+medium	en	public forums
+medium	en	public hearings
+medium	en	public history
+medium	en	Public inquiries
+medium	en	public observation
+medium	en	Public sociology
+medium	en	public space
+medium	en	publicly engaged research
+medium	fr	qualité de l'air
+medium	fr	Qualité de l'eau
+medium	fr	Qualité des données
+medium	en	quantified self
+medium	en	random selection
+medium	fr	rapport au lieu
+medium	fr	réaménagement de l'espace public
+medium	fr	recensement des sans-abri
+medium	fr	recherche avec les gens et non sur eux
+medium	fr	recherche avec les publics
+medium	fr	recherche-création
+medium	fr	recherche embarquée
+medium	fr	Recherche en société
+medium	fr	Recherche-expérimentation
+medium	fr	recherche hors les murs
+medium	fr	recherche-intervention
+medium	fr	recherche orientée problème
+medium	fr	Recherche publique
+medium	fr	recherche située
+medium	fr	recherche transdisciplinaire
+medium	fr	recherche transmédia collaborative
+medium	fr	Réciprocité
+medium	en	Reciprocity
+medium	fr	récolte de témoignages
+medium	fr	Reconnaissance des contributeurs
+medium	en	Redistributive justice
+medium	fr	Référence à Ancestry, WikiTree, FamilySearch
+medium	fr	Référence à Planet Hunters (Zooniverse)
+medium	fr	Référence à Weather Underground, CoCoRaHS
+medium	fr	Référence aux plateformes Zooniverse Psychology, TestMyBrain
+medium	fr	Référendums locaux
+medium	fr	regards croisés
+medium	fr	Régime de connaissance
+medium	fr	Régime de production de connaissance
+medium	fr	Régimes et communs de la connaissance
+medium	fr	Registres de doléances
+medium	fr	Relations chercheur·e·s
+medium	en	relations humains-animaux
+medium	fr	représentation politique
+medium	en	research-based artists
+medium	en	Research beyond academia
+medium	en	research-creation
+medium	en	research ethics
+medium	en	research-experimentation
+medium	en	Research in society
+medium	en	research integrity
+medium	en	research with rather than on people
+medium	en	researcher-farmer collaboration
+medium	fr	réseau de nichoirs
+medium	en	resident engagement
+medium	en	resident expertise
+medium	fr	responsabilité sociale de la recherche
+medium	en	responsible research and innovation
+medium	en	safety audits
+medium	en	sans-abri
+medium	fr	santé au-delà de l'humain
+medium	fr	santé de quartier
+medium	fr	santé des femmes
+medium	fr	santé des populations vulnérables
+medium	fr	Santé et épidémiologie
+medium	fr	santé intégrative
+medium	fr	santé mentale des migrant·es
+medium	fr	santé périnatale
+medium	fr	santé personnalisée
+medium	fr	savoir-faire paysan
+medium	en	science and technology studies
+medium	en	science brokering
+medium	fr	Science café
+medium	en	science communication
+medium	fr	science mediation
+medium	en	science outreach
+medium	fr	Science ouverte
+medium	en	science-society dialogue
+medium	en	science-society interface
+medium	fr	Sciences de la Terre et climatologie
+medium	en	Scientific democracy
+medium	en	scientific extractivism
+medium	en	Scientific reliability
+medium	en	scientific volunteering
+medium	en	Self-monitoring
+medium	en	self-selection bias
+medium	en	self-tracking
+medium	en	sense of place
+medium	en	sensory mapping
+medium	en	sex workers
+medium	en	Shared assessment
+medium	en	shared gardens
+medium	en	shared knowledge
+medium	en	situated knowledge production
+medium	en	situated research
+medium	en	social and solidarity economy
+medium	en	Social change
+medium	en	social cohesion
+medium	en	social demand
+medium	en	social inequalities in health
+medium	en	social innovation
+medium	en	social innovation through research
+medium	en	social justice
+medium	en	social medicine
+medium	en	Social relevance of research
+medium	en	social studies of science
+medium	en	social transformation
+medium	en	societal impact
+medium	en	societal relevance of research
+medium	fr	société civile
+medium	en	society advisory group
+medium	en	socio-ecological transition
+medium	fr	sociologie des sciences et des techniques
+medium	fr	sociologie du handicap
+medium	en	Sociologie publique
+medium	fr	sourds et malentendants
+medium	en	Species monitoring
+medium	en	Stakeholder engagement
+medium	en	stakeholder involvement
+medium	en	stakeholder panel
+medium	en	stakeholder workshops
+medium	fr	Suivis d'espèces
+medium	en	sustainability
+medium	fr	Table de quartier
+medium	en	technical democracy
+medium	fr	témoignages oraux
+medium	en	think aloud
+medium	en	third place
+medium	en	tiers-lieu
+medium	fr	Tiers-lieu de recherche
+medium	fr	tiers-lieu numérique
+medium	fr	Tiers-lieu scientifique
+medium	fr	Tiers-secteur de la recherche
+medium	en	Tokenism
+medium	en	Transcription collaborative
+medium	en	Transcription d'archives orales
+medium	fr	Transdisciplinarité
+medium	en	Transdisciplinarity
+medium	en	transformation sociale
+medium	fr	Transformation sociale et action collective
+medium	fr	transition écologique
+medium	fr	transition socio-écologique
+medium	fr	travailleurs/euses du sexe
+medium	en	Trust
+medium	en	Urban commons
+medium	en	urban ecology
+medium	en	urban nature
+medium	en	Urban workshops
+medium	fr	usagers fréquents des urgences
+medium	fr	usages du tirage au sort
+medium	en	user expertise
+medium	en	user knowledge
+medium	fr	Val d'Hérens
+medium	en	versement d'archives
+medium	en	Vieillissement
+medium	en	Volunteer science
+medium	en	volunteered geographic information
+medium	fr	Votes sur des projets d'aménagement
+medium	fr	vulnérabilités et médecine sociale
+medium	en	vulnerabilities and social medicine
+medium	en	vulnerable populations
+medium	en	walking interview
+medium	en	Water quality monitoring
+medium	en	wildlife monitoring
+medium	en	women's health
+medium	fr	observatoire des pratiques agricoles
+medium	en	farmer observatory
+medium	en	farmer-led monitoring
+medium	fr	observatoire paysan
+medium	fr	suivi participatif agricole
+medium	en	community stewardship
+medium	en	indigenous and local knowledge
+medium	en	hybrid research space
+medium	en	power asymmetry in research
+medium	en	public understanding of science
+medium	en	science literacy
+medium	de	partizipativ
+medium	de	partizipative
+medium	de	Partizipation
+medium	de	Bürgerbeteiligung
+medium	de	Öffentlichkeitsbeteiligung
+medium	de	Patientenbeteiligung
+medium	de	Reallabor
+medium	de	Reallabore
+medium	de	Ko-Kreation
+medium	de	Ko-Design
+medium	de	Ko-Produktion
+medium	de	Aktionsforschung
+medium	de	transdisziplinäre Forschung
+medium	de	Freiwillige
+medium	de	Ehrenamtliche
+medium	de	Laien
+medium	de	Mitmachen
+medium	de	mitforschen
+medium	de	Datenerhebung
+medium	de	Beobachtungen melden
+medium	de	Wissenschaftsladen

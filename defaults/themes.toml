@@ -1,0 +1,154 @@
+# Themes of the cards (scp-harvest/build_cartographie.py, vocab.py). Plain terms, compared without accents or case from
+# the start of a word (« écolog » covers écologie, ecology), plural tolerated; terms of 4 letters or fewer, and those of a
+# `whole` list, only as whole words. `all` holds terms of several languages; each language can add its own.
+# The labels of the themes are texts of the site (scp/i18n), not vocabulary. German added in December 2026: to be
+# checked by a native speaker.
+
+[themes.sante]
+all = ["patient", "PPI", "public involvement", "coproduction en santé", "santé communautaire", "épidémiolog",
+      "médecine participative", "décision partagée", "shared decision", "soins", "oncolog", "VIH", "HIV",
+      "santé mentale", "vulnérab", "promotion de la santé", "clinique", "registre", "health", "medical",
+      "clinical", "cancer", "nursing", "disease", "palliative", "therapy", "hospital", "pharmac", "vaccine",
+      "mental health", "diabet", "sexual health", "epilep", "medication", "santé", "sanitaire", "médecin",
+      "medicine", "primary care", "soins primaires", "long-term care", "COVID", "addiction", "psychiatr",
+      "registry", "dementia", "démence", "physical activity", "activité physique", "vaccin", "thérap",
+      "psychosocial"]
+de = ["Gesundheit", "Gesundheitsförderung", "Pflege", "Krankheit", "Erkrank", "Prävention", "Versorgung", "Hausarzt", "Hausärzt", "Demenz", "Sucht", "Impf", "Krebs", "Behinderung", "psychisch", "Wohlbefinden", "Spital", "Patientenbeteiligung", "Selbsthilfe"]
+
+[themes.enviro]
+all = ["biodiversit", "environnement", "écolog", "nature", "fourmi", "abeille", "pollen", "chouette", "oiseau",
+      "énergie", "energy", "renouvelable", "séisme", "earthquake", "owl", "pollution", "montagne", "climat",
+      "territoire", "géograph", "urbanis", "cartographie participative", "aménagement", "agroécolog",
+      "durabilité", "transition", "naturaliste", "espèce", "biodiversity", "species", "wildlife",
+      "conservation", "insect", "rivière", "lake", "water", "climate", "fauna", "plant species",
+      "pollinator", "phenolog", "agricult", "farming", "farmer", "paysan", "mountain", "ants", "birds",
+      "forest", "forêt", "soil", "écosystème", "ecosystem", "invasive", "mosquito", "qualité de l'air",
+      "air quality", "ant communit", "bees", "honey bee", "land use", "landscape", "paysage", "hydrolog",
+      "wildfire", "emissions", "CO2", "plant communit", "lac", "eau", "limnolog", "waste", "déchet",
+      "environmental"]
+de = ["Umwelt", "Ökolog", "Klima", "Biodiversität", "Artenvielfalt", "Artenschutz", "Naturschutz", "Stadtnatur", "Lebensraum", "Landschaft", "Wald", "Wasser", "Gewässer", "Bodenschutz", "Bodenqualität", "Bodenfruchtbarkeit", "Luftqualität", "Lärmbelastung", "Lärmkart", "Lärmschutz", "Lärmmess", "Gletscher", "Hochwasser", "Landwirtschaft", "Phänolog", "Pflanzen", "Wildbienen", "Bienen", "Vögel", "Ameisen", "Insekt", "Abfall", "Erdbeben", "Fluss", "Gebirge"]
+
+[themes.democratie]
+all = ["délibérativ", "délibéra", "démocratie", "mini-public", "mini public", "tirage au sort", "sortition",
+      "assemblée citoyenne", "budget participatif", "jury citoyen", "panel citoyen",
+      "participation citoyenne", "gouvernance participative", "consultation", "concertation", "politique",
+      "democracy", "deliberative", "citizen assembly", "participatory budget", "referendum", "civic",
+      "governance", "conférence de consensus", "consensus conference", "procédures participatives",
+      "participatory procedures", "assemblées citoyennes", "citizens assembl", "e-participation",
+      "e-democracy", "citizen participation", "public participation", "débat public", "public debate"]
+de = ["Demokratie", "deliberativ", "Bürgerbeteiligung", "Bürgerrat", "Bürgerpanel", "Bürgerdialog", "Mitwirkung", "Mitsprache", "Volksabstimmung", "Abstimmung", "politische Partizipation", "partizipatives Budget", "E-Partizipation", "öffentliche Debatte"]
+
+[themes.humanites]
+all = ["humanités numériques", "digital humanities", "archive", "histoire orale", "mémoire", "patrimoine",
+      "transcription", "crowdsourcing", "aphasie", "linguistique", "récit", "musée", "collections",
+      "heritage", "memory", "history", "histoire", "archiv", "museum", "oral history", "language",
+      "narrative", "rock art", "artivism"]
+de = ["Geisteswissenschaft", "digitale Geisteswissenschaften", "Erinnerung", "Kulturerbe", "Kulturgut", "Denkmalpflege", "Transkri", "Erzähl", "Geschichte", "Sprachwissenschaft"]
+
+[themes.sts]
+all = ["STS", "science society", "science-société", "epistemic", "savoirs situés", "éthique",
+      "justice épistémique", "dialogue science", "réflexiv", "normalisation", "science and society",
+      "public engagement", "ethics", "controvers", "expertise", "standardization", "lay knowledge",
+      "nanotechnolog", "upstream engagement", "technology assessment", "sociologie des sciences",
+      "science and technology studies", "études sociales des sciences", "science et cité", "standardisation"]
+
+# « Forms and issues »: core terms of participatory research (searched in the name or title)
+de = ["Wissenschaft und Gesellschaft", "Wissenschaftsforschung", "Ethik", "Technikfolgenabschätzung", "kontrovers", "epistemisch", "Wissenschaftskommunikation"]
+
+[forms.core]
+all = ["recherche participative", "recherche-action", "action-recherche", "recherche collaborative",
+      "recherche partenariale", "recherche communautaire", "co-recherche", "science citoyenne",
+      "science participative", "citizen science", "participatory science", "participatory research",
+      "participatory action research", "action research", "community-based participatory research",
+      "community-based research", "collaborative research", "co-construction des savoirs",
+      "co-construction des connaissances", "coproduction des savoirs", "coproduction des connaissances",
+      "co-production of knowledge", "knowledge co-production", "boutique des sciences", "science shop",
+      "transdisciplin", "enquête participative", "enquête collaborative", "participatory inquiry",
+      "collaborative inquiry", "croisement des savoirs", "équilibre des savoirs", "living lab",
+      "démarche participative"]
+
+# vocabulary of method, epistemology and issues, kept only with a signal of participation
+de = ["Bürgerwissenschaft", "Bürgerforschung", "partizipative Forschung", "partizipative Wissenschaft", "Aktionsforschung", "Handlungsforschung", "transdisziplin", "Ko-Kreation", "Kokreation", "Koproduktion von Wissen", "Wissenskoproduktion", "Reallabor", "gemeinschaftsbasierte Forschung", "Mitforschende", "partizipativer Ansatz"]
+
+[forms.method]
+all = ["méthodolog", "épistémolog", "typolog", "principes", "principles", "guide", "cadre", "framework",
+      "évaluation de la participation", "evaluating participation", "evaluation of participation", "enjeux",
+      "limites", "limits", "limitations", "pouvoir", "power", "défis", "challenges", "lessons learned",
+      "leçons", "reflections", "critique", "tensions", "toolkit", "boîte à outils"]
+
+# method terms counted only as whole words
+de = ["Methodik", "Leitfaden", "Prinzipien", "Herausforderungen", "Grenzen", "Lehren", "Kritik", "Spannungsfeld", "Werkzeugkasten", "Handreichung", "Rahmenwerk"]
+
+[forms.method_whole]
+all = ["cadre", "critique", "defis", "enjeux", "framework", "guide", "lecons", "limites", "limits", "pouvoir",
+      "power", "principes", "principles", "tensions"]
+
+# for a publication these terms alone are not enough
+de = ["Grenzen", "Lehren", "Kritik", "Prinzipien", "Leitfaden"]
+
+[forms.weak_for_publications]
+all = ["power", "transdisciplin"]
+
+# a signal of participation
+[participation_signal]
+all = ["particip", "citoyen", "citizen", "co-constr", "co-produc", "coproduc", "co-cré", "co-crea", "communaut",
+      "community", "patient partenaire", "patient partner", "public involvement", "collaborati", "partenari",
+      "recherche-action", "action research", "transdisciplin"]
+
+# STRONG environmental markers: « Environment » is kept only with one of them or a precise environmental keyword
+de = ["partizip", "Bürger", "beteilig", "mitwirk", "Mitforsch", "Koproduk", "Ko-Produk", "Gemeinschaft", "Zusammenarbeit", "kollaborativ", "Aktionsforschung", "transdisziplin"]
+
+[env.strong]
+all = ["biodivers", "ecolog", "environnement", "environment", "pollution", "climat", "climate", "faune", "flore",
+      "fauna", "oiseau", "chouette", "abeille", "fourmi", "pollen", "foret", "espece", "energie", "energy",
+      "seisme", "earthquake", "species", "wildlife", "conservation", "insect", "biodiversity", "naturalis",
+      "agroecolog", "riviere", "habitat", "vegetal", "wildfire", "landscape", "forest", "waste", "energetique"]
+de = ["Umwelt", "Ökolog", "Klima", "Biodiversität", "Artenvielfalt", "Verschmutzung", "Flora", "Vogel", "Vögel", "Bienen", "Wildbienen", "Ameisen", "Insekt", "Wald", "Gewässer", "Naturschutz", "Lebensraum", "Landschaft", "Abfall", "Erdbeben"]
+
+[env.strong_whole]
+all = ["espece", "fauna", "faune", "flore", "habitat", "species"]
+
+# AMBIGUOUS environmental keywords (place, planning, transition): never enough alone
+de = ["Flora"]
+
+[env.ambiguous]
+all = ["amenagement", "cartographie participative", "durabilite", "geograph", "land use", "territoire",
+      "territory", "transition", "urbanis"]
+
+# very general words counted only in the title or the checked field
+de = ["Raumplanung", "Stadtentwicklung", "Nachhaltigkeit", "nachhaltig", "Landnutzung", "Territorium"]
+
+[title_only]
+all = ["archiv", "covid", "ecosystem", "ecosysteme", "energie", "energy", "histoire", "medecin", "medicine",
+      "renouvelable", "sanitaire", "sante"]
+
+# Mentions that do not say the subject, removed before the theme keywords are counted (regular expressions on
+# normalised text): student theses, archived pages, medical consultations, natural history and its museums.
+de = ["Gesundheit", "Medizin", "Geschichte", "Ökosystem"]
+
+[neutral]
+fr = ["\\bmemoires? (de |d )?(master|bachelor|licence|maitrise|fin d etudes)\\b",
+      "\\b(?:page|copie|version|capture)s? (?:web )?archivees?\\b",
+      "\\bconsultations? (?:infirmier\\w*|soignant\\w*|medical\\w*|medicale?s?|clinique\\w*|ambulatoire\\w*|pediatrique\\w*|psychiatrique\\w*|de medecine\\w*|medicale|en cabinet)\\b",
+      "\\bhistoires? naturelles?\\b",
+      "\\b(musee|museum)s? (cantona(l|ux) )?(de |d |des )?(zoologie|histoire naturelle|sciences naturelles|geologie|botanique|la nature)\\b"]
+en = ["\\bnatural history\\b", "\\bnatural history museum\\b"]
+de = ["\\b(?:master|bachelor|semester)arbeit(?:en)?\\b", "\\bnaturhistorisch\\w*\\b", "\\b(?:naturmuseum|zoologische\\w* museum)\\b", "\\bsprechstunden?\\b", "\\barchivierte (?:web)?seiten?\\b"]
+
+# A training is kept only when DEDICATED to participatory research: a core term (forms.core) or one of these, in its
+# title or field
+[training_dedicated]
+all = ["citizen science", "PPI", "public involvement", "patient and public involvement", "patient partner"]
+fr = ["partenariat avec les patient", "partenariat patient", "implication des patient", "gouvernance participative",
+      "démocratie participative", "participation citoyenne", "participation, démocratie", "patient partenaire",
+      "laboratoire des patient"]
+de = ["Patientenbeteiligung", "Patientenpartnerschaft", "Bürgerbeteiligung", "partizipative Demokratie", "Mitwirkung"]
+
+# Words that say PARTICIPATION in a vocabulary term (fragments of regular expressions on normalised text): only those
+# terms of the mixed clusters of defaults/lexicon.json explain why a media item is listed
+[participation_markers]
+all = ["particip", "citizen", "crowdsourc", "patient", "co[ -]?(?:produc|construct|creat|design|research|recherch)",
+       "public (?:involv|engag|particip)", "pair", "peer"]
+fr = ["citoyen", "benevol", "habitant", "paysan", "profane", "vecue", "usager"]
+en = ["volunteer", "communit", "inhabitant", "resident", "farmer", "lay ", "experienti", "lived", "user"]
+de = ["partizip", "burger", "freiwillig", "laien", "bevolkerung", "mitforsch", "betroffen", "anwohn"]

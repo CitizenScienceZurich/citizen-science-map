@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sciences citoyennes & participatives · UNIL</title>
+<meta name="description" content="Cartographie des acteurs, projets, unités, réseaux, publications et médias des sciences citoyennes et participatives à l'Université de Lausanne et ses partenaires (CHUV, Unisanté, FORS).">
+<link rel="stylesheet" href="style.css?v=2026-06-24a">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand">
+    <a class="brand-home" id="brandHome" href="./" title="Recharger / réinitialiser" aria-label="Recharger la page (réinitialiser)"><img src="unil-logo.svg" alt="UNIL · Université de Lausanne" class="brand-logo" width="95" height="44" decoding="async"></a>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <div class="brand-txt">
+      <h1>Sciences citoyennes &amp; participatives</h1>
+      <p class="sub">Acteurs, projets, unités, réseaux, publications &amp; médias de la recherche participative à l'<strong>UNIL</strong> et ses partenaires</p>
+    </div>
+  </div>
+  <div class="meta" id="meta">Chargement…</div>
+</div></header>
+
+<div class="kpibar" id="kpibar"><div class="wrap kpis" id="kpis"></div></div>
+
+<div class="toolbar"><div class="wrap tools">
+  <div class="tgroup tg-search">
+    <input type="search" id="q" placeholder="Rechercher un titre, un auteur, un mot-clé, etc." aria-label="Rechercher une ressource, une personne ou un domaine" autocomplete="off">
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <div class="tgroup tg-filters">
+    <select id="fTheme" class="efilter" aria-label="Filtrer par thème"><option value="">Thème : tous</option></select>
+    <select id="fPole" class="efilter" aria-label="Filtrer par pôle"><option value="">Pôle : tous</option></select>
+    <select id="fInst" class="efilter" aria-label="Filtrer par périmètre"><option value="">Périmètre</option></select>
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <span class="viewgrp"><span class="viewlabel">Vue&nbsp;:</span>
+  <div class="views" id="views" role="group" aria-label="Choix de la vue">
+    <button class="vbtn on" data-view="cartes" type="button">Cartes</button>
+    <button class="vbtn" data-view="liste" type="button">Liste</button>
+    <button class="vbtn vbtn-an" data-view="analyse" type="button" title="Couverture, personnes-clés et répartition (pilotage)">Analyse</button>
+  </div></span>
+  <div class="tgroup tg-actions">
+    <button id="export" type="button" title="Exporter la sélection visible en Excel (.xlsx)"><span aria-hidden="true">⤓</span>&nbsp;Excel</button>
+    <button id="reset" type="button"><span aria-hidden="true">✕</span>&nbsp;Réinitialiser</button>
+  </div>
+</div></div>
+
+<main class="wrap" id="main">
+  <div class="paramrow">
+    <label class="sortsel" id="sortwrap"><select id="fSort" aria-label="Trier les ressources"><option value="recent">Trier : plus récent</option><option value="ancien">Trier : plus ancien</option><option value="nom">Trier : nom (A→Z)</option><option value="fiab">Trier : fiabilité ↓</option></select></label>
+    <label class="relfilter" id="relfilter" title="N'affiche que les ressources dont la fiabilité atteint au moins ce niveau (Toutes = tout afficher).">Fiabilité&nbsp;≥&nbsp;<output id="relOut">Toutes</output><input type="range" id="fRel" min="0" max="2" value="0" step="1" list="relticks" aria-label="Fiabilité minimale"><datalist id="relticks"><option value="0"></option><option value="1"></option><option value="2"></option></datalist></label>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="pills" id="pills" aria-label="Filtres actifs"></div>
+  </div>
+
+  <section id="view-cartes"><div class="cards" id="grid"></div></section>
+  <section id="view-liste" hidden><div class="list" id="list"></div></section>
+  <section id="view-analyse" hidden>
+    <div class="anote">Vue de <strong>pilotage</strong> : couverture, personnes-charnières et répartition des <strong>acteurs, projets, unités &amp; structures curés</strong> (les publications &amp; médias en sont exclus). Respecte les filtres actifs (la chronologie ci-dessous porte sur l'ensemble des productions).</div>
+    <div class="ansec">
+      <h2 class="anh">Couverture pôles × thèmes <span class="hint">· l'intensité de couleur indique le nombre de ressources ; cliquez un en-tête pour trier, une case pour filtrer</span></h2>
+      <div class="mtx" id="matrix"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Productions par année <span class="hint">· évolution du corpus</span></h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Personnes-clés <span class="hint">· relient plusieurs ressources (à mobiliser)</span></h2>
+      <div class="bridges" id="bridges"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh">Répartition par pôle</h2>
+      <div class="poles" id="poles"></div>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>Aucun résultat pour ces filtres.</p>
+  <div class="loading" id="loading">Chargement…</div>
+</main>
+
+<footer class="wrap">
+  <p class="note"><strong>À propos</strong> · relevé des activités de sciences citoyennes &amp; participatives à l'UNIL et ses partenaires (CHUV, Unisanté, FORS). Acteurs, projets et unités vérifiés individuellement ; publications et médias filtrés par pertinence. La couverture est limitée aux sources consultées : une activité non recensée n'est pas nécessairement inexistante.</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script src="app.js?v=2026-06-24a"></script>
+</body>
+</html>

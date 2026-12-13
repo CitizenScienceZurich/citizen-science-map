@@ -1,0 +1,979 @@
+/* ============================================================================
+   Cartographie des sciences citoyennes & participatives
+   Registre : OUTIL INTERNE UTILITAIRE (façon observatoire IA).
+   Sobriété fonctionnelle : police système, en-tête minimal, droit aux données.
+   Aucune webfont, aucun ornement, aucune animation décorative.
+   ========================================================================= */
+
+:root{
+  /* Encre & surfaces — registre observatoire institutionnel (éclairci 2026-06-09) */
+  --ink:#15291f; --muted:#5f6f68; --line:#eaf0ed; --bg:#fafcfb; --card:#fff;
+  /* Accent institutionnel sobre — bleu-teal lémanique */
+  --accent:#15708e; --accent-d:#0f5670; --accent-soft:#ecf4f7;
+  /* 6 couleurs-thèmes */
+  --t-formes:#4f4a87; --t-sante:#a8473e; --t-enviro:#2f6b4f;
+  --t-democratie:#2c4f7c; --t-humanites:#917327; --t-sts:#3a7975;
+  --shadow:0 1px 2px rgba(16,34,27,.06),0 6px 20px rgba(16,34,27,.05);
+  --radius:12px;
+  /* Hauteur réservée pour l'en-tête de section (pubhead/medhead/anote) afin que le début
+     du contenu ne saute pas entre les 5 vues, y compris Cartes/Liste sans en-tête. */
+  --vhead:46px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+a{color:var(--accent-d);text-decoration:none}
+a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ En-tête minimal ============ */
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;padding:15px 22px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+/* Logo officiel de l'institution : remplace l'ancien carré .dot (le logotype EST la marque,
+   garder les deux = redondance). Hauteur 30px, largeur auto déduite du viewBox
+   860x400 (ratio ~2.15). Jamais recoloré (noir natif), fond #fff = contraste OK. */
+.brand-logo{height:30px;width:auto;display:block;flex:0 0 auto}
+.brand-sep{flex:0 0 auto;width:1px;height:28px;background:var(--line);border-radius:1px}
+.brand-txt{min-width:0}
+.topbar h1{font-size:19px;margin:0;font-weight:650;letter-spacing:-.1px;line-height:1.2}
+.topbar .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4;
+  white-space:nowrap;max-width:none}
+.topbar .sub strong{color:var(--ink);font-weight:600}
+.meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+
+/* ============ KPI bar — chips compacts cliquables ============ */
+.kpibar{background:var(--bg);border-bottom:1px solid var(--line)}
+.kpibar .kpis{display:flex;gap:8px;flex-wrap:wrap;padding:11px 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:6px 12px;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;
+  box-shadow:var(--shadow);cursor:pointer;transition:border-color .12s,background .12s,color .12s;font:inherit}
+.kpi b{font-size:17px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi:hover{border-color:var(--accent);color:var(--accent-d)}
+.kpi.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+.kpi.on span{color:var(--accent-d)}
+.kpi[data-type=""],.kpi.static{cursor:default}
+.kpi[data-type=""]:hover,.kpi.static:hover{border-color:var(--line);color:inherit}
+
+/* ============ Toolbar (sticky) ============ */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(250,252,251,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 22px}
+#q{flex:1 1 200px;min-width:170px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink)}
+#q::placeholder{color:#93a39c}
+#q:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+/* Largeur FIGÉE des 3 filtres d'entité : indépendante de l'option sélectionnée, sinon
+   #q (flex) se dilate/contracte et les boutons Vue/CSV/Réinitialiser glissent horizontalement. */
+.efilter{flex:0 0 138px;width:138px;min-width:138px;max-width:138px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewlabel{font-size:12.5px;color:var(--muted);margin-left:4px}
+.views{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.vbtn{border:0;border-left:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;transition:background .12s,color .12s}
+.vbtn:first-child{border-left:0}
+.vbtn:hover{color:var(--accent-d);background:var(--accent-soft)}
+.vbtn.on{background:var(--accent);color:#fff}
+#reset{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;
+  padding:7px 12px;cursor:pointer;font:inherit;font-size:13px;line-height:1;transition:border-color .12s,color .12s}
+#reset:hover{border-color:#a8473e;color:#a8473e}
+
+/* ============ Barre de résultats ============ */
+main{padding:18px 22px 56px}
+.resbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;min-height:26px}
+.count{color:var(--muted);font-size:13px;margin:0;font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-d);
+  border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:background .12s,color .12s}
+.pill i{font-style:normal;opacity:.55}
+.pill:hover{background:var(--accent);color:#fff}
+.pill.clearall{background:#fff;border-color:var(--line);color:var(--muted)}
+.pill.clearall:hover{border-color:#a8473e;color:#a8473e;background:#fff}
+
+/* ============ Cartes — grille auto-fill ~330px ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+  position:relative;overflow:hidden;cursor:pointer;transition:border-color .12s,box-shadow .12s,transform .12s;
+  border-left:3px solid var(--tc,var(--accent))}
+.card:hover{box-shadow:0 1px 2px rgba(16,34,27,.08),0 8px 24px rgba(16,34,27,.08);transform:translateY(-1px)}
+.crow{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.crow .no{font-variant-numeric:tabular-nums;font-weight:650;color:#93a39c;font-size:11px;letter-spacing:.3px}
+.badge{background:var(--badge-bg,var(--tc,var(--accent)));color:var(--badge-text,#fff);font-weight:700;font-size:10px;
+  letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:5px;
+  white-space:nowrap;line-height:1.4}
+.pole{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.card h3{margin:0;font-size:15px;line-height:1.32;font-weight:600;color:var(--ink)}
+.dom{font-size:12.5px;color:#3c4a44;margin:0;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cfoot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:4px;
+  font-size:12px;color:var(--muted)}
+.ppl{margin-left:auto;color:var(--muted);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:55%}
+
+/* ============ Liste — lignes denses ~36px ============ */
+.list{display:flex;flex-direction:column;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.lrow{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:36px;
+  color:var(--ink);border-left:3px solid var(--tc,var(--accent));
+  border-bottom:1px solid var(--line);transition:background .12s;text-decoration:none;background:var(--card)}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--accent-soft);text-decoration:none}
+.lrow .badge{flex:0 0 76px;text-align:center;font-size:9.5px;padding:2px 4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ltitle{flex:1 1 auto;font-weight:600;font-size:13.5px;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow:hover .ltitle{color:var(--accent-d)}
+.lrow .lmeta{flex:0 0 auto;font-size:11.5px;color:var(--muted);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+@media(max-width:640px){.lrow{flex-wrap:wrap;min-height:0;padding:7px 12px;gap:4px 8px}
+  .lrow .lmeta{flex-basis:100%}}
+
+/* ============ Pôles (colonnes) ============ */
+.poles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.pcol{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.pcol>h3,.pcol .pchead{margin:0;padding:10px 14px;font-size:13.5px;font-weight:650;
+  background:var(--bg);border-bottom:1px solid var(--line);color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcol>h3 .n,.pcol .pchead .n,.pcol>h3 .pcount{font-size:12px;color:var(--muted);
+  font-weight:600;font-variant-numeric:tabular-nums}
+.pcol .lrow{border-radius:0}
+.pcol .lrow:last-child{border-bottom:0}
+
+/* ============ Matrice (heatmap) + ponts ============ */
+.mtxhead,.brhead{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.brhead{margin-top:26px}
+.mtx{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow)}
+.mtx table{border-collapse:collapse;width:100%;font-size:12.5px}
+.mtx th{background:var(--bg);color:var(--ink);font-weight:650;font-size:11.5px;
+  padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.mtx th:hover{color:var(--accent-d)}
+.mtx th:first-child{position:sticky;left:0;z-index:2;background:var(--bg)}
+.mtx td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mtx td:first-child{text-align:left;font-weight:600;white-space:nowrap;
+  position:sticky;left:0;background:var(--card)}
+.mtx td.cell{cursor:pointer;color:var(--ink);transition:outline .12s}
+.mtx td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.mtx td.tot{font-weight:650;background:var(--bg);color:var(--ink)}
+.mtx tr:last-child td{border-bottom:0}
+
+.bridges{display:flex;flex-direction:column;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.bridges>*{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.bridges>*:last-child{border-bottom:0}
+.bridges>*:hover{background:var(--accent-soft)}
+
+/* ============ Drawer (panneau détail) ============ */
+.scrim{position:fixed;inset:0;background:rgba(16,34,27,.32);opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:40}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,92vw);background:var(--card);
+  box-shadow:-8px 0 32px rgba(16,34,27,.16);transform:translateX(100%);transition:transform .15s;
+  z-index:41;overflow-y:auto;border-left:1px solid var(--line)}
+.drawer.on{transform:translateX(0)}
+.drawer .dh{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);
+  padding:16px 20px;display:flex;align-items:flex-start;gap:12px;z-index:1}
+.drawer .dh h2,.drawer .dh h3{margin:0;font-size:17px;font-weight:650;line-height:1.3;flex:1 1 auto}
+.drawer .close{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1;
+  transition:border-color .12s,color .12s}
+.drawer .close:hover{border-color:#a8473e;color:#a8473e}
+.drawer .body{padding:18px 20px 28px}
+.drawer .fld{margin:0 0 14px}
+.drawer .fld>strong,.drawer .fld>.lbl,.drawer .fld>.l{display:block;font-size:11px;
+  text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:650;margin-bottom:3px}
+.drawer .fld p{margin:0;font-size:13.5px;line-height:1.55}
+.drawer .quote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--tc,var(--accent));
+  background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:13px;color:#2c3a34}
+.drawer .people{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.drawer .people>*{font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;color:var(--ink);cursor:pointer}
+.drawer .people>*:hover{border-color:var(--accent);color:var(--accent-d)}
+.drawer .src{font-size:12px;color:var(--muted);word-break:break-word}
+.drawer .src a{color:var(--accent-d)}
+
+/* ============ États & footer ============ */
+.empty{text-align:center;color:var(--muted);padding:48px 20px;font-size:13.5px}
+.loading{text-align:center;color:var(--muted);padding:40px 20px;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px;color:var(--muted);font-size:12px}
+footer p{margin:6px 0;max-width:880px;line-height:1.55}
+footer a{color:var(--accent-d)}
+footer strong{color:var(--ink)}
+footer em{color:var(--muted)}
+
+/* ============ Responsive ============ */
+.viewgrp{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+@media(max-width:560px){
+  .meta{text-align:left}
+  .cards,.poles{grid-template-columns:1fr}
+  .topbar .sub{white-space:normal}
+  select{max-width:none}
+  /* Mobile : les 3 filtres partagent une rangée à largeur 1/3 CONSTANTE (identique
+     activés ou grisés) → pas de saut de hauteur de toolbar entre les vues. */
+  .efilter{flex:0 0 calc(33.333% - 6px);width:auto;min-width:0;max-width:none}
+  /* Les 5 boutons de vue ne tiennent pas sur une ligne étroite → on les laisse
+     se replier proprement (et on masque le label « Vue : ») au lieu de les tronquer. */
+  .viewlabel{display:none}
+  .viewgrp{flex:1 1 100%}
+  .views{display:flex;flex-wrap:wrap;overflow:visible;width:100%}
+  .vbtn{flex:1 1 auto;padding:7px 8px;text-align:center}
+  .wrap,main,.toolbar .tools,.kpibar .kpis,.topbar .wrap,footer{padding-left:14px;padding-right:14px}
+}
+
+/* ============ Phase 3 — corrections d'intégration & accessibilité ============ */
+/* Vue Pôles : liste interne (JS : <ul><li><span.sw><span><span.nm><span.mt>) */
+.pcol ul{list-style:none;margin:0;padding:0}
+.pcol li{display:flex;align-items:flex-start;gap:9px;padding:8px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.pcol li:last-child{border-bottom:0}
+.pcol li:hover{background:var(--accent-soft)}
+.pcol li .sw{width:10px;height:10px;border-radius:3px;background:var(--tc,var(--muted));flex:0 0 auto;margin-top:3px}
+.pcol li .nm{display:block;font-size:13px;line-height:1.3;color:var(--ink)}
+.pcol li .mt{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+/* Matrice : pastille de thème en en-tête de colonne + cellule vide */
+.mtx th .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.mtx td.cell.zero{color:#9fada6;cursor:default}
+.mtx td.cell.zero:hover{outline:0}
+/* Ponts & pivots : disposition interne */
+.bridges>li{display:flex;align-items:center;gap:9px}
+.bridges .rk{color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.bridges .nm{flex:1 1 auto;font-weight:600;color:var(--ink)}
+.bridges .sp{display:inline-flex;gap:3px;flex:0 0 auto}
+.bridges .sp i{display:block;width:9px;height:9px;border-radius:2px}
+.bridges .c{color:var(--muted);font-size:11.5px;white-space:nowrap;flex:0 0 auto}
+/* Drawer : ligne méta (thème/pôle/institution) + hôte source */
+.drawer .dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:7px}
+.drawer .dmeta .sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tc,var(--accent));margin-right:6px;vertical-align:-1px}
+.drawer .dmeta>span{display:inline-flex;align-items:center}
+.hostn{color:var(--muted)}
+/* Accessibilité : focus visible homogène */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card:focus-visible,.lrow:focus-visible,.mtx td.cell:focus-visible{outline-offset:-2px}
+.card,.lrow{outline:none}
+/* Contraste AA : ocre humanités assombri (#917327→) + textes faibles */
+:root{--t-humanites:#86691f}
+#q::placeholder{color:#6c7d76}
+.crow .no{color:#6c7d76}
+
+/* --- Profil OpenAlex (tiroir détail) --- */
+.fld .tagrow{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px}
+.fld .tagrow .tl{flex:0 0 58px;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:3px}
+.fld .tags{display:flex;flex-wrap:wrap;gap:5px}
+.fld .tag{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:11.5px;color:var(--ink)}
+.fld .oalinks{margin-top:4px;font-size:12px}
+
+/* --- Légende couleur = type : pastille dans les chips KPI --- */
+.kpi .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto;align-self:center}
+.kpi.on .dot{box-shadow:0 0 0 2px #fff, 0 0 0 3px currentColor}
+
+/* --- Vue Publications (corpus) --- */
+.pubhead{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;
+  min-height:var(--vhead);box-sizing:border-box}
+.publist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.prow{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:var(--accent-soft)}
+.prow .pyr{flex:0 0 38px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+.prow .pbody{flex:1 1 auto;min-width:0}
+.prow .ptitle{display:block;font-size:13.5px;color:var(--ink);line-height:1.4}
+.prow .pmeta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .plink{flex:0 0 auto;font-size:12px;white-space:nowrap}
+.prow .ptag{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:9px;font-size:10.5px;color:var(--muted);vertical-align:1px;white-space:nowrap}
+@media(max-width:640px){.prow .pmeta{white-space:normal}}
+
+/* ============================================================================
+   v2 — audit de pertinence (2026-06-16) : accroche, export, personnes cliquables,
+   badge vérifié, vue Analyse (matrice+timeline+personnes-clés+pôles), entités liées.
+   ========================================================================= */
+
+#export{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;
+  padding:7px 12px;cursor:pointer;font:inherit;font-size:13px;line-height:1;transition:border-color .12s,color .12s}
+#export:hover{border-color:var(--accent-d);color:var(--accent-d)}
+.vbtn-an{font-weight:600}
+/* En Publications/Médias : la barre KPI et les 3 filtres d'entité n'ont pas d'objet.
+   On les laisse DANS LE FLUX (hauteur/largeur conservées = aucun saut de la toolbar ni
+   des boutons) mais on les rend visuellement inertes pour ne pas tromper l'utilisateur. */
+.kpibar.off{opacity:.42;filter:grayscale(.85)}
+.kpibar.off .kpis{pointer-events:none}
+.efilter.off{opacity:.5;filter:grayscale(.85);cursor:not-allowed}
+.efilter:disabled{background:#f3f5f4;color:#9aa8a2}
+/* Cartes & Liste n'ont pas d'en-tête : on réserve la même hauteur en tête de section
+   pour que le contenu démarre à la même ordonnée que Publications/Médias/Analyse. */
+/* (Plus de bande d'alignement en tête de Cartes/Liste : les vues Productions/Médias qui
+   la justifiaient ont été retirées ; le contenu démarre directement sous la barre de paramètres.) */
+
+/* personnes cliquables — affordance visible (cartes + tiroir) */
+.ppl-link,.pchip{font:inherit;font-size:12px;cursor:pointer;border:1px solid #e6ddd0;
+  background:#f7efe2;color:#6e3c10;border-radius:999px;padding:1px 9px;line-height:1.5;
+  transition:background .12s,border-color .12s}
+.ppl-link:hover,.pchip:hover{background:#efe0c9;border-color:#d8c3a0}
+.card .cfoot{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.card .cfoot .ppl{margin-left:0;max-width:100%;display:flex;gap:5px;flex-wrap:wrap;white-space:normal;overflow:visible}
+.people{display:flex;gap:6px;flex-wrap:wrap}
+
+
+/* vue Analyse */
+.anote{font-size:12.5px;color:var(--muted);background:var(--accent-soft);border:1px solid #d3e6ec;
+  border-radius:8px;padding:8px 12px;margin:0 0 20px;min-height:var(--vhead);box-sizing:border-box}
+.anote strong{color:var(--accent-d)}
+.ansec{margin:0 0 28px}
+.anh{font-size:14.5px;margin:0 0 11px;font-weight:650;letter-spacing:-.1px;
+  display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.hint{font-size:11.5px;color:var(--muted);font-weight:400}
+
+/* timeline — productions par année */
+.timeline{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px 14px 10px}
+.timeline .tlbars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.tlb{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:2px}
+.tlb i{width:64%;min-width:4px;background:var(--accent);border-radius:2px 2px 0 0;min-height:2px}
+.tlb b{font-size:9px;color:var(--muted);line-height:1}
+.tlb em{font-size:8.5px;color:var(--muted);font-style:normal;line-height:1}
+.timeline .hint{display:block;margin-top:8px;text-align:right}
+
+/* entités liées (tiroir) */
+.related{display:flex;flex-direction:column;gap:5px}
+.related>button{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;text-align:left;font:inherit;font-size:13px;
+  cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 9px}
+.related>button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.related .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto;background:var(--tc,#828981);align-self:center}
+.related .rt{flex:1 1 auto;min-width:0}
+.related .rvia{flex-basis:100%;margin-left:17px;color:#6b746f;font-size:11px}
+.related .rmore{color:#6b746f;font-size:12px;padding:3px 2px}
+
+/* ===== Indicateur de FIABILITÉ de la vérification — 3 niveaux qualitatifs
+   (haute/moyenne/faible), restauré sans pourcentage brut (retour client 2026-06-16). ===== */
+.rel{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;
+  border-radius:999px;padding:1px 7px;white-space:nowrap;line-height:1.6;border:1px solid transparent}
+.rel i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.rel-haute{background:#dcf1e6;color:#1a5a3c;border-color:#bfe3cf}
+.rel-haute i{background:#1f8a5e}
+.rel-moyenne{background:#f6eccf;color:#6e560f;border-color:#e6d39a}
+.rel-moyenne i{background:#b8901e}
+.rel-faible{background:#fbe1d2;color:#8a3318;border-color:#f0c3a8}
+.rel-faible i{background:#c4471f}
+.crow .rel{margin-left:1px}
+.lrow .rel{flex:0 0 auto;margin-left:2px}
+.dh .crow .rel{font-size:10.5px}
+.relrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.relnote{font-size:11.5px;color:var(--muted)}
+
+/* ===== Finitions audit (2026-06-16, v=g) : skip-link, label KPI, légende fiabilité,
+   contrastes, paliers responsive ===== */
+.skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:#fff;
+  padding:8px 14px;border-radius:0 0 8px 0;font-size:13px}
+.skip:focus{left:0}
+.kpilbl{font-size:12.5px;color:var(--muted);align-self:center;margin-right:2px;white-space:nowrap}
+/* Contrôles de résultats sur la ligne du compteur, à droite : tri + filtre fiabilité */
+.sortsel{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.sortsel select{padding:5px 8px;font-size:12.5px}
+.relfilter{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.relfilter input[type=range]{accent-color:var(--accent);width:96px;cursor:pointer}
+.relfilter output{font-weight:650;color:var(--accent-d);min-width:4.2em;display:inline-block}
+.crow .yr{font-variant-numeric:tabular-nums;color:#3c4a44;font-weight:650}
+/* Contrastes (WCAG AA) */
+.crow .no{color:#5f6f68}
+.rel-moyenne i{background:#8a6f12}
+/* Palier tablette (561–820px) : filtres confortables sur la rangée */
+@media(min-width:561px) and (max-width:820px){
+  .efilter{flex:1 1 30%;min-width:140px}
+}
+/* Timeline : 24 barres → scroll horizontal sous 640px (sinon illisible) */
+@media(max-width:640px){
+  .timeline .tlbars{overflow-x:auto}
+  .tlb{min-width:15px}
+}
+
+/* ============================================================================
+   En-tête : logo de l'institution + toolbar regroupée (2026-06-16, v=o — logo & disposition)
+   ========================================================================= */
+/* Grappes fonctionnelles de la toolbar : recherche | filtres | vues | actions.
+   Wrappers neutres : NE touchent NI la largeur figée 138px des .efilter NI le
+   no-layout-shift entre les 5 vues. Le flex de #q est porté par .tg-search.
+   Gaps resserrés à 6px (+2 séparateurs) pour rester sur UNE ligne ≥1100px. */
+.toolbar .tools{gap:6px}
+.toolbar .tools .tgroup{display:flex;align-items:center;gap:6px;min-width:0}
+.tg-search{flex:1 1 200px;min-width:170px}     /* hérite du flex auparavant sur #q */
+.tg-filters{flex:0 0 auto}
+.tg-actions{flex:0 0 auto;margin-left:auto}     /* actions repoussées à droite (fin de course du regard) */
+#q{flex:1 1 auto;width:100%}                     /* #q remplit son groupe ; flex vit sur .tg-search */
+/* Séparateurs verticaux discrets entre grappes — hauteur déterministe (pas de stretch) */
+.tsep{flex:0 0 auto;width:1px;height:20px;align-self:center;background:var(--line);margin:0}
+
+/* --- Responsive en-tête --- */
+@media(max-width:560px){
+  .brand-sep{display:none}
+  .brand-logo{height:26px}
+}
+/* --- Responsive toolbar : on retire les filets dès que ça wrappe, on rend les
+   grappes fluides ; on NE touche PAS l'arithmétique tablette existante des .efilter. --- */
+@media(max-width:820px){
+  .tsep{display:none}
+  .toolbar .tools .tgroup{flex-wrap:wrap}
+  .tg-filters{flex:1 1 100%}                    /* les 3 filtres prennent leur propre rangée */
+  .tg-actions{margin-left:0}
+}
+@media(max-width:560px){
+  .tg-search{flex:1 1 100%}
+  .tg-actions{flex:1 1 100%;justify-content:flex-end}  /* Excel/Réinitialiser alignés à droite, pleine rangée */
+}
+
+/* ============================================================================
+   AFFINAGES DESIGN — synthèse (2026-06-16, v=p)
+   Bloc d'OVERRIDE en fin de fichier : les dernières règles l'emportent par la
+   cascade (spécificité égale). Registre observatoire : aucune webfont, aucune
+   nouvelle teinte, amélioration mesurée.
+   ========================================================================= */
+
+/* ---- En-tête : logo de l'institution agrandi + rééquilibrage (exigence utilisateur) ----
+   30 → 44px (ratio natif 2,15 du viewBox 860×400 préservé, largeur ~95px, logo
+   noir natif inchangé). L'<img> est déjà width=95/height=44 → pas de CLS. */
+.brand-logo{height:44px;width:auto}
+.brand-sep{height:34px}                          /* filet recalibré sur le logo 44px */
+.brand{gap:14px}                                 /* gouttière de marque resserrée (densité) */
+.topbar .wrap{padding-top:16px;padding-bottom:16px}  /* +1px sous le logo agrandi (horizontal 22px intact) */
+.topbar .sub{margin-top:3px}                     /* micro-respiration titre → sous-titre */
+.meta{font-size:12.5px;line-height:1.4}          /* ligne meta un cran plus lisible (nowrap conservé) */
+
+/* ---- Rythme vertical régulier des bandeaux ----
+   topbar(16) → KPI(11) → toolbar(11) → grille(14). On n'émet QUE le padding,
+   jamais le gap : .toolbar .tools{gap:6px} reste intact → toolbar sur une ligne
+   ≥1100px et largeur figée 138px des .efilter inchangée (no-shift préservé). */
+.kpibar .kpis{padding-top:11px;padding-bottom:11px}
+.toolbar .tools{padding-top:11px;padding-bottom:11px}
+
+/* ---- Cartes : mêmes tailles + textes alignés (retour utilisateur) ----
+   align-items:stretch → toutes les cartes d'une rangée prennent la MÊME hauteur.
+   Titre réservé à 2 lignes (min-height) → la description démarre à la même hauteur
+   d'une carte à l'autre. Le pied (personnes) est ancré en bas (margin-top:auto)
+   → les bas de carte s'alignent. -webkit-line-clamp:2 borne déjà .dom. */
+.cards{align-items:stretch}
+.card{min-height:112px}
+/* Titre figé à EXACTEMENT 2 lignes : réservées (min-height) ET plafonnées
+   (line-clamp). Quel que soit le titre (1, 2 ou 3+ lignes), la description en
+   dessous démarre TOUJOURS à la même hauteur. Titre complet = infobulle au survol
+   (attribut title=, ajouté en JS) + fiche au clic. */
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;min-height:2.64em}
+.card .cfoot{margin-top:auto}
+
+/* ---- Accessibilité : focus clavier des boutons de vue segmentés ----
+   .views a overflow:hidden qui rognait l'outline externe ; offset intérieur +
+   z-index (comme .card/.lrow/.mtx td). N'affecte ni le hover ni l'état .on. */
+.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;position:relative;z-index:1}
+
+/* ---- Finition : alignement vertical puce fiabilité / badge (en-tête de carte) ----
+   Harmonise la boîte de .rel (line-height 1.6) sur le badge (1.4), en contexte
+   carte uniquement (.crow). N'affecte pas .lrow .rel. */
+.crow .rel{padding-top:2px;padding-bottom:2px;line-height:1.4}
+
+/* ---- Timeline : retenue de l'accent ----
+   barres en teal accent atténué, accent plein réservé au survol ; color-mix
+   dégrade proprement (fallback = accent plein, aucune régression). */
+.tlb i{background:color-mix(in srgb, var(--accent) 82%, #ffffff)}
+.tlb:hover i{background:var(--accent)}
+
+/* ---- Matrice : en-têtes de colonnes thème lisibles (libellé complet, retour à la ligne) ---- */
+.mtx th.thm{white-space:normal;vertical-align:bottom;min-width:84px;line-height:1.2}
+
+/* ---- Responsive en-tête : logo mobile restreint (ne pas tasser l'en-tête étroit) ---- */
+@media(max-width:560px){
+  .brand-logo{height:30px}
+}
+
+/* ============================================================================
+   CORRECTIFS DESIGN — 4 lots (2026-06-16, v=s) : vue Analyse (JS), panneau
+   détail, badges Liste, jargon provenance (JS). Override en fin de fichier.
+   ========================================================================= */
+
+/* ---- LOT 3 — Badges de la vue Liste : largeur fixe élargie (libellés complets) ----
+   76→104px (contient « INFRASTRUCTURE » au font-size 9px) ; largeur FIXE = les
+   titres .ltitle restent alignés. N'affecte pas les badges des cartes. */
+.lrow .badge{flex:0 0 104px;min-width:104px;max-width:104px;font-size:9px}
+
+/* ---- LOT 2a — En-tête du panneau de détail (tiroir) en COLONNE ----
+   .dh était en rangée (titre comprimé sur ~6 lignes). Passage en colonne : crow
+   → titre PLEINE LARGEUR → méta ; bouton fermer en absolu haut-droite (le .dh est
+   position:sticky = bloc de positionnement). padding-right réserve la place du ✕. */
+.drawer .dh{flex-direction:column;align-items:stretch;gap:8px;padding-right:56px;position:sticky}
+.drawer .dh h2,.drawer .dh h3{flex:0 0 auto;width:100%}
+.drawer .dh .close{position:absolute;top:14px;right:16px;z-index:2}
+
+/* ============================================================================
+   CARTES — alignées sur l'Observatoire IA (retour utilisateur, v=v) :
+   grille minmax(330px) gap 16 → 3 colonnes ~330-380px ; carte COMPACTE à hauteur
+   naturelle (padding 16, gap 9, pas de hauteur forcée) ; titre 15,5px ; description
+   2 lignes. Conteneur 1240px (un peu plus large que les 1120 de l'IA car la toolbar
+   SCP — plus de filtres + 5 vues — ne tiendrait pas sur une ligne à 1120).
+   On conserve le titre figé 2 lignes (descriptions alignées, demandé plus tôt). */
+.wrap{max-width:1280px}   /* 1280 = seuil testé où la toolbar SCP tient sur 1 ligne (elle wrappe ≤~1250) */
+.cards{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{padding:16px;gap:9px}                /* compact façon IA ; hauteur naturelle (min-height 112 du bloc v=p) */
+.card h3{font-size:15.5px}
+.dom{font-size:13px;line-height:1.5;-webkit-line-clamp:2}
+.crow{font-size:11.5px}
+.card .cfoot .ppl-link{font-size:12px}
+
+/* ============================================================================
+   PARAMÈTRES D'AFFICHAGE (tri + fiabilité) sur leur PROPRE LIGNE, façon
+   Observatoire IA (retour utilisateur, v=y) : le menu de tri (« Trier : plus
+   récent » / « Trier : fiabilité ↓ ») et le curseur « Fiabilité ≥ » sont alignés
+   à GAUCHE sur une ligne dédiée, au-dessus du compteur (qui passe sur sa propre
+   ligne) → 2 lignes au lieu d'un seul rang serré.
+   ========================================================================= */
+.paramrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+.paramrow .sortsel{margin-left:0}                 /* tri à gauche (annule l'ancien margin-left:auto) */
+.paramrow .sortsel select{font-size:13px;padding:6px 10px}
+/* Compteur de résultats + pastilles de filtres actifs : sur la MÊME ligne, à droite
+   du curseur de fiabilité (séparés des contrôles par un fin filet). */
+.paramrow .count{border-left:1px solid var(--line);padding-left:18px}
+.paramrow .pills{margin-left:-8px}                /* rapproche les pastilles du compteur */
+
+/* Logo de l'institution cliquable = recharger / réinitialiser (affordance discrète au survol) */
+.brand-home{display:inline-flex;align-items:center;flex:0 0 auto;border-radius:6px;cursor:pointer;transition:opacity .12s}
+.brand-home:hover{opacity:.65}
+.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Lien source direct sur la carte (↗) : ouvre la source/archive dans un nouvel onglet
+   sans ouvrir le panneau de détail (le handler délégué #grid ignore le clic via
+   e.target.closest('.csrc')). Discret au repos, accentué au survol de la carte. */
+.crow .csrc{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:13px;line-height:1;
+  padding:1px 4px;border-radius:5px;opacity:.5;transition:opacity .12s,background .12s,color .12s}
+.card:hover .crow .csrc{opacity:.8}
+.crow .csrc:hover{opacity:1;color:var(--accent-d);background:var(--accent-soft);text-decoration:none}
+.crow .csrc:focus-visible{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+
+/* ============================================================================
+   v3 — retours de l'Unité SCP (15.09.2026) — CONTRAT_V1 §7 (v=2026-09-23a)
+   6 types + sous-type, filtre Statut, fiabilité à choix EXACT + ⓘ, tiroir au gabarit
+   unique (bloc Classification), Analyse croisable (périmètre), panneau Méthode & aide.
+   Override en fin de fichier ; aucune nouvelle teinte hors palette existante.
+   ========================================================================= */
+
+/* Texte réservé aux lecteurs d'écran */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.plbl{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+/* ---- En-tête : compteur + lien « Méthode & aide » ---- */
+.hright{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.helplink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent-d);
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;white-space:nowrap;
+  transition:border-color .12s,background .12s}
+.helplink:hover{text-decoration:none;border-color:var(--accent);background:var(--accent-soft)}
+.helplink .qm{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:11px;font-weight:700;line-height:1}
+
+/* ---- Toolbar : 4 filtres (Thème, Pôle, Périmètre, Statut) — largeur figée resserrée
+   (138→128px) pour que la barre tienne toujours sur une ligne à 1280px. ---- */
+.efilter{flex:0 0 128px;width:128px;min-width:128px;max-width:128px}
+@media(min-width:561px) and (max-width:820px){ .efilter{flex:1 1 22%;min-width:120px;max-width:none} }
+@media(max-width:560px){ .efilter{flex:0 0 calc(50% - 3px);width:auto;min-width:0;max-width:none} }
+
+/* ---- Badge : TYPE en capitales + sous-type en casse normale (« STRUCTURE · réseau ») ---- */
+.badge .sub{text-transform:none;letter-spacing:0;font-weight:600}
+.card .crow .badge{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- Statut des projets (cartes, liste, tiroir) : neutre, distinct des couleurs de fiabilité ---- */
+.stt{display:inline-flex;align-items:center;font-size:10px;font-weight:600;border-radius:999px;padding:1px 7px;
+  white-space:nowrap;line-height:1.5;border:1px solid}
+.stt-on{background:var(--accent-soft);color:var(--accent-d);border-color:#c6dde6}
+.stt-off{background:#f1f3f2;color:#55615c;border-color:#dde3e0}
+/* « à venir » (V3) : contour pointillé = pas encore commencé ; texte #1f4e7e sur blanc ≈ 8,6:1 (AA) */
+.stt-next{background:#fff;color:#1f4e7e;border-color:#9fb9d6;border-style:dashed}
+.lrow .stt{flex:0 0 auto}
+
+/* ---- Contrôles segmentés (fiabilité, périmètre d'analyse) ---- */
+.paramrow{position:relative}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;flex-wrap:nowrap}
+.seg>label{position:relative;display:inline-flex;cursor:pointer;margin:0}
+.seg>label>input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg>label>span,.seg>button{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font:inherit;font-size:12.5px;
+  color:var(--muted);background:#fff;border:0;border-left:1px solid var(--line);white-space:nowrap;cursor:pointer;
+  transition:background .12s,color .12s}
+.seg>label:first-child>span,.seg>button:first-child{border-left:0}
+.seg>label:hover>span,.seg>button:hover{color:var(--accent-d);background:var(--accent-soft)}
+.seg>label>input:checked+span,.seg>button.on{background:var(--accent);color:#fff}
+.seg>label>input:focus-visible+span,.seg>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;position:relative;z-index:1}
+.lv{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.lv-haute{background:#1f8a5e}.lv-moyenne{background:#8a6f12}.lv-faible{background:#c4471f}
+.seg>label>input:checked+span .lv{box-shadow:0 0 0 1.5px #fff}
+.fiabwrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.info{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--accent-d);font:italic 700 12px/1 Georgia,"Times New Roman",serif;cursor:pointer;flex:0 0 auto;
+  transition:border-color .12s,background .12s}
+.info:hover,.info[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Bulle explicative de la fiabilité (ⓘ) : ancrée sous la rangée, jamais plus large que l'écran */
+.fiabpop{position:absolute;top:calc(100% + 4px);left:0;z-index:35;width:min(470px,100%);
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  box-shadow:0 10px 30px rgba(16,34,27,.14);font-size:12.5px;line-height:1.5;color:var(--ink)}
+.fiabpop p{margin:0 0 8px}
+.fiabpop .fptitle{font-weight:650;font-size:13px;margin-bottom:4px}
+.fplist{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:5px}
+.fplist li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.45}
+.fplist .rel{flex:0 0 68px;justify-content:center}
+.fpfoot{color:var(--muted);font-size:12px;margin:0!important}
+
+/* Bouton d'apparence lien (renvois vers « Méthode & aide », « Voir les N ») */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent-d);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.linkbtn:hover{color:var(--accent)}
+
+/* ---- Tiroir au GABARIT UNIQUE ---- */
+.drawer .fld>h3.l{margin:0 0 4px;line-height:1.4}
+.drawer .fld{margin:0 0 16px}
+.drawer .fld .quote{margin:2px 0 0}
+.drawer .quote,.drawer .fld p{overflow-wrap:anywhere}   /* V10i : csp-218 à 390 px, « Valsangiacomo/Reynard/… » était coupé */
+.nil{margin:0;color:#7d8b85;font-size:13px}
+.why{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.whyp{font-size:12.5px;color:#3c4a44;margin:6px 0 0;line-height:1.5}
+.whyp .wl{color:var(--muted);font-weight:600}
+.drawer .clsf{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;margin:2px 0 0;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.45}
+.drawer .clsf dt{color:var(--muted);font-size:11.5px;font-weight:650;padding-top:1px}
+.drawer .clsf dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.tagp{display:inline-block;font-size:10px;font-weight:600;color:var(--accent-d);background:var(--accent-soft);
+  border:1px solid #c6dde6;border-radius:999px;padding:0 6px;line-height:1.5;vertical-align:1px}
+.helprefs{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.drawer .warn{margin:8px 0 0;padding:7px 10px;font-size:12px;line-height:1.45;color:#5b4a12;
+  background:#faf4e0;border:1px solid #eadcae;border-radius:8px}
+.drawer .warn strong{color:#4a3c0c}
+.drawer .dh .crow{gap:6px}
+@media(max-width:420px){ .drawer .clsf{grid-template-columns:1fr;gap:2px} .drawer .clsf dd{margin-bottom:6px} }
+
+/* ---- Panneau « Méthode & aide » (réutilise le tiroir, plus large) ---- */
+.drawer.aide{width:min(780px,96vw)}
+.aide .dsub{margin:0;font-size:12.5px;color:var(--muted)}
+.aidetoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.aidetoc button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:3px 10px;cursor:pointer;color:var(--accent-d)}
+.aidetoc button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.asec{margin:0 0 24px;padding-top:4px}
+.asec h3{font-size:15.5px;margin:0 0 8px;font-weight:650;letter-spacing:-.1px}
+/* titre ciblé par le sommaire : focus VISIBLE (audit V1 : outline:none le masquait) */
+.asec h3:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.asec p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
+.asec .n{font-size:11.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;margin-left:4px}
+.adl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:7px 16px;font-size:13px;line-height:1.45;margin:6px 0 8px}
+.adl dt{font-weight:650;color:var(--ink)}
+.adl dd{margin:0;color:#3c4a44}
+.athm{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.athm h4{margin:0 0 4px;font-size:13.5px;font-weight:650}
+.athm p{font-size:13px;margin:0 0 6px}
+.kwl{font-size:11.5px!important;color:var(--muted);font-weight:600;margin:4px 0 4px!important}
+.kw{display:flex;flex-wrap:wrap;gap:4px}
+.kwt{font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink);line-height:1.5}
+@media(max-width:560px){ .adl{grid-template-columns:1fr;gap:2px} .adl dd{margin-bottom:8px} }
+
+/* ---- Vue Analyse : sélecteur « Ressources analysées » + notes ---- */
+.anote{display:flex;flex-direction:column;gap:6px}
+.anscope{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.anscope .seg>button{font-size:12.5px}
+.antxt{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.anty{color:var(--accent-d)}
+.anh-note{font-size:12px;color:var(--muted);margin:-4px 0 10px;line-height:1.5}
+.anh-note strong{color:var(--ink)}
+.mtx th.tot{white-space:nowrap}
+.mtxempty{padding:14px}
+/* Note sous la matrice (V3) : part des publications / médias « non identifiés » */
+.mtxnote{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.mtxnote strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.mtxnote .linkbtn{font-size:12px}
+/* Aide « Pôles » : ordre d'attribution numéroté */
+.aord{margin:0 0 10px;padding-left:22px;font-size:13.5px;line-height:1.55}
+.aord li{margin:0 0 4px}
+.pcol li.more{cursor:default;padding:7px 14px}
+.pcol li.more:hover{background:transparent}
+.pcol li .mt em{font-style:normal;color:var(--accent-d);font-weight:600}
+
+/* ---- Mobile : rien ne dépasse à 390px ---- */
+@media(max-width:560px){
+  .hright{width:100%;justify-content:space-between}
+  .meta{white-space:normal}
+  .paramrow{gap:10px 14px}
+  .paramrow .count{border-left:0;padding-left:0}
+  .fiabwrap{flex-wrap:wrap}
+  .seg>label>span,.seg>button{padding:5px 8px}
+  .anscope .seg{flex-wrap:wrap;overflow:visible;border:0;gap:4px;background:transparent}
+  .anscope .seg>button{border:1px solid var(--line);border-radius:7px}
+  .anscope .seg>button:first-child{border-left:1px solid var(--line)}
+  .mtx{max-width:100%}
+}
+
+/* ---- Finitions v3 (relecture des captures) ----
+   En-tête : compteur au-dessus du lien d'aide (colonne) → une seule rangée à 1280px.
+   Cartes : date · pôle et lien ↗ forment un bloc (.cmeta) qui s'abrège, ou passe entier à la ligne ;
+   le badge type · sous-type n'est jamais tronqué, le lien ↗ ne se retrouve plus seul sous le badge. */
+.hright{flex-direction:column;align-items:flex-end;gap:6px}
+.card .crow{flex-wrap:wrap;row-gap:4px}
+.card .crow .badge,.card .crow .rel,.card .crow .stt{flex:0 0 auto}
+.card .crow .cmeta{flex:1 1 130px;min-width:130px;display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-left:auto}
+.card .crow .pole{flex:0 1 auto;min-width:0;max-width:none;margin-left:0;text-align:right}
+.card .crow .csrc{flex:0 0 auto}
+@media(max-width:560px){
+  .hright{flex-direction:row;align-items:center;justify-content:space-between}
+  .fiabwrap{flex-wrap:nowrap}
+  .seg>label>span{padding:5px 7px}
+}
+
+/* ---- Matrice : boutons natifs dans les cellules (sémantique de tableau conservée) ---- */
+.mtx .mbtn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;
+  text-align:inherit;width:100%;display:block;line-height:inherit;letter-spacing:inherit}
+.mtx th .mbtn{font-weight:inherit}
+.mtx th:hover .mbtn,.mtx th .mbtn:hover{color:var(--accent-d)}
+.mtx .mbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.mtx td.cell .cbtn{text-align:center;font-variant-numeric:tabular-nums}
+.mtx th.tot{cursor:default}
+#main:focus{outline:none}
+
+/* ============================================================================
+   v3.1 — corrections après audit (DECISIONS_V2 §B2, v=2026-09-23b). Override en fin de fichier.
+   ========================================================================= */
+/* [hidden] doit toujours masquer : `.sortsel{display:inline-flex}` l'écrasait (sélecteur de tri
+   resté visible et actif dans la vue Analyse, où il ne fait rien). */
+[hidden]{display:none!important}
+
+/* Responsive : la grille 330px (bloc « CARTES », plus bas que la règle mobile 1fr) débordait à
+   320px (352px défilables) ; min(…,100%) laisse la colonne rétrécir sans casser le 3 colonnes. */
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+.poles{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+/* Sous-titre sur une ligne seulement quand l'en-tête a la place (sinon 857px défilables à 768px). */
+@media(max-width:1180px){ .topbar .sub{white-space:normal} }
+/* en-tête replié sur 2 lignes : compteur + « Méthode & aide » restent calés à droite */
+.hright{margin-left:auto}
+/* Très petits écrans : « Fiabilité ⓘ » au-dessus de ses 4 choix plutôt que de déborder. */
+@media(max-width:400px){
+  .fiabwrap{flex-wrap:wrap}
+  .seg>label>span{padding:5px 6px}
+  .wrap,main,.toolbar .tools,.kpibar .kpis,.topbar .wrap,footer{padding-left:12px;padding-right:12px}
+}
+
+/* Panneaux fermés (fiche, aide) : plus d'ombre ni de rendu hors écran — l'ombre -8px/32px d'un
+   panneau translaté à 100 % dessinait une bande grise permanente sur le bord droit. La visibilité
+   bascule APRÈS l'animation de fermeture (0,15 s) et AVANT celle d'ouverture. */
+.drawer{box-shadow:none;visibility:hidden;transition:transform .15s,visibility 0s linear .15s}
+.drawer.on{box-shadow:-8px 0 32px rgba(16,34,27,.16);visibility:visible;transition:transform .15s,visibility 0s}
+
+/* Notice non bloquante (fiche retirée / introuvable, ancien pôle) au-dessus des résultats */
+.notice{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:9px 12px;border-radius:8px;
+  background:#faf4e0;border:1px solid #eadcae;color:#4a3c0c;font-size:13px;line-height:1.5}
+.notice p{margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.notice strong{color:#3d3109}
+.notice .nid{color:#6b5a1c;font-size:12px}
+.notice .nclose{flex:0 0 auto;border:1px solid #e0cf98;background:#fff;color:#5b4a12;width:26px;height:26px;border-radius:7px;
+  cursor:pointer;font-size:13px;line-height:1}
+.notice .nclose:hover{border-color:#a8473e;color:#a8473e}
+/* Fiche ouverte via l'identifiant d'un doublon regroupé */
+.drawer .dh .redir{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+
+/* ============================================================================
+   v4 — DECISIONS_V4 §F (v=2026-09-24a). Override en fin de fichier ; palette inchangée.
+   ========================================================================= */
+/* Filtres Statut et Périmètre non tronqués (« Terminé (10… », « Périmètre : t… » à 1360 px) : largeur
+   NATURELLE mesurée par app.js (--fitw, option la plus longue), appliquée dès 1320 px ; la page s'élargit
+   alors jusqu'à 1360 px pour que la barre reste sur une ligne. En dessous : largeur figée 128 px (V3),
+   texte complet de l'option choisie au survol (title). */
+@media(min-width:1320px){
+  .wrap{max-width:1360px}
+  .toolbar .tools .tg-search{flex-basis:150px}   /* base de la recherche 200 → 150 px : la barre tient sur une ligne dès 1320 px */
+  .efilter.fit{flex:0 0 var(--fitw,128px);width:var(--fitw,128px);min-width:var(--fitw,128px);max-width:var(--fitw,128px)}
+}
+/* Mobile : la barre d'outils collante occupait 218 px sur 844 (26 % de l'écran) une fois la page
+   défilée ; sous 560 px elle défile avec la page (les filtres restent en haut de page). */
+@media(max-width:560px){ .toolbar{position:static} }
+
+/* Notice : liens-boutons lisibles sur le fond ambré */
+.notice .linkbtn{color:#5b4a12;font-size:12.5px;margin-left:4px}
+.notice .linkbtn:hover{color:#3d3109}
+
+/* ---- Tiroir : définition du sous-type, identifiant, « Signaler une correction » ---- */
+.drawer .sdef{margin:3px 0 0;font-size:11.5px;line-height:1.45}
+.drawer .sdef summary{cursor:pointer;color:var(--accent-d);width:max-content;max-width:100%}
+.drawer .sdef summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.drawer .fld .sdef p{font-size:12px;color:#3c4a44;margin:3px 0 0;line-height:1.5}
+.drawer .fld .helprefs{font-size:12px;color:var(--muted);margin:6px 0 0}
+.drawer .dfoot{margin:6px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;
+  align-items:baseline;justify-content:space-between;font-size:12px;color:var(--muted)}
+.drawer .dfoot p{margin:0;font-size:12px}
+.drawer .dfoot code,.aide code{font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* ---- Aide : sous-types, anciennes catégories, règles, lexique ---- */
+.asec .ah4{font-size:13px!important;font-weight:650;color:var(--ink);margin:12px 0 4px!important}
+.stl,.orl,.arul,.lexl{margin:6px 0 2px;padding-left:18px;font-size:12.5px;line-height:1.5;color:#3c4a44}
+.stl li,.orl li,.arul li,.lexl li{margin:0 0 4px}
+.stl .stv{font-weight:650;color:var(--ink)}
+.stl .stnone .stv{font-weight:600;color:var(--muted);font-style:italic}
+.stl .n{margin-left:2px}
+.arul{font-size:13px}
+.lexl{font-size:12px}
+.lexl .lexs{display:inline-block;font-size:10.5px;font-weight:650;color:var(--accent-d);background:var(--accent-soft);
+  border:1px solid #c6dde6;border-radius:999px;padding:0 6px;line-height:1.5}
+.kwt.kwts{border-style:dashed;border-color:#9aa8a2;background:#fff}
+.forig{margin:0 0 8px;padding-left:20px;font-size:12.5px;line-height:1.5}
+.forig li{margin:0 0 3px}
+.fiabpop .forig{font-size:12px}
+.rulefull{margin:4px 0 10px;font-size:12.5px;color:#3c4a44}
+.rulefull summary{cursor:pointer;color:var(--accent-d);font-weight:600}
+.rulefull summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.rulefull p{font-size:12.5px!important;line-height:1.55;margin:6px 0 0!important;padding:8px 10px;background:var(--bg);
+  border:1px solid var(--line);border-radius:8px}
+
+/* ---- Aide : « Ressources retirées » ---- */
+.rxg{margin:8px 0 10px}
+.rxgl{font-size:12.5px!important;font-weight:650;color:var(--ink);margin:0 0 4px!important}
+.rxc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.rxc li{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;line-height:1.45;padding:3px 8px;
+  border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.rxc li b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.rxload{font:inherit;font-size:13px;font-weight:600;color:var(--accent-d);background:#fff;border:1px solid var(--accent);
+  border-radius:8px;padding:6px 12px;cursor:pointer}
+.rxload:hover{background:var(--accent-soft)}
+.rxtools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+#rxQ{flex:1 1 220px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;color:var(--ink)}
+#rxQ:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#rxCat{flex:1 1 220px;min-width:0;max-width:100%}
+.rxcount{font-size:12px!important;color:var(--muted);margin:0 0 6px!important}
+.rxl{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.rxi{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card)}
+.rxi p{margin:0!important}
+.rxt{font-size:13px!important;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.rxt a{color:var(--accent-d)}
+.rxm{font-size:11.5px!important;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.rxm code,.drawer .dfoot code{white-space:nowrap}
+.rxm .rxo{font-style:italic}
+.rxmo{font-size:12.5px!important;color:#3c4a44;line-height:1.5;margin-top:2px!important;overflow-wrap:anywhere}
+.warnp{font-size:12.5px!important;color:#5b4a12;background:#faf4e0;border:1px solid #eadcae;border-radius:8px;padding:7px 10px}
+
+/* ---- Aide : « Proposer une correction » (encart de la fiche à citer) ---- */
+.corrref{border:1px solid #c6dde6;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.corrref p{margin:0 0 6px!important;font-size:13px!important}
+.corrref .crt{font-size:11.5px!important;font-weight:650;color:var(--accent-d);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px!important}
+.corrref .crn{font-weight:600;overflow-wrap:anywhere}
+.crrow{display:flex;gap:6px;margin:0 0 6px}
+.corrtxt{flex:1 1 auto;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}
+.corrtxt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #fff}
+.corrbtn{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);
+  border-radius:7px;padding:5px 12px;cursor:pointer}
+.corrbtn:hover{background:var(--accent-d)}
+.corrbtn:focus-visible,.rxload:focus-visible{outline:2px solid var(--accent-d);outline-offset:2px}
+.corrref .crfoot{margin:0!important;font-size:12px!important}
+.corrok{color:var(--accent-d);font-size:12px;margin-left:6px}
+@media(max-width:560px){ .crrow{flex-wrap:wrap} .corrbtn{flex:1 1 auto} .rxc li{font-size:12px} }
+
+/* ============================================================================
+   v5 — DECISIONS_V5 §F5 (v=2026-09-24b). Override en fin de fichier ; palette inchangée.
+   ========================================================================= */
+/* Carte : ligne compacte « classification » — libellé court du thème (pastille de couleur) et périmètre ;
+   libellés complets au survol (title). Toujours en bas de carte, une ligne, sans casser la grille. */
+.card .ccls{display:flex;align-items:center;gap:6px;margin:auto 0 0;min-width:0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.card .cfoot~.ccls{margin-top:0}
+.card .ccls .cth{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#3c4a44;font-weight:600}
+.card .ccls .cth,.card .ccls .cin{flex:0 1 auto}
+.card .ccls .cin{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .ccls .csep{flex:0 0 auto;color:#a3b0aa}
+.card .ccls .tdot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;display:inline-block}
+.card:not(:has(.cfoot)) .ccls{padding-top:6px;border-top:1px solid var(--line)}
+
+/* Lien court vers une source (« source ↗ », « domaine ↗ ») : jamais d'URL brute visible dans le tiroir */
+a.sl{white-space:nowrap;font-size:.95em}
+a.sl:hover{text-decoration:underline}
+/* Identifiant de fiche cité dans un texte → lien vers la fiche */
+a.idl{font:600 .92em/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+/* Tiroir : autres noms (fiches fusionnées, variantes) sous le titre */
+.drawer .dh .alias{margin:0;font-size:12px;color:#3c4a44;line-height:1.45;overflow-wrap:anywhere}
+.drawer .dh .alias .wl{color:var(--muted);font-weight:600}
+
+/* Aide : « Ce qui a changé », « Médiation scientifique » */
+.chgl{margin:4px 0 10px;padding-left:18px;font-size:13px;line-height:1.55;color:#3c4a44}
+.chgl li{margin:0 0 4px}
+.chgl strong{color:var(--ink)}
+.arul .why{font-size:12px;margin-top:4px}
+
+/* Aide : « Proposer une correction » — adresse, message prérempli, fiche retirée */
+a.corrmail{font-weight:650;white-space:nowrap}
+.corrref .crmail{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px!important}
+a.corrbtn-mail{display:inline-block;text-decoration:none;color:#fff}
+a.corrbtn-mail:hover{text-decoration:none;color:#fff}
+.corrref .crmh{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.corrref .crm{font-weight:400;color:#3c4a44;font-size:12.5px}
+.rxi .rxct{margin-top:3px!important;font-size:12px!important}
+.rxi .rxct .linkbtn{font-size:12px}
+
+/* ============================================================================
+   v6 — DECISIONS_V6 §F6 (v=2026-09-24c). Override en fin de fichier ; palette inchangée
+   (couleur du type reprise des chips : --tc, --tc-soft, --tc-ink posées par le script).
+   ========================================================================= */
+/* Rangée des sous-types (visible seulement quand un chip de type est actif) */
+.subbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.subbar[hidden]{display:none}
+.subbar .subs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 22px 9px}
+.subb{font:inherit;font-size:12.5px;line-height:1.3;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;cursor:pointer;
+  transition:border-color .12s,background .12s}
+.subb b{font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.subb:hover{border-color:var(--tc,var(--accent))}
+.subb.on{background:var(--tc-soft,var(--accent-soft));border-color:var(--tc,var(--accent));color:var(--tc-ink,var(--accent-d));font-weight:600}
+.subb.on b{color:var(--tc-ink,var(--accent-d))}
+.subb:disabled{opacity:.45;cursor:default}
+.subb:disabled:hover{border-color:var(--line)}
+.subb:focus-visible{outline:2px solid var(--accent-d);outline-offset:2px}
+.subbar .subdef{font-size:12px;margin-left:2px;align-self:center}
+@media(max-width:560px){ .subbar .subs{padding-left:14px;padding-right:14px} .subb{white-space:normal} }
+@media(max-width:400px){ .subbar .subs{padding-left:12px;padding-right:12px} }
+
+/* Renvoi « Médiation scientifique » : après la pastille du pôle, dans la matrice et la répartition par pôle */
+.pills .pillhelp{font-size:12px;align-self:center;margin:0 4px 0 -2px}
+.mtx th.hasaide{white-space:nowrap}
+.mtx th.hasaide>.mbtn{display:inline;width:auto}
+.mtx .mhelp,.pcol .phelp{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;
+  border:1px solid currentColor;border-radius:50%;font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;color:var(--accent-d);background:#fff;cursor:pointer;vertical-align:1px}
+.mtx .mhelp:hover,.pcol .phelp:hover{background:var(--accent-soft)}
+.pcol .phelp{text-decoration:none}
+
+/* Aide « Médiation scientifique » : activités examinées (liste visible) */
+.invsum{font-size:12.5px!important;color:#3c4a44;margin:2px 0 6px!important}
+.invsum span{white-space:nowrap}
+.invl{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.invi{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card)}
+.invi p{margin:0!important}
+.invn{font-size:13px!important;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.invd{font-size:12.5px!important;color:var(--accent-d);line-height:1.45;margin-top:2px!important}
+.invd .invdl{color:var(--muted);font-weight:600}
+.invr{font-size:12.5px!important;color:#3c4a44;line-height:1.5;margin-top:2px!important;overflow-wrap:anywhere}
+
+/* Aide « Thèmes » : règle publiée découpée en étapes (a), (a2)… */
+.rulesteps{list-style:none;padding-left:0}
+.rulesteps>li{position:relative;padding-left:32px;margin:0 0 7px}
+.rulesteps .rk{position:absolute;left:0;top:0;font-weight:650;color:var(--accent-d);font-variant-numeric:tabular-nums}
+.rulesteps .rsub{margin:4px 0 0;padding-left:16px;font-size:13px;line-height:1.5;color:#3c4a44}
+.rulesteps .rsub li{margin:0 0 3px}
+/* Aide Pôles : renvoi sous la description de l'unité de médiation (2e <dd>, colonne de droite) */
+.adl dd.ddref{grid-column:2;margin-top:-4px}
+@media(max-width:560px){ .adl dd.ddref{grid-column:1} }
+
+/* V7 : indication visible du tri des Personnes (pas seulement dans l'infobulle) */
+.sorthint{font-size:.78rem;color:var(--muted,#667);margin-left:.4rem;white-space:nowrap}
+@media (max-width:600px){.sorthint{white-space:normal;display:block;margin:.2rem 0 0}}
+
+/* v11 : choix de la langue de l'interface (FR | DE | EN), dans l'en-tête (marge droite : l'écart de .hright suffit) */
+.langs{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:7px;padding:2px;background:var(--card)}
+.langs[hidden]{display:none}
+.hacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.langs .lbtn{font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1;padding:6px 8px;min-width:32px;
+  border:0;border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
+.langs .lbtn:hover{color:var(--ink);background:var(--line)}
+.langs .lbtn.on{background:var(--ink);color:var(--card)}
+.langs .lbtn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}

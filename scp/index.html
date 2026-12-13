@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sciences citoyennes & participatives</title>
+<meta name="description" content="Cartographie des sciences citoyennes et participatives.">
+<link rel="stylesheet" href="style.css?v=2026-12-04a">
+</head>
+<body>
+<!-- Textes : data-i18n="clé" (texte), data-i18n-html (HTML), data-i18n-title / -aria / -placeholder (attributs) ; les
+     traductions sont dans i18n/<langue>.json et remplacent ces textes français au chargement (i18n.js, app.js). -->
+<a class="skip" href="#main" data-i18n="ui.skip">Aller au contenu</a>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand">
+    <a class="brand-home" id="brandHome" href="./" data-i18n-title="brand.reload" data-i18n-aria="brand.reloadAria" title="Recharger / réinitialiser" aria-label="Recharger la page (réinitialiser)"><img id="brandLogo" src="" alt="" class="brand-logo" width="94" height="44" decoding="async" hidden></a>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <div class="brand-txt">
+      <h1 data-i18n="app.title">Sciences citoyennes &amp; participatives</h1>
+      <p class="sub" id="brandSub"></p>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="meta" id="meta" data-i18n="ui.loading">Chargement…</div>
+    <div class="hacts"><div class="langs" id="langs" role="group" hidden></div>
+    <a class="helplink" id="helpLink" href="#aide" data-aide="" data-i18n-title="help.linkTitle" title="Ce qui a changé, types, pôles, thèmes et mots-clés, fiabilité, statut des projets, limites, médiation, corrections"><span class="qm" aria-hidden="true">?</span><span data-i18n="help.link">Méthode &amp; aide</span></a></div>
+  </div>
+</div></header>
+
+<div class="kpibar" id="kpibar"><div class="wrap kpis" id="kpis"></div></div>
+<!-- V6 : sous-types du type choisi (rangée visible seulement quand un chip de type est actif) -->
+<div class="subbar" id="subbar" hidden><div class="wrap subs" id="subs" role="group" aria-labelledby="subsLbl"></div></div>
+
+<div class="toolbar"><div class="wrap tools">
+  <div class="tgroup tg-search">
+    <input type="search" id="q" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.aria" placeholder="Titre, auteur·e, mot-clé…" aria-label="Rechercher une ressource, une personne ou un domaine" autocomplete="off">
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <div class="tgroup tg-filters">
+    <select id="fTheme" class="efilter" data-i18n-aria="filter.theme.aria" aria-label="Filtrer par thème"><option value="" data-i18n="filter.theme.all">Thème : tous</option></select>
+    <select id="fPole" class="efilter" data-i18n-aria="filter.pole.aria" aria-label="Filtrer par pôle (porteur ou partenaire)"><option value="" data-i18n="filter.pole.all">Pôle : tous</option></select>
+    <select id="fInst" class="efilter" data-i18n-aria="filter.inst.aria" aria-label="Filtrer par périmètre"><option value="" data-i18n="filter.inst.all">Périmètre : tous</option></select>
+    <select id="fStatut" class="efilter" data-i18n-aria="filter.statut.aria" aria-label="Filtrer les projets par statut"><option value="" data-i18n="filter.statut.all">Statut : tous</option></select>
+  </div>
+  <span class="tsep" aria-hidden="true"></span>
+  <span class="viewgrp"><span class="viewlabel" data-i18n="view.label">Vue :</span>
+  <div class="views" id="views" role="group" data-i18n-aria="view.aria" aria-label="Choix de la vue">
+    <button class="vbtn on" data-view="cartes" type="button" data-i18n="view.cartes">Cartes</button>
+    <button class="vbtn" data-view="liste" type="button" data-i18n="view.liste">Liste</button>
+    <button class="vbtn vbtn-an" data-view="analyse" type="button" data-i18n="view.analyse" data-i18n-title="view.analyseTitle" title="Croisement pôles × thèmes, chronologie, personnes-clés et répartition par pôle">Analyse</button>
+  </div></span>
+  <div class="tgroup tg-actions">
+    <button id="export" type="button" data-i18n-title="export.title" title="Exporter la sélection visible en Excel (.xlsx)"><span aria-hidden="true">⤓</span>&nbsp;<span data-i18n="export.label">Excel</span></button>
+    <button id="reset" type="button"><span aria-hidden="true">✕</span>&nbsp;<span data-i18n="reset.label">Réinitialiser</span></button>
+  </div>
+</div></div>
+
+<main class="wrap" id="main">
+  <!-- notices non bloquantes (lien vers une fiche retirée, ancien pôle…) : zone annoncée aux lecteurs d'écran -->
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div class="paramrow">
+    <label class="sortsel" id="sortwrap" data-i18n-title="sort.title" title="Date = date de publication, de début du projet ou de l'événement. « Plus récent » : ce qui a déjà commencé ou paru, puis les projets à venir, puis les ressources non datées (toujours en fin de liste). Les personnes ne sont pas datées : elles se trient par nom de famille.">
+      <span class="plbl" data-i18n="sort.label">Trier :</span>
+      <select id="fSort" data-i18n-aria="sort.aria" aria-label="Trier les ressources">
+        <option value="recent" data-i18n="sort.recent">Date : plus récent d'abord</option>
+        <option value="ancien" data-i18n="sort.ancien">Date : plus ancien d'abord</option>
+        <option value="nom" data-i18n="sort.name">Nom (A→Z)</option>
+        <option value="fiab" data-i18n="sort.fiab">Fiabilité (haute d'abord)</option>
+      </select>
+      <span id="sorthint" class="sorthint" hidden data-i18n="sort.hint">personnes non datées : tri par nom de famille</span>
+    </label>
+    <div class="fiabwrap" id="relfilter">
+      <span class="plbl" id="fiabLbl" data-i18n="fiab.label">Fiabilité</span>
+      <button type="button" class="info" id="fiabInfo" aria-expanded="false" aria-controls="fiabPop" data-i18n-title="fiab.what" title="À quoi sert la fiabilité ?"><span aria-hidden="true">i</span><span class="sr" data-i18n="fiab.what">À quoi sert la fiabilité ?</span></button>
+      <div class="seg fiabseg" id="fFiab" role="radiogroup" aria-labelledby="fiabLbl">
+        <label><input type="radio" name="fiab" value="" checked><span data-i18n="fiab.option.all">Toutes</span></label>
+        <label><input type="radio" name="fiab" value="haute"><span><i class="lv lv-haute" aria-hidden="true"></i><span data-i18n="fiab.option.haute">Haute</span></span></label>
+        <label><input type="radio" name="fiab" value="moyenne"><span><i class="lv lv-moyenne" aria-hidden="true"></i><span data-i18n="fiab.option.moyenne">Moyenne</span></span></label>
+        <label><input type="radio" name="fiab" value="faible"><span><i class="lv lv-faible" aria-hidden="true"></i><span data-i18n="fiab.option.faible">Faible</span></span></label>
+      </div>
+    </div>
+    <div class="fiabpop" id="fiabPop" role="region" data-i18n-aria="fiab.what" aria-label="À quoi sert la fiabilité ?" hidden></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="pills" id="pills" data-i18n-aria="pill.aria" aria-label="Filtres actifs"></div>
+  </div>
+
+  <section id="view-cartes"><div class="cards" id="grid"></div></section>
+  <section id="view-liste" hidden><div class="list" id="list"></div></section>
+  <section id="view-analyse" hidden>
+    <div class="anote">
+      <div class="anscope">
+        <span class="plbl" id="anaLbl" data-i18n="ana.scopeLabel">Ressources analysées :</span>
+        <div class="seg" id="anaScope" role="group" aria-labelledby="anaLbl">
+          <button type="button" data-ana="acteurs" aria-pressed="true" class="on" data-i18n="ana.acteurs">Acteurs, projets &amp; structures</button>
+          <button type="button" data-ana="publications" aria-pressed="false" data-i18n="ana.publications">Publications</button>
+          <button type="button" data-ana="medias" aria-pressed="false" data-i18n="ana.medias">Médias</button>
+          <button type="button" data-ana="toutes" aria-pressed="false" data-i18n="ana.toutes">Toutes</button>
+        </div>
+      </div>
+      <p class="antxt" data-i18n-html="ana.intro">Vue de <strong>pilotage</strong> : croise pôles et thèmes pour les ressources choisies ci-dessus. Respecte tous les filtres actifs (recherche, thème, pôle, périmètre, statut, fiabilité). « Acteurs, projets &amp; structures » regroupe projets, structures, personnes et formations.</p>
+      <p class="antxt anty" id="anaTypeNote" hidden></p>
+    </div>
+    <div class="ansec">
+      <h2 class="anh"><span data-i18n="ana.mtx.title">Couverture pôles × thèmes</span> <span class="hint" data-i18n="ana.mtx.hint">· l'intensité de couleur indique le nombre de ressources ; cliquez un en-tête pour trier, une case pour filtrer</span></h2>
+      <p class="anh-note" data-i18n-html="ana.mtx.note"><strong>Implication :</strong> une ressource est comptée pour son pôle porteur <em>et</em> pour chacun de ses pôles partenaires. Une ressource à plusieurs pôles apparaît donc sur plusieurs lignes : la dernière ligne (« Ressources distinctes ») compte chaque ressource une seule fois.</p>
+      <div class="mtx" id="matrix"></div>
+      <p class="mtxnote" id="mtxNote" hidden></p>
+    </div>
+    <div class="ansec">
+      <h2 class="anh"><span id="tlTitle">Productions par année</span> <span class="hint" data-i18n="tl.hint">· date de publication, de début ou d'événement ; respecte les filtres</span></h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh"><span data-i18n="ana.bridges.title">Personnes-clés</span> <span class="hint" data-i18n="ana.bridges.hint">· relient plusieurs ressources (à mobiliser)</span></h2>
+      <div class="bridges" id="bridges"></div>
+    </div>
+    <div class="ansec">
+      <h2 class="anh"><span data-i18n="ana.poles.title">Répartition par pôle</span> <span class="hint" data-i18n="ana.poles.hint">· implication (porteur ou partenaire) ; porteur listé en premier</span></h2>
+      <div class="poles" id="poles"></div>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden data-i18n="empty.none">Aucun résultat pour ces filtres.</p>
+  <div class="loading" id="loading">Chargement…</div>
+</main>
+
+<footer class="wrap">
+  <p class="note"><span data-i18n-html="footer.about"><strong>À propos</strong> · relevé des activités de sciences citoyennes &amp; participatives, tenu par l'équipe de la cartographie. Projets et structures vérifiés individuellement ; personnes recensées d'après leurs ressources (quelques fiches vérifiées à la main) ; publications et médias filtrés par pertinence. La couverture est limitée aux sources consultées : une activité non recensée n'est pas nécessairement inexistante.</span> <a href="#aide" data-aide="" data-i18n="help.link">Méthode &amp; aide</a> · <a href="#aide=changements" data-aide="changements" data-i18n="help.sec.changements">Ce qui a changé</a> · <a href="#aide=retraits" data-aide="retraits" data-i18n="help.sec.retraits">Ressources retirées</a> · <a href="#aide=correction" data-aide="correction" data-i18n="help.sec.correction">Proposer une correction</a></p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" inert></aside>
+<aside class="drawer aide" id="aide" aria-hidden="true" aria-labelledby="aideTitle" inert></aside>
+
+<script src="i18n.js?v=2026-12-04a"></script>
+<script src="app.js?v=2026-12-04a"></script>
+</body>
+</html>

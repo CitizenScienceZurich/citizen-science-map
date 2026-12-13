@@ -1,0 +1,60 @@
+# How a media item is classified (scp-harvest/build_cartographie.py, vocab.py): Swiss outlets and broadcasters, shared
+# by every institution. An institution's press sites ([[press]] in instance.toml) also count as press outlets.
+# Subtypes are the build's values: presse, radio, télévision. German-speaking outlets added in December 2026.
+
+# Host of a page (and its subdomains) → subtype
+[outlets.presse]
+fr = ["tagblatt.ch", "24heures.ch", "letemps.ch", "lematin.ch", "arcinfo.ch", "lenouvelliste.ch", "laliberte.ch",
+      "lecourrier.ch", "heidi.news", "terrenature.ch", "bilan.ch", "lqj.ch", "tdg.ch"]
+all = ["swissinfo.ch", "watson.ch", "20min.ch"]
+de = ["tagesanzeiger.ch", "freiburger-nachrichten.ch", "nzz.ch", "nzzas.ch", "blick.ch", "aargauerzeitung.ch",
+      "luzernerzeitung.ch", "bernerzeitung.ch", "derbund.ch", "bazonline.ch", "bz-basel.ch", "limmattalerzeitung.ch",
+      "zsz.ch", "landbote.ch", "zuonline.ch", "republik.ch", "higgs.ch", "beobachter.ch", "woz.ch", "srf.ch/wissen"]
+[outlets.radio]
+fr = ["rhonefm.ch", "lfm.ch", "radiofr.ch", "rfj.ch", "avisdexperts.ch"]
+de = ["radio1.ch", "radiozuerisee.ch", "energy.ch", "radio24.ch"]
+[outlets."télévision"]
+fr = ["latele.ch"]
+de = ["telezueri.ch", "telem1.ch", "telebaern.tv"]
+
+# Public broadcasters: radio, or television when the address says so (/tv/, /video/)
+[broadcasters]
+all = ["rts.ch", "srf.ch", "rsi.ch", "rtr.ch"]
+
+# Digitised press archives: their pages are press articles
+[press_archives]
+fr = ["scriptorium.ch"]
+all = ["e-newspaperarchives.ch"]
+
+# Names of press titles and broadcasters (publisher of a Google News link, « in 24 Heures »…), normalised → subtype
+[titles.presse]
+fr = ["le temps", "24 heures", "tribune de geneve", "la liberte", "le nouvelliste", "arcinfo", "le courrier", "le matin",
+      "le matin dimanche", "heidi news", "bilan", "l illustre", "terre nature", "la cote", "le quotidien jurassien"]
+all = ["swissinfo", "watson", "20 minutes", "20 minuten"]
+de = ["neue zurcher zeitung", "nzz", "nzz am sonntag", "tages anzeiger", "st galler tagblatt", "freiburger nachrichten",
+      "blick", "aargauer zeitung", "luzerner zeitung", "berner zeitung", "der bund", "basler zeitung", "republik",
+      "higgs", "beobachter", "woz", "landbote", "zurichsee zeitung", "limmattaler zeitung"]
+[titles.radio]
+fr = ["rts", "rts info", "radio fribourg", "rhone fm", "lfm", "rfj"]
+de = ["srf", "srf news", "radio srf", "srf wissen", "radio 1", "radio 24"]
+[titles."télévision"]
+fr = ["la tele", "canal 9", "leman bleu"]
+de = ["tele zuri", "tele m1", "telebarn", "srf schweiz aktuell"]
+
+# Scholarly hosts: an item there is a publication, not a media item
+[scholarly_hosts]
+all = ["e-periodica.ch", "journals.openedition.org", "cairn.info", "persee.fr", "revues.org"]
+
+# Video hosts: a recording, not a media appearance, unless a broadcaster publishes it
+[video_hosts]
+all = ["youtube.com", "youtu.be", "vimeo.com", "tube.switch.ch", "mediaspace.cast.switch.ch"]
+
+# Social networks: a post, not a media item
+[social_hosts]
+all = ["bsky.app", "twitter.com", "x.com", "linkedin.com", "facebook.com", "instagram.com", "mastodon.social", "threads.net"]
+
+# Address segments of event announcements and agendas (promotion, not a media item)
+[promotion_paths]
+fr = ["evenements?", "agenda", "billetterie"]
+en = ["events?"]
+de = ["veranstaltungen", "anlass", "anlaesse", "tickets"]

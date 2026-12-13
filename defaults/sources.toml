@@ -1,0 +1,132 @@
+# Source catalogue, shared by all institutions: which programs read which public services, and where.
+# An institution switches a source off in instance.toml ([sources] disabled = [...]). Institution-specific feeds,
+# accounts and sites are not here: they come from its lists and its instance.toml.
+#
+# adapter   module:function           languages  only if the institution searches in one of them
+# weekly    run on Sundays only       scoped     the request itself is limited to the institution's organisations
+[[source]]
+id = "europepmc"
+adapter = "harvest.europepmc:run"
+url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+page = "https://europepmc.org/article/"
+scoped = true
+options = { from_year = 2008, max_pages = 15 }
+[[source]]
+id = "openalex"
+adapter = "harvest_allsources_cs:run_openalex"
+url = "https://api.openalex.org/works"
+page = "https://openalex.org/"
+scoped = true
+[[source]]
+id = "openalex_people"                            # works of the researcher list ([people] file), by OpenAlex id or ORCID
+adapter = "harvest_allsources_cs:run_openalex_people"
+url = "https://api.openalex.org/works"
+scoped = true
+[[source]]
+id = "preprints"
+adapter = "harvest.preprints:run"
+url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+page = "https://europepmc.org/article/"
+scoped = true
+options = { page_size = 100, max_pages = 6 }
+[[source]]
+id = "crossref_ppr"
+adapter = "harvest.crossref_ppr:run"
+url = "https://api.crossref.org/works"
+options = { rows = 80, max_pages = 4 }
+[[source]]
+id = "openaire"
+adapter = "harvest.openaire:run"
+url = "https://api.openaire.eu/graph/v2/researchProducts"
+scoped = true
+options = { from_year = 2008 }
+[[source]]
+id = "zenodo"
+adapter = "harvest.zenodo:run"
+url = "https://zenodo.org/api/records"
+page = "https://zenodo.org/records/"
+options = { size = 25, max_pages = 8 }            # more than 25 per page is refused (400)
+[[source]]
+id = "datacite"
+adapter = "harvest.datacite:run"
+url = "https://api.datacite.org/dois"
+[[source]]
+id = "snf"
+adapter = "harvest_allsources_cs:run_snf"
+url = "https://data.snf.ch/datasets/%s.csv"
+page = "https://data.snf.ch/grants/grant/"
+scoped = true
+[[source]]
+id = "cordis"
+adapter = "harvest_allsources_cs:run_cordis"
+scoped = true
+url = "https://cordis.europa.eu/data/cordis-%s.zip"
+page = "https://cordis.europa.eu/project/id/"
+[[source]]
+id = "trials"
+adapter = "harvest.trials:run"
+url = "https://clinicaltrials.gov/api/v2/studies"
+page = "https://clinicaltrials.gov/study/"
+[[source]]
+id = "arxiv"
+adapter = "harvest.arxiv:run"
+url = "http://export.arxiv.org/api/query"
+options = { max_results = 800 }
+[[source]]
+id = "rss"
+adapter = "harvest.rss:run"
+feeds = [
+  { name = "Schweiz forscht — Citizen-Science-Blog", url = "https://schweizforscht.ch/citizen-science-blog?format=feed&type=rss" },
+  { name = "ECSA — European Citizen Science Association", url = "https://ecsa.ngo/feed/" },
+]
+[[source]]
+id = "googlenews"
+adapter = "harvest.googlenews:run"
+url = "https://news.google.com/rss/search"
+[[source]]
+id = "bluesky"
+adapter = "harvest.bluesky:run"
+url = "https://api.bsky.app/xrpc"
+page = "https://bsky.app/profile/"
+[[source]]
+id = "youtube_search"
+adapter = "harvest.youtube_search:run"
+url = "https://www.youtube.com/results"
+[[source]]
+id = "youtube"
+adapter = "harvest.youtube:run"
+url = "https://www.youtube.com"
+[[source]]
+id = "crawl"
+adapter = "harvest.crawl:run"
+weekly = true
+# subdomains of a listed domain, from public certificate logs ({domain}: « example.org »)
+subdomains = "https://crt.sh/?q=%25.{domain}&output=json&exclude=expired"
+[[source]]
+id = "nau"
+adapter = "harvest.nau:run"
+url = "https://www.nau.ch/_sitemap/monthly/"
+languages = ["de"]
+[[source]]
+id = "registries"
+adapter = "harvest_allsources_cs:run_registries"
+weekly = true
+opendataswiss = "https://opendata.swiss/api/3/action/package_search"
+opendataswiss_page = "https://opendata.swiss/%s/dataset/"
+envidat = "https://www.envidat.ch/api/3/action/package_search"
+envidat_page = "https://www.envidat.ch/dataset/"
+osf = "https://api.osf.io/v2/"
+osf_page = "https://osf.io/"
+zooniverse = "https://www.zooniverse.org/api/projects"
+zooniverse_page = "https://www.zooniverse.org/projects/"
+[[source]]
+id = "schweizforscht"
+adapter = "harvest_registres_scp:run_schweizforscht"
+url = "https://schweizforscht.ch"
+# names of the region filter repeated on every page (« Ort Aargau Alle … »): removed before reading the place of a project
+regions = ["Aargau", "Alle", "Appenzell Ausserrhoden", "Appenzell Innerrhoden", "Basel-Landschaft", "Basel-Stadt", "Bern", "Europa", "Freiburg", "Genf", "Glarus", "Graubünden", "Jura", "Liechtenstein", "Luzern", "Neuenburg", "Nidwalden", "Obwalden", "Schaffhausen", "Schweiz", "Schwyz", "Solothurn", "St. Gallen", "Tessin", "Thurgau", "Uri", "Waadt", "Wallis", "Weltweit", "Zug", "Zürich"]
+[[source]]
+id = "citizenscience_eu"
+adapter = "harvest_registres_scp:run_citizenscience_eu"
+url = "https://citizenscience.eu"
+weekly = true

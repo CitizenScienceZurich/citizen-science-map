@@ -1,0 +1,11 @@
+{
+ "_meta": {
+  "role": "Fixture UZH des tests hors ligne."
+ },
+ "exclusions": {
+  "corp-pub-006": {
+   "categorie": "hors_perimetre",
+   "motif": "Fixture : publication sans lien établi avec l'UZH."
+  }
+ }
+}

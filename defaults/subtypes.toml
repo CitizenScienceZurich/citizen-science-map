@@ -1,0 +1,83 @@
+# Subtypes read in names and descriptions (scp-harvest/build_cartographie.py, vocab.py). Entries are fragments of
+# regular expressions on normalised text: lower case, no accents (« Tagung », « journee »), punctuation as spaces.
+# German added in December 2026: to be checked by a native speaker.
+
+[event.name]
+# a structure whose NAME says it is a conference, a day, a meeting or a series of meetings (whole words)
+fr = ["conferences?", "colloques?", "congres", "symposiums?", "journees?", "rencontres?", "rendez vous", "festivals?",
+      "publiforum", "publifocus"]
+de = ["tagung(?:en)?", "konferenz(?:en)?", "kongress(?:e)?", "symposien", "veranstaltung(?:en)?", "workshop(?:s)?",
+      "forum", "aktionstag(?:e)?", "festival(?:s)?"]
+
+[event.description]
+# a description that STARTS by saying so (« Journée co-organisée par… », « Eine Tagung… »): article, then the word
+fr = ["^(?:(?:une?|la|le|les) )?(?:serie de )?(?:conference|colloque|congres|symposium|journee|rencontre)s?\\b"]
+en = ["^(?:(?:a|an|the) )?(?:series of )?(?:conference|symposium|meeting|workshop)s?\\b"]
+de = ["^(?:(?:eine?|die|der|das) )?(?:reihe von )?(?:tagung|konferenz|kongress|symposium|veranstaltung)(?:en)?\\b"]
+
+[tool]
+# an infrastructure that is a TOOL (code, data, application, online platform), not an organisation (whole words)
+all = ["github", "gitlab", "code", "app", "data", "dataset"]
+fr = ["depot", "application", "logiciel", "portail", "plateforme", "donnees", "jeu de donnees", "base de donnees", "site web"]
+en = ["repository", "software", "platform", "website"]
+de = ["software", "plattform", "datenbank", "datensatz", "webseite", "anwendung", "portal"]
+
+# Training subtypes, by the words of the training's NAME (normalised, whole words unless noted)
+[training.continuing]
+fr = ["cas", "das", "mas", "certificat", "formation continue"]
+de = ["weiterbildung", "zertifikat", "lehrgang", "zertifikatslehrgang"]
+[training.summer_school]
+fr = ["ecole d ete"]
+en = ["summer school", "winter school"]
+de = ["sommerschule", "sommerakademie", "winterschule"]
+[training.workshop]
+# start of a word
+fr = ["atelier"]
+en = ["workshop"]
+de = ["werkstatt"]
+[training.course]
+fr = ["cours", "module", "seminaire", "enseignement"]
+en = ["course", "seminar", "lecture"]
+de = ["kurs", "lehrveranstaltung", "vorlesung", "modul"]
+
+# Publication subtypes, by the words of the title (normalised, whole words)
+[publication.code]
+all = ["code r", "github"]
+[publication.dataset]
+fr = ["jeu de donnees", "donnees"]
+en = ["dataset", "data from"]
+de = ["datensatz", "datensammlung"]
+[publication.thesis]
+fr = ["these"]
+en = ["thesis", "dissertation"]
+de = ["doktorarbeit"]
+[publication.memoire]
+# a master's thesis (« mémoire »), unless « mémoire collective / orale »
+fr = ["memoire"]
+de = ["masterarbeit", "bachelorarbeit"]
+[publication.memoire_not]
+fr = ["memoire (?:collective|orale)"]
+de = ["kollektive\\w* gedachtnis"]
+[publication.report]
+fr = ["rapport", "recommandations"]
+en = ["report", "toolkit", "policy brief"]
+de = ["bericht", "schlussbericht", "empfehlungen", "leitfaden"]
+[publication.creation]
+fr = ["creation sonore", "performance", "theatre", "piece", "exposition", "film"]
+de = ["ausstellung", "theaterstuck", "horspiel"]
+[publication.preprint]
+all = ["preprint", "biorxiv", "medrxiv"]
+[publication.resource]
+fr = ["ressource", "outil", "captation", "guide"]
+en = ["roadmap"]
+de = ["werkzeug", "handbuch", "arbeitshilfe"]
+
+# A derived document of a publication (correction, supplementary file): attached to it, not a card of its own
+[publication.derived]
+en = ["correction", "erratum", "corrigendum", "additional file \\d+ of", "supplementary (material|file)( \\d+)? (of|for)"]
+de = ["berichtigung", "korrektur zu", "erganzungsmaterial zu"]
+# a part of a series (« Part 2 », « Teil 2 »): two parts are two documents
+[publication.part]
+fr = ["partie", "vol", "volume", "tome", "vague", "chapitre"]
+en = ["part", "wave", "chapter"]
+de = ["teil", "band", "kapitel", "welle"]

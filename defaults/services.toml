@@ -1,0 +1,3 @@
+# Institution-neutral services the tools may call. An institution never edits this file.
+[ror]
+search = "https://api.ror.org/v2/organizations"
