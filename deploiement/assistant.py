@@ -298,7 +298,7 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
 
 
 def ssh_ok(login: str, command: str = "true") -> tuple[bool, str]:
-    r = run(SSH + [login, command], capture_output=True, timeout=60)
+    r = run(SSH + [login, command], capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
     return r.returncode == 0, (r.stdout + r.stderr).strip()
 
 
@@ -433,7 +433,8 @@ def admin_accounts(s: dict, action: str = "add", name: str = "") -> None:
 
 def deployer(cfg: Path, *args: str) -> int:
     env = {**os.environ, "SCP_CONFIG": str(cfg), "PYTHON": os.environ.get("PYTHON") or sys.executable}
-    return run(["bash", str(DEPLOY / "deployer.sh"), *args], env=env).returncode
+    # stdin closed: its ssh calls would otherwise read (and swallow) what is typed for the next question
+    return run(["bash", str(DEPLOY / "deployer.sh"), *args], env=env, stdin=subprocess.DEVNULL).returncode
 
 
 def git_clean() -> None:
