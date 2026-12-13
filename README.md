@@ -15,7 +15,7 @@ code are quoted here exactly as they appear (in French).
 | You want to… | Read |
 |---|---|
 | understand how it works | § 1 and 2 below |
-| **install a new instance** (new institution, new server) | **§ 0, step by step** |
+| **install a new instance** (new institution, new server) | **§ 0: `./deploy.sh`** |
 | **update an instance** (code, configuration, domain names, accounts) | **§ 0b** |
 | install on a machine without these scripts | § 3 |
 | know what to watch day to day | § 4 |
@@ -28,163 +28,129 @@ code are quoted here exactly as they appear (in French).
 
 ## 0. Installing a new instance, step by step
 
-One instance = one institution = one server. The steps below take a person with a clone of this repository and an
-ssh connection to a fresh server from nothing to a public map with its admin view. Each step says how to check it
-worked. Count about an hour of work, then a few hours of unattended harvesting.
+One instance = one institution = one server. A person with a clone of this repository and an ssh login to a fresh
+server goes from nothing to a public map with its admin view with **one command, `./deploy.sh`**, which asks its
+questions in plain words. Count about half an hour of work, then a few hours of unattended harvesting.
 
 **You need**
 
-- a workstation (macOS or Linux) with `git`, `bash`, `ssh`, `curl` and **Python 3.11 or later** (`python3 --version`;
-  if yours is older, install a recent one and put `PYTHON=/path/to/python3.12` in front of the `deployer.sh` commands);
-- an **ssh key** on the workstation (`ls ~/.ssh/id_ed25519.pub`; if missing: `ssh-keygen -t ed25519`). The scripts
-  connect without asking questions, so a key with a passphrase must be loaded first:
-  `ssh-add ~/.ssh/id_ed25519` (macOS: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`);
+- a computer (macOS or Linux) with `git`, `bash`, `ssh`, `curl` and **Python 3.11 or later** (`python3 --version`;
+  `./deploy.sh` finds a recent one by itself and says how to install one if there is none);
 - a **fresh Ubuntu 24.04 server** with at least 2 GB of memory, a fixed public IP address, ports 22 (ssh), 80 and
-  443 open, and an account with `sudo` you can log in to (on AWS Lightsail: `ubuntu`, with the key from the console).
-  [`infra/README.md`](infra/README.md) § 1 shows how to create one on Lightsail;
-- a **domain name** for the map, e.g. `map.example.org`, whose DNS you can change.
+  443 open, and an admin account with `sudo` that you can log in to (on AWS Lightsail: `ubuntu`, with the key from the
+  console). [`infra/README.md`](infra/README.md) shows how to create one on Lightsail;
+- a **domain name** for the map, e.g. `map.example.org`, whose DNS you can change;
+- the institution's **Excel list of websites** to read: one row per organisation, a column with its name, a column
+  with its website, the institution's own website among them;
+- the institution's **contact e-mail** (shown on the map; given to the websites and APIs that are read).
 
-In the commands below, replace `<id>` by the institution's short identifier (lowercase letters, digits, dashes:
-`unige`), `<domain>` by the map's domain name and `<sudo>@<server>` by your admin login on the server
-(`ubuntu@203.0.113.7`).
-
-### Step 1. Point the domain name to the server
-
-At your DNS provider, add an **A record** from `<domain>` to the server's IP address. Check, on the workstation:
+### Step 1. Get the code and point the domain name to the server
 
 ```bash
-dig +short <domain>          # must print the server's IP address (can take a few minutes)
+git clone https://github.com/CitizenScienceCenter/citizen-science-map.git
+cd citizen-science-map
 ```
 
-### Step 2. Describe the institution: `context/<id>/`
+At your DNS provider, add an **A record** from the map's domain name to the server's IP address. Check with
+`dig +short <domain>`: it must print the server's IP address (it can take a few minutes).
 
-Everything specific to the institution is in one folder: `context/<id>/`, with `instance.toml` (names, contact,
-languages, organisations, units) and the Excel list of the websites to read. Start from the template:
+### Step 2. Run the assistant
 
 ```bash
-cp -R templates/instance context/<id>
-cp /path/to/websites.xlsx context/<id>/
-# edit context/<id>/instance.toml: id = "<id>", site_url = "https://<domain>/", contact_email, names, the list's file name
-cd scp-harvest && SCP_CONTEXT=../context python3 -m instance check <id>; cd ..
+./deploy.sh
 ```
 
-The check must end with `Configuration valid.` [The setup guide](docs/adapter-a-une-autre-institution.md) explains
-every key; units can be added later.
+It asks, in this order (Enter accepts the value shown in brackets):
 
-**This folder is not in git** (`.gitignore` keeps every folder of `context/` out of it): the deployment sends it to the
-server, where it lives in `~scp/context/<id>/`. Keep a copy. Someone taking over an existing instance with a fresh
-clone gets it back from the server: `scp -r scp@<domain>:context/<id> context/`.
+1. **the institution's identifier**, short and lowercase (`exu`), and the map's **domain name**;
+2. if the institution is new: its **short name**, the **languages** of the map, the map's **title** in each, the
+   **contact e-mail**, who **runs** the map, the **Excel list** (drag the file into the window), which **columns** hold
+   the names and the websites, which **row** is the institution itself, its **official names**, its **ROR identifier**
+   (it proposes the one found on ror.org) and an optional **logo**. It writes `context/<id>/instance.toml` and checks
+   it;
+3. the server: **other names** for the map (if any), the **admin login** (`ubuntu@<server>`), whether the map is
+   **public** right away (otherwise the whole site asks a preview password, which it asks you to choose), and the
+   e-mail for the **HTTPS certificate**'s expiry warnings;
+4. the **accounts of the admin view**: a name and a password (asked twice, at least 12 characters) per person;
+5. whether to **start the first harvest** now.
 
-### Step 3. Prepare the server (once, as root)
+Then it does everything else, saying what it does: checks the login, `sudo`, the Ubuntu version and the DNS; prepares
+the server (`infra/setup_server.sh`: service account, nginx, HTTPS certificate, admin service, schedule switched off,
+swap, security updates); creates the accounts (`infra/admin_user.sh`); installs and publishes the map
+(`deploiement/deployer.sh --installation`, with all its checks); starts the first harvest. Every answer is saved at
+once (`deploiement/config.<id>.env` for the server settings, `context/<id>/` for the institution; neither is in git):
+if something stops it, fix what it says and run `./deploy.sh` again — it goes on where it stopped. No password is
+saved; only their hash leaves your computer.
 
-`infra/setup_server.sh` installs everything the map needs on the server: the service account `scp`, nginx, the HTTPS
-certificate (Let's Encrypt), the admin view's service, the schedule (off), swap and security updates. From the
-workstation, in the repository:
+If the server login needs a key file (Lightsail's `.pem`), it asks for its path and loads it. If your computer has
+no ssh key, it offers to create one.
 
-```bash
-scp infra/setup_server.sh <sudo>@<server>:
-ssh -t <sudo>@<server> "sudo SCP_DOMAIN=<domain> SCP_SSH_KEY='$(cat ~/.ssh/id_ed25519.pub)' SCP_AUTH=off SCP_ACME_EMAIL=<your e-mail> bash setup_server.sh"
-```
+**Check:** `https://<domain>/` shows the map with the institution's name, logo and language buttons (no card until the
+first harvest ends); `https://<domain>/admin/` asks for an account of step 4.
 
-(On Lightsail, add `-i ~/.ssh/LightsailDefaultKey-<region>.pem` after `scp` and after `ssh -t`.) The settings:
+### Step 3. First harvest, review, automatic updates
 
-| Setting | Meaning |
-|---|---|
-| `SCP_DOMAIN` | the map's domain name (step 1). |
-| `SCP_DOMAIN_ALIASES` | optional: more names for the same site, separated by spaces (e.g. an old name kept for existing links). Their DNS must point here too; the certificate covers them all. |
-| `SCP_SSH_KEY` | your workstation's public key, which lets the deployment log in as `scp`. Written exactly as above, it is read on your workstation (the double quotes make `$(cat …)` run before the command is sent). |
-| `SCP_AUTH` | `off` = the map is public, only `/admin/` asks a password. `on` (the default) = the whole site asks a preview password: then also give `SCP_AUTH_USER=preview SCP_AUTH_PASSWORD='…'`, and see § 0b, "Preview password". |
-| `SCP_ACME_EMAIL` | where Let's Encrypt sends certificate expiry warnings. |
-
-It ends with `URL : https://<domain>/`. Check: `ssh scp@<domain> true` prints nothing and asks nothing, and
-`curl -sI https://<domain>/ | head -1` prints `HTTP/2 403` (nothing installed yet). If it says the certificate was not
-obtained, the DNS record or ports 80/443 are not ready: fix them and run the same command again. **Running it again is
-always safe — but always with the same settings**: a run without `SCP_DOMAIN_ALIASES` removes the extra names, a run
-without `SCP_AUTH=off` puts the preview password back. Write them down in your deployment settings (step 5).
-
-### Step 4. Create the admin accounts
-
-The admin view (`https://<domain>/admin/`) has its own accounts, one per person (their name is kept next to every
-decision they take):
-
-```bash
-bash infra/admin_user.sh <sudo>@<server> add <name>     # asks the password twice, here; at least 12 characters
-bash infra/admin_user.sh <sudo>@<server> list
-```
-
-### Step 5. Deployment settings
-
-One small file per instance on the workstation, not in git: `deploiement/config.<id>.env`.
-
-```bash
-cp deploiement/config.exemple.env deploiement/config.<id>.env
-```
-
-and set, in it:
-
-```
-SCP_SERVEUR=scp@<domain>
-SCP_RACINE=.
-SCP_URL=https://<domain>/
-SCP_INSTANCE=<id>
-```
-
-plus the server settings of step 3 as comments, for the next time. (If this workstation deploys only one instance,
-you may call the file `deploiement/config.env` instead and leave out every `SCP_CONFIG=…` below.)
-
-### Step 6. Install the map
-
-```bash
-git status                     # must be clean: the deployment sends the committed state only
-SCP_CONFIG=deploiement/config.<id>.env bash deploiement/deployer.sh --installation
-```
-
-It checks everything locally (configuration, code, a trial build), sends the code and `context/<id>/`, builds and
-publishes on the server, then checks the site online. It must end with `Installation faite (0 fiches)`.
-Open `https://<domain>/`: the map shows with the institution's name, logo and language buttons, and no card yet.
-`https://<domain>/admin/` asks for the account of step 4.
-
-### Step 7. First harvest
-
-In the admin view, tab **Runs**: start **Weekly update** (downloads the SNSF and CORDIS datasets and reads the slow
-sources: a few hours), and when it has finished, **Daily update** (every source, then publication: about an hour).
-Each run's log is shown live; closing the page does not stop it. When the daily update ends, the map shows what is
-strong and proven (§ 1); the rest waits for review.
-
-### Step 8. Review, then switch on the automatic updates
-
-- Tab **To decide**: the institution's team decides the candidates the monitoring left open (§ 4b). Or download the
-  workbook and send it.
+- The **first harvest** runs on the server for a few hours (SNSF and CORDIS datasets, every source, then the daily
+  update); closing the window does not stop it. If you did not start it from the assistant: admin view, tab **Runs**,
+  **Weekly update**, then **Daily update** when it has finished. When it ends, the map shows what is strong and proven
+  (§ 1); the rest waits for review.
+- Tab **To decide**: the institution's team decides the candidates the monitoring left open (§ 4b), or downloads the
+  workbook and sends it.
 - Once the team agrees with what is published: tab **Runs**, **Automatic updates → Switch on**. From then on the
   daily update runs every day at 05:00 and the weekly one on Sundays at 03:30 (server time). It can be switched off
   the same way at any time. Until then, nothing runs by itself.
+- Units (faculties, centres), recognition names, channels and press are refined in `context/<id>/instance.toml`
+  ([the setup guide](docs/adapter-a-une-autre-institution.md)), then `./deploy.sh <id>`.
 
 Day to day, read § 4 (alerts) and § 4b (admin view).
 
+**The institution's folder is not in git** (`.gitignore` keeps every folder of `context/` out of it): the deployment
+sends it to the server, where it lives in `~scp/context/<id>/`. Keep a copy. Someone taking over an instance with a
+fresh clone gets it back from the server: `scp -r scp@<domain>:context/<id> context/`.
+
+### What the assistant runs, for reference
+
+The same installation by hand, without `./deploy.sh`:
+
+```bash
+cp -R templates/instance context/<id>          # then edit instance.toml and add the Excel list
+(cd scp-harvest && SCP_CONTEXT=../context python3 -m instance check <id>)
+scp infra/setup_server.sh <sudo>@<server>:
+ssh -t <sudo>@<server> "sudo SCP_DOMAIN=<domain> SCP_SSH_KEY='$(cat ~/.ssh/id_ed25519.pub)' SCP_AUTH=off SCP_ACME_EMAIL=<e-mail> bash setup_server.sh"
+bash infra/admin_user.sh <sudo>@<server> add <name>
+cp deploiement/config.exemple.env deploiement/config.<id>.env     # then fill it in
+SCP_CONFIG=deploiement/config.<id>.env bash deploiement/deployer.sh --installation
+```
+
+| `setup_server.sh` setting | Meaning |
+|---|---|
+| `SCP_DOMAIN` | the map's domain name. |
+| `SCP_DOMAIN_ALIASES` | optional: more names for the same site, separated by spaces. Their DNS must point here too; the certificate covers them all. |
+| `SCP_SSH_KEY` | your computer's public key, which lets the deployment log in as `scp`. |
+| `SCP_AUTH` | `off` = the map is public, only `/admin/` asks a password. `on` (the default) = the whole site asks a preview password (`SCP_AUTH_USER`, `SCP_AUTH_PASSWORD`). |
+| `SCP_ACME_EMAIL` | where Let's Encrypt sends certificate expiry warnings. |
+
+Running `setup_server.sh` again is always safe, **but always with the same settings**: a run without
+`SCP_DOMAIN_ALIASES` removes the extra names, a run without `SCP_AUTH=off` puts the preview password back.
+`./deploy.sh <id> server` does it with the saved settings.
+
 ## 0b. Updating an instance
 
-All commands run on the workstation, in the repository, with the deployment settings of step 5.
+On your computer, in the repository:
 
 | You want to… | Do |
 |---|---|
-| change the code, `defaults/`, or `context/<id>/` (names, units, Excel list) | commit, then `SCP_CONFIG=deploiement/config.<id>.env bash deploiement/deployer.sh --a-blanc` (checks only), then the same without `--a-blanc`. § 6 explains every check, the exit codes and the rollback. |
+| change the code, `defaults/`, or `context/<id>/` (names, units, Excel list) | commit (`git commit`), then `./deploy.sh <id>`: it runs every check without writing anything, then asks before deploying. § 6 explains the checks, the exit codes and the rollback. |
 | add a website to read | nothing to deploy: admin view, tab **Sites** (§ 4b). |
-| add or remove a person of the team | `bash infra/admin_user.sh <sudo>@<server> add|remove <name>` |
+| add or remove a person of the team | `./deploy.sh <id> admin add <name>`, `./deploy.sh <id> admin remove <name>`, `./deploy.sh <id> admin list` |
 | run an update, publish, switch the automatic updates | admin view, tab **Runs** (§ 4b). |
-| add a domain name, make the map public or private | step 3 again, with all the settings (the new ones and those that stay). |
+| add a domain name, make the map public or private | change `SCP_DOMAIN_ALIASES` or `SCP_AUTH` in `deploiement/config.<id>.env`, then `./deploy.sh <id> server`. |
 | undo the last deployment | on the server (`ssh scp@<domain>`): `bash data/<id>/backups/avant-deploiement-<date>.restaurer.sh` (the deployment prints the exact command). |
-| take over an instance on a new workstation | clone the repository, get `context/<id>/` back from the server (step 2), write the deployment settings (step 5), `ssh scp@<domain> true` (your key must be on the server: someone with access adds it to `~scp/.ssh/authorized_keys`). |
-
-**Preview password.** With `SCP_AUTH=on`, the deployment's final check downloads the public pages and gets "401":
-it then ends with code 2 although everything is in place. Give `curl` the preview account, once:
-
-```bash
-printf 'machine <domain> login preview password <the preview password>\n' >> ~/.netrc && chmod 600 ~/.netrc
-printf 'netrc-optional\n' >> ~/.curlrc
-```
+| take over an instance on a new computer | clone the repository, get `context/<id>/` back from the server (step 3), copy `deploiement/config.<id>.env` from the previous computer (or answer the questions again), and have your ssh key added to `~scp/.ssh/authorized_keys` on the server by someone with access. |
 
 **Deployments are refused** while a run is going on, and every day between 04:50 and 05:50 and on Sundays between
-03:20 and 04:20 (server time), whether the automatic updates are on or not: try again later.
+03:20 and 04:20 (server time), whether the automatic updates are on or not: try again later. With a preview password
+(`SCP_AUTH=on`), the final online comparison of the deployment is skipped (the pages answer 401) and says so.
 
 ## 1. How it works
 
@@ -555,7 +521,7 @@ Before deploying: `bash tests/lancer_tests.sh` (see `tests/LISEZMOI.md`). Withou
 
 ## 6. Deploying
 
-Settings, once per instance (§ 0, step 5): `deploiement/config.<id>.env`, not tracked by git, with the SSH account,
+Settings, once per instance (written by `./deploy.sh`, § 0): `deploiement/config.<id>.env`, not tracked by git, with the SSH account,
 the remote folder, the site address and the institution. The commands below use `deploiement/config.env`; for any
 other file, put `SCP_CONFIG=deploiement/config.<id>.env` in front of them.
 

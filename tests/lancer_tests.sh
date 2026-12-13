@@ -24,7 +24,7 @@ if [ -n "${SCP_PYTHON_BUILD:-}" ]; then PYB="$SCP_PYTHON_BUILD"; else PYB="$PY";
 # Suites du site, sur données génériques (tests/fixtures/site/).
 TOUTES="test_site.py test_toutes_les_fiches.py test_clavier.py"
 # La suite du pipeline teste le code du dépôt, pas un site : elle ne passe qu'en mode local, et en premier.
-[ $# -eq 0 ] && TOUTES="test_pipeline.py test_deploy.py test_crawl.py test_review.py test_people.py test_structures.py test_units.py test_vocab.py test_i18n.py test_admin.py test_admin_site.py $TOUTES"
+[ $# -eq 0 ] && TOUTES="test_pipeline.py test_deploy.py test_crawl.py test_review.py test_people.py test_structures.py test_units.py test_vocab.py test_i18n.py test_admin.py test_admin_site.py test_assistant.py $TOUTES"
 SUITES="${SCP_SUITES:-$TOUTES}"
 
 case "${1:-}" in

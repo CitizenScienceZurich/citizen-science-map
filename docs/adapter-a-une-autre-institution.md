@@ -112,7 +112,7 @@ label = "laboratoire citoyen de l'institution"
 
 ## 4. First run
 
-On an installed server, the first run is started from the admin view (README § 0, step 7). By hand, on a
+On an installed server, the first run is started from the admin view (README § 0, step 3; `./deploy.sh` offers to start it). By hand, on a
 workstation or a server, it is:
 
 ```bash

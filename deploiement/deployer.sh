@@ -188,7 +188,8 @@ ssh_ "set -e; cd $SCP_RACINE; while read -r f; do sha256sum \"\$f\"; done < $ENV
 TMP="$TMPL/ligne"; mkdir "$TMP"; EN_LIGNE_KO=0
 for f in index.html app.js i18n.js style.css i18n/fr.json i18n/de.json i18n/en.json; do
   http=$(curl -s -m 90 -o "$TMP/f" -w '%{http_code}' "$SCP_URL$f" || true)
-  if [ "$http" != "200" ]; then echo "   !! en ligne : $f injoignable (réponse HTTP ${http:-aucune}) — vérifier SCP_URL et le serveur web"; EN_LIGNE_KO=1
+  if [ "$http" = "401" ] && [ "${SCP_AUTH:-}" = "on" ]; then echo "   en ligne : $f derrière le mot de passe d'aperçu (SCP_AUTH=on) : comparaison sautée"
+  elif [ "$http" != "200" ]; then echo "   !! en ligne : $f injoignable (réponse HTTP ${http:-aucune}) — vérifier SCP_URL et le serveur web"; EN_LIGNE_KO=1
   elif [ "$(empreinte "$TMP/f")" = "$(empreinte "scp/$f")" ]; then echo "   en ligne : $f identique"
   else echo "   !! en ligne : $f DIFFÉRENT de ce qui a été déployé (un cache devant le serveur ? à examiner)"; EN_LIGNE_KO=1; fi
 done
